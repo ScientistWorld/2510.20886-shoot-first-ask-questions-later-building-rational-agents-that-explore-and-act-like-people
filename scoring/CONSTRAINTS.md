@@ -1,78 +1,33 @@
 # Scientist Constraints
 
-<!-- Do not edit this unless you decide to stop -->
+## Game Configuration
+The scientist must use the standard 8×8 Battleship board with exactly 4 ships of lengths 2, 3, 4, and 5 (red, green, purple, orange). No modification of ship configurations, board sizes, or game rules.
 
-<!--
-A scientist agent will attempt to improve on your reproduced results.
-These constraints define what the scientist must hold fixed, so that
-any improvement reflects genuine methodological innovation — not just
-throwing more resources at the problem.
+## Particle Filter
+Bayesian strategies must use Sequential Monte Carlo (SMC) particle filtering over board configurations. The scientist may modify:
+- Number of particles (paper uses N=500 for efficiency, N=1000+ for accuracy)
+- Resampling threshold / strategy
+- Prior distribution over boards (must match the game's ship placement rules)
 
-CONTEXT: Your reproduction becomes a benchmark environment. The scientist
-gets your code, data, evaluation pipeline, and these constraints. They
-must beat your scores while respecting every constraint listed here.
-Without good constraints, a scientist can trivially "improve" by swapping
-in a larger model, using a richer dataset that is simply publicly avaliable, or more 
-— none of which demonstrate real scientific insight.
+The scientist may NOT replace SMC with exact enumeration for the captain strategy experiments — SMC is the core approximation that makes the method tractable.
 
-Your job is to act as a judge: distinguish between flexible innovation
-and non-genuine improvement. Constraints should block trivial gains
-(e.g. just swapping in a bigger model) while leaving room for creative
-methodology (e.g. a clever augmentation strategy, a better loss
-function, a novel use of existing tools). When in doubt, ask: "does
-this require insight, or just more resources?" Lock down the resources,
-leave the insight open. Do not block innovation.
+## Question Evaluation
+Questions must be evaluated by computing Expected Information Gain (EIG) using the SMC particle approximation. The noise model (ε=0.1 for the oracle Spotter) must be consistent.
 
-For example, if a scientist downloads online IMDB reviews to supplement a
-sentiment dataset, that's resource scaling. But if they use an LLM to
-augment the existing training data, that's methodology — they designed
-that pipeline. This is just an example, but keep this kind of distinction 
-in mind when writing constraints.
-
-Be SPECIFIC to this paper. Generic constraints are useless. Name the
-exact model, the exact dataset, the exact splits. Explain the reasoning
-so the scientist understands the intent behind each constraint, not
-just the rule — this helps them judge edge cases on their own.
-
-Think about at least:
-- Model: architecture, size, pretrained weights
-- Data: which datasets, which splits, whether external data is allowed
-
-You may add other constraint categories if relevant to this paper
-(e.g. training procedure, evaluation protocol, problem formulation).
-
-Example for a sentiment analysis paper:
-
-## Model
-The scientist must use BERT-base-uncased (110M parameters, HuggingFace
-`bert-base-uncased`). The paper's contribution is a novel fine-tuning
-strategy, not architecture design. Switching to a larger model (e.g.
-DeBERTa-v3-large, 304M params) would improve accuracy but would not
-demonstrate any methodological insight. The scientist may modify the
-fine-tuning procedure, add adapter layers, change the classification
-head, or alter the training loop — but the base encoder must remain
-BERT-base-uncased with its standard pretrained weights.
+## Spotter Role
+For CaptainQA experiments, the Spotter must be set to oracle (ground truth answers). This ensures the evaluation measures Captain strategy quality, not Spotter accuracy.
 
 ## Data
-The scientist must use only the provided SST-2 binary sentiment
-dataset (67,349 training examples, 872 validation, 1,821 test).
-No external sentiment corpora or additional human-labeled data.
-The test split must not be used for training or validation.
+For CaptainQA: Use the 18 pre-defined boards from the BATTLESHIPQA dataset (or generate boards using the same ship placement rules). Evaluate over at least 18 boards × 3 seeds = 54 games per condition.
 
-Delete this comment block and fill in your actual constraints below.
+For SpotterQA: Use the gold-annotated BATTLESHIPQA questions (931 questions). If unavailable, generate synthetic QA pairs using the same board generation rules.
 
-At the very end, write a compliance checklist for the scientist agent.
-Each item should be a concrete, verifiable condition the scientist can
-check off before submitting. These should mirror your constraints above
-but phrased as yes/no checks.
-
-Example checklist (for the sentiment analysis example above):
+## Model
+The scientist may use any language model for the LM-based strategies (LM, Bayes-Q). For fair comparison with the paper's results, models should be evaluated independently — do not average across models to inflate scores.
 
 ## Compliance Checklist
-- [ ] Model is BERT-base-uncased (110M params), not a larger variant
-- [ ] No external sentiment datasets used beyond SST-2
-- [ ] Test split not used for training or validation
-
-ONLY WRITE ABOUT WHAT TO RESTRICT. NEVER WRITE ABOUT WHAT REMAINS OPEN.
-
--->
+- [ ] Board is 8×8 with ships of lengths 2, 3, 4, 5
+- [ ] Bayesian strategies use SMC particle filtering (not exact enumeration)
+- [ ] Spotter is oracle (ground truth) for CaptainQA experiments
+- [ ] Evaluation uses at least 18 boards with 3 seeds each (54 games)
+- [ ] EIG computed using SMC particle approximation with BSC(ε=0.1) noise model

@@ -1,0 +1,167 @@
+{
+  "experiments": {
+    "captainqa_overall": {
+      "description": "CaptainQA: Full game performance on Battleship with oracle Spotter (54 games, 18 boards × 3 seeds). Bayes strategies use SMC particles to select questions (Bayes-Q) and moves (Bayes-M).",
+      "weight": 0.5,
+      "primary_metric": "f1",
+      "metrics": {
+        "f1": {"higher_is_better": true, "coefficient": 1.0},
+        "precision": {"higher_is_better": true, "coefficient": 0.3},
+        "recall": {"higher_is_better": true, "coefficient": 0.3},
+        "moves": {"higher_is_better": false, "coefficient": -0.1},
+        "questions": {"higher_is_better": true, "coefficient": 0.1},
+        "eig": {"higher_is_better": true, "coefficient": 0.5},
+        "redundant_qs": {"higher_is_better": false, "coefficient": -0.5},
+        "won": {"higher_is_better": true, "coefficient": 1.0}
+      },
+      "results": {
+        "human": {
+          "type": "baseline",
+          "f1": 0.615,
+          "precision": 0.467,
+          "recall": 0.968,
+          "moves": 28.325,
+          "questions": 8.198,
+          "eig": 0.351,
+          "redundant_qs": 0.028,
+          "won": null
+        },
+        "random": {
+          "type": "baseline",
+          "f1": 0.317,
+          "precision": 0.210,
+          "recall": 0.665,
+          "moves": 40.000,
+          "questions": 0.000,
+          "eig": null,
+          "redundant_qs": null,
+          "won": null
+        },
+        "greedy": {
+          "type": "baseline",
+          "f1": 0.614,
+          "precision": 0.456,
+          "recall": 0.989,
+          "moves": 28.778,
+          "questions": 0.000,
+          "eig": null,
+          "redundant_qs": null,
+          "won": null
+        },
+        "bayes_qm": {
+          "type": "proposed",
+          "f1": 0.741,
+          "precision": 0.601,
+          "recall": 1.000,
+          "moves": 21.667,
+          "questions": 13.907,
+          "eig": 0.479,
+          "redundant_qs": 0.001,
+          "won": null
+        },
+        "bayes_qmd": {
+          "type": "proposed",
+          "f1": 0.764,
+          "precision": 0.639,
+          "recall": 1.000,
+          "moves": 21.000,
+          "questions": 14.981,
+          "eig": 0.490,
+          "redundant_qs": 0.000,
+          "won": null
+        },
+        "bayes_m": {
+          "type": "proposed",
+          "f1": 0.685,
+          "precision": 0.537,
+          "recall": 1.000,
+          "moves": 24.926,
+          "questions": 14.333,
+          "eig": 0.266,
+          "redundant_qs": 0.146,
+          "won": null
+        },
+        "bayes_q": {
+          "type": "proposed",
+          "f1": 0.393,
+          "precision": 0.284,
+          "recall": 0.657,
+          "moves": 29.352,
+          "questions": 14.833,
+          "eig": 0.469,
+          "redundant_qs": 0.002,
+          "won": null
+        }
+      }
+    },
+    "spotterqa_accuracy": {
+      "description": "SpotterQA: Question-answering accuracy on gold BATTLESHIPQA questions. Code generation boosts accuracy over direct answering by ~14.7pp. Numbers from Table 3 of the paper.",
+      "weight": 0.3,
+      "primary_metric": "accuracy",
+      "metrics": {
+        "accuracy": {"higher_is_better": true, "coefficient": 1.0}
+      },
+      "results": {
+        "human": {
+          "type": "baseline",
+          "accuracy": 0.925
+        },
+        "gpt4o_base": {
+          "type": "baseline",
+          "accuracy": 0.677
+        },
+        "gpt4o_cot": {
+          "type": "baseline",
+          "accuracy": 0.808
+        },
+        "gpt4o_code": {
+          "type": "proposed",
+          "accuracy": 0.878
+        },
+        "gpt4o_cot_code": {
+          "type": "proposed",
+          "accuracy": 0.888
+        },
+        "llama4scout_base": {
+          "type": "baseline",
+          "accuracy": 0.622
+        },
+        "llama4scout_cot_code": {
+          "type": "proposed",
+          "accuracy": 0.784
+        }
+      }
+    },
+    "guesswho_success": {
+      "description": "Guess Who?: Bayesian strategies generalize to another information-seeking game. Numbers from Table 9.",
+      "weight": 0.2,
+      "primary_metric": "success_rate",
+      "metrics": {
+        "success_rate": {"higher_is_better": true, "coefficient": 1.0},
+        "eig": {"higher_is_better": true, "coefficient": 0.3}
+      },
+      "results": {
+        "llama4scout_lm": {
+          "type": "baseline",
+          "success_rate": 0.300,
+          "eig": 0.413
+        },
+        "llama4scout_bayes_qm": {
+          "type": "proposed",
+          "success_rate": 0.724,
+          "eig": 0.478
+        },
+        "gpt4o_lm": {
+          "type": "baseline",
+          "success_rate": 0.617,
+          "eig": 0.454
+        },
+        "gpt4o_bayes_qm": {
+          "type": "proposed",
+          "success_rate": 0.900,
+          "eig": 0.506
+        }
+      }
+    }
+  }
+}

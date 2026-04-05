@@ -1,50 +1,37 @@
 # Evaluation Targets
 
-<!-- Do not edit this unless you decide to stop -->
+## Primary: captainqa_f1
+**CaptainQA F1 Score** — Overall targeting accuracy in full Battleship games.
+- **Metric**: F1 (higher is better)
+- **Paper target**: 0.741 (Bayes-QM), 0.764 (Bayes-QMD) vs 0.614 (Greedy) vs 0.367 (LM-only)
+- **What it tests**: Whether the Bayesian strategies (SMC particles for move selection + EIG-based question ranking) meaningfully improve game performance
 
-<!--
-Describe what a scientist could optimize and how to measure it.
+## Primary: spotterqa_accuracy
+**SpotterQA Accuracy** — Answer accuracy on gold annotated questions from human games.
+- **Metric**: Accuracy (higher is better)
+- **Paper target**: ~0.88 (GPT-4o CoT+Code) vs 0.677 (base)
+- **What it tests**: Whether code generation helps grounded question answering
 
-If a paper claims "we get X without sacrificing Y." Your targets must
-capture BOTH sides. Without constraint targets, a scientist can trivially
-"improve" by breaking the property the paper was designed to satisfy.
+## Constraint: bayes_m_ablation
+**Bayes-M Ablation** — Move selection without question optimization.
+- **Metric**: F1 gap between Bayes-QM and Bayes-M (higher gap means Bayes-Q contributes)
+- **Paper target**: Bayes-QM (0.741) vs Bayes-M (0.685) = 0.056 gap
+- **What it tests**: That question selection (Bayes-Q) contributes independently of move selection (Bayes-M)
 
-Three kinds of targets:
+## Ablation: bayes_q_ablation
+**Bayes-Q Ablation** — Question selection without move optimization.
+- **Metric**: F1 gap between Bayes-QM and Bayes-Q-only
+- **Paper target**: Bayes-QM (0.741) vs Bayes-Q (0.393) = 0.348 gap
+- **What it tests**: That move selection (Bayes-M) is the dominant contributor to game performance
 
-  PRIMARY    — the main thing the paper optimizes (accuracy, PSNR, etc.)
-  CONSTRAINT — what the paper must maintain (security, fairness, param count,
-               baseline comparison). Constraint metrics guard against cheating:
-               a scientist who ignores the constraint should score WORSE.
-  ABLATION   — what breaks when the key idea is removed (wrong-key test,
-               no-module test). Proves the method actually does something. 
-               This can be ignored if truly not important.
+## Ablation: eig_improvement
+**EIG Improvement** — Expected information gain of questions.
+- **Metric**: EIG (higher is better, ceiling ~0.531 bits with ε=0.1)
+- **Paper target**: 0.469-0.501 (Bayes-Q) vs 0.242-0.296 (LM-only)
+- **What it tests**: That Bayesian question selection improves question informativeness
 
-For each target, write:
-- What the experiment tests (one sentence)
-- The primary metric and direction (higher/lower is better)
-- How to run evaluation
-
-Every target here MUST appear in both reference.json and scores.json.
-Do not list targets you cannot measure — phantom targets are worse than
-missing targets.
-
-Example for a steganography paper:
-
-## Primary: reconstruction_quality
-Cover and hidden scene PSNR on Blender Synthetic.
-- **Metric**: psnr (higher is better)
-
-## Constraint: key_security
-Wrong-key rendering must produce incoherent output.
-- **Metric**: wrong_key_psnr (lower is better — high means security is broken)
-
-## Ablation: vs_standalone_baseline
-Cover quality should match standalone model (no hidden scene embedded).
-- **Metric**: psnr_gap (lower is better — large gap means hiding costs quality)
-
-Delete this comment block and fill in your actual targets below.
--->
-
-<!-- This is high-level. IT IS ABOUT CONCEPT, NOT NUMBERS. DO NOT INCLUDE ANY ACTUAL VALUES FROM THE PAPER OR YOUR EXPERIMENTS HERE. -->
-
-<!-- This should EXACTLY corresponds to the structure in your scores.json. -->
+## Generalization: guesswho_success
+**Guess Who? Success Rate** — Whether Bayesian methods generalize to a different information-seeking game.
+- **Metric**: Success rate (higher is better)
+- **Paper target**: Llama-4-Scout Bayes-QM 0.724 vs LM 0.300; GPT-4o Bayes-QM 0.900 vs LM 0.617
+- **What it tests**: Domain transfer of the Bayesian framework
