@@ -346,38 +346,95 @@ def build_particle_filter_from_revealed(
 
     This is the main entry point for the Bayes-Q/M strategies during gameplay.
     """
-    np.random.seed(seed)
-    # Generate prior boards consistent with the revealed board
-    n_candidates = n_particles * 10
+    # Derive a board-specific seed from the revealed board content
+    board_hash = int(np.sum(revealed_board.flatten().astype(np.int64) * np.arange(revealed_board.size).astype(np.int64)) % (2**31))
+    base_seed = (seed * 31337 + board_hash) % (2**31)
+
+    # Fast path: for hidden board (all -1), all boards are consistent
+    is_fully_hidden = bool(np.all(revealed_board == HIDDEN))
+    if is_fully_hidden:
+        candidates = []
+        for i in range(n_particles):
+            board_seed = (base_seed + i * 31337) % (2**31)
+            try:
+                board = BoardGenerator.generate(seed=int(board_seed))
+                candidates.append(board)
+            except Exception:
+                pass
+        pf = ParticleFilter(candidates[:n_particles], epsilon=epsilon)
+        return pf
+
+    # For partially revealed boards, check consistency
+    n_candidates = n_particles * 20
     candidates = []
     for i in range(n_candidates):
-        board = BoardGenerator.generate(seed=seed + i * 31337 + hash(str(revealed_board.tobytes())) % 1000000)
-        # Check consistency with revealed board
-        consistent = True
-        for r in range(revealed_board.shape[0]):
-            for c in range(revealed_board.shape[1]):
-                if revealed_board[r, c] != HIDDEN:
-                    fb = board.get_full_board()
-                    if revealed_board[r, c] == WATER and fb[r, c] != WATER:
-                        consistent = False
+        board_seed = (base_seed + i * 99991) % (2**31)
+        try:
+            board = BoardGenerator.generate(seed=int(board_seed))
+        except Exception:
+            continue
+
+        # Fast vectorized consistency check
+        fb = board.get_full_board()
+        # Find revealed cells that should be water
+        water_mask = revealed_board == WATER
+        if np.any(water_mask):
+            if np.any(fb[water_mask] != WATER):
+                continue
+        # Find revealed ship cells
+        ship_mask = revealed_board > WATER
+        if np.any(ship_mask):
+            ship_conflict = np.any(fb[ship_mask] != revealed_board[ship_mask])
+            if ship_conflict:
+                continue
+
+        # Also check question-answer history for consistency
+        consistent_with_history = True
+        for question, expected_answer in history:
+            q_fns = question_templates_to_functions([question])
+            if q_fns:
+                _, q_fn = q_fns[0]
+                try:
+                    answer = q_fn(fb)
+                    if answer != expected_answer:
+                        consistent_with_history = False
                         break
-                    elif revealed_board[r, c] > WATER and fb[r, c] != revealed_board[r, c]:
-                        consistent = False
-                        break
-            if not consistent:
-                break
-        if consistent:
-            candidates.append(board)
+                except Exception:
+                    pass
+        if not consistent_with_history:
+            continue
+
+        candidates.append(board)
         if len(candidates) >= n_particles:
             break
 
+    # Fallback: try general board generation
     if len(candidates) < n_particles // 2:
-        # Fall back: generate more loosely
-        for i in range(n_candidates, n_candidates * 5):
-            board = BoardGenerator.generate(seed=seed + i * 31337)
-            candidates.append(board)
+        candidates = []
+        for i in range(n_particles * 3):
+            board_seed = (seed * 31337 + i * 99991) % (2**31)
+            try:
+                board = BoardGenerator.generate(seed=int(board_seed))
+                candidates.append(board)
+            except Exception:
+                continue
             if len(candidates) >= n_particles:
                 break
+
+    if not candidates:
+        # Last resort
+        candidates = []
+        i = 0
+        while len(candidates) < n_particles and i < 50000:
+            try:
+                board = BoardGenerator.generate(seed=seed + i)
+                candidates.append(board)
+            except Exception:
+                pass
+            i += 1
+
+    if not candidates:
+        raise ValueError(f"Could not generate any valid boards for particle filter")
 
     pf = ParticleFilter(candidates[:n_particles], epsilon=epsilon)
     return pf

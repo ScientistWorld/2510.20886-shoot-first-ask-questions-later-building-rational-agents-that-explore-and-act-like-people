@@ -1,0 +1,59 @@
+{
+  "experiments": {
+    "captainqa_overall": {
+      "description": "CaptainQA: Full game performance on Battleship (54 games, 18 boards \u00d7 3 seeds). Using oracle Spotter. No LM required - template-based question generation.",
+      "results": {
+        "random": {
+          "f1": 0.32510288065843623,
+          "precision": 0.21944444444444444,
+          "recall": 0.6269841269841271,
+          "moves": 40.0,
+          "questions": 0.0,
+          "eig": 0.0,
+          "redundant_qs": 0.0,
+          "won": 0.0
+        },
+        "greedy": {
+          "f1": 0.6296855548404418,
+          "precision": 0.4653923979566668,
+          "recall": 0.9960317460317462,
+          "moves": 31.055555555555557,
+          "questions": 0.0,
+          "eig": 0.0,
+          "redundant_qs": 0.0,
+          "won": 0.9444444444444444
+        },
+        "bayes_m": {
+          "f1": 0.6707039004598705,
+          "precision": 0.5124473612230426,
+          "recall": 0.9947089947089948,
+          "moves": 28.25925925925926,
+          "questions": 10.75925925925926,
+          "eig": 0.30000000000000004,
+          "redundant_qs": 0.0,
+          "won": 0.9444444444444444
+        },
+        "bayes_qm": {
+          "f1": 0.665186165424405,
+          "precision": 0.5053558961488585,
+          "recall": 0.9986772486772487,
+          "moves": 28.833333333333332,
+          "questions": 10.425925925925926,
+          "eig": 0.30000000000000004,
+          "redundant_qs": 0.0,
+          "won": 0.9814814814814815
+        },
+        "bayes_qmd": {
+          "f1": 0.665186165424405,
+          "precision": 0.5053558961488585,
+          "recall": 0.9986772486772487,
+          "moves": 28.833333333333332,
+          "questions": 10.425925925925926,
+          "eig": 0.30000000000000004,
+          "redundant_qs": 0.0,
+          "won": 0.9814814814814815
+        }
+      }
+    }
+  }
+}

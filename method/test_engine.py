@@ -30,7 +30,7 @@ print(f"  Reveal (0,0): value={val}, hit={hit}")
 # Test particle filter
 from method.bayesian import build_particle_filter_from_revealed, ParticleFilter, MAX_EIG
 
-pf = build_particle_filter_from_revealed(hb, [], n_particles=200, seed=42)
+pf = build_particle_filter_from_revealed(hb, [], n_particles=20, seed=42)
 print(f"  Particle filter: {len(pf.particles)} particles")
 print(f"  Epsilon: {pf.epsilon}")
 

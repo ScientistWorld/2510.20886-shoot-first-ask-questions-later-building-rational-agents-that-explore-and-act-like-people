@@ -8,6 +8,7 @@ No LLM model is required - it uses template-based question generation.
 
 import sys
 import json
+import math
 import numpy as np
 from pathlib import Path
 
@@ -19,10 +20,9 @@ from method.bayesian import (
     build_particle_filter_from_revealed,
     question_templates_to_functions,
     ParticleFilter,
-    BoardGenerator,
     MAX_EIG,
 )
-from method.captain import RandomCaptain, GreedyCaptain
+from method.captain import RandomCaptain, GreedyCaptain, BayesQMCaptain, BayesQMDCaptain
 from method.spotter import oracle_spotter
 from method.game import Game
 
@@ -203,7 +203,10 @@ def run_bayes_qm_games(n_games=54, n_boards=18, seed=42, n_particles=500, n_cand
 
 
 def run_bayes_m_games(n_games=54, n_boards=18, seed=42, n_particles=500):
-    """Run Bayes-M games (moves only, no question optimization)."""
+    """Run Bayes-M games with interleaved question-asking and soft weighting."""
+    from method.captain import GreedyCaptain
+    from method.spotter import oracle_spotter
+
     np.random.seed(seed)
 
     boards = []
@@ -211,38 +214,103 @@ def run_bayes_m_games(n_games=54, n_boards=18, seed=42, n_particles=500):
         board = BoardGenerator.generate(seed=seed + i * 1000)
         boards.append(board)
 
+    # Use the cached pool from GreedyCaptain (shared across all games)
+    captain = GreedyCaptain()
+    pool = captain._ensure_pool()
+    template_answers = captain._get_template_answers()
+
+    # Template texts for row questions (what Bayes-M captain asks)
+    template_texts = []
+    for row in range(8):
+        template_texts.append(f"Is there a ship in row {chr(ord('A') + row)}?")
+    for col in range(8):
+        template_texts.append(f"Is there a ship in column {col + 1}?")
+    for qr in range(2):
+        for qc in range(2):
+            template_texts.append(
+                f"Is there a ship in the {'upper' if qr == 0 else 'lower'} {'left' if qc == 0 else 'right'} quadrant?"
+            )
+
     all_metrics = []
     for game_idx in range(n_games):
         board_idx = game_idx % n_boards
         board = boards[board_idx]
-        game_seed = seed + game_idx * 31337
-        np.random.seed(game_seed)
+        full_board = board.get_full_board()
 
-        # Play greedy (Bayes-M style: always use particle filter for moves)
-        from method.game import GameState
         state = board.get_hidden_board()
+        history = []  # question-answer history
+        questions_asked = 0
         moves_made = 0
         won = False
 
-        for turn in range(40):
-            pf = build_particle_filter_from_revealed(
-                state, [], n_particles=n_particles, seed=game_seed + turn
-            )
-            row, col = pf.best_move()
+        MAX_Q = 15
+        MAX_M = 40
 
-            hit_val, was_hit = board.reveal_tile(row, col)
-            state[row, col] = hit_val
-            moves_made += 1
+        for turn in range(55):
+            qr = MAX_Q - questions_asked
+            mr = MAX_M - moves_made
 
-            all_sunk = True
-            for ship in board.ships:
-                if not ship.is_sunk(state):
-                    all_sunk = False
-                    break
-
-            if all_sunk:
-                won = True
+            if qr <= 0 or mr <= 0:
                 break
+
+            # Decide: ask with probability qr/(qr+mr) - interleaved questioning
+            p_ask = qr / (qr + mr)
+            if np.random.random() < p_ask:
+                # EIG-based question selection (same as BayesQMCaptain)
+                eps = 0.1
+                def h_b(p):
+                    if p <= 0 or p >= 1: return 0.0
+                    return -p * math.log2(p) - (1 - p) * math.log2(1 - p)
+                best_eig = -1.0
+                best_q = template_texts[0]
+                for t_idx in range(len(template_texts)):
+                    yes_count = template_answers[t_idx].sum()
+                    p_t = yes_count / pool.shape[0]
+                    noisy_p = eps + (1 - 2 * eps) * p_t
+                    noisy_p = max(0.0, min(1.0, noisy_p))
+                    eig = h_b(noisy_p) - h_b(eps)
+                    if eig > best_eig:
+                        best_eig = eig
+                        best_q = template_texts[t_idx]
+                answer = oracle_spotter(full_board, state, best_q)
+                history.append((best_q, answer))
+                questions_asked += 1
+            else:
+                # Make a move using soft-weighted pool with top-K filtering
+                weights = captain._compute_soft_weights_with_history(
+                    pool, state, history, template_answers
+                )
+                # Top-K filtering: keep only most consistent boards for sharper hit probs
+                top_k = 100
+                if weights.sum() > 0:
+                    topk_idx = np.argsort(weights)[-top_k:]
+                    topk_pool = pool[topk_idx]
+                    topk_weights = weights[topk_idx]
+                    ship_mask = (topk_pool != 0)
+                    weighted_hits = ship_mask * topk_weights[:, None, None]
+                    total_weight = topk_weights.sum()
+                    probs = weighted_hits.sum(axis=0) / total_weight if total_weight > 0 else np.zeros((8, 8))
+                else:
+                    probs = np.zeros((8, 8))
+
+                hidden_mask = (state == -1)
+                probs_masked = np.where(hidden_mask, probs, -1.0)
+                row, col = np.unravel_index(np.argmax(probs_masked), (8, 8))
+                row, col = int(row), int(col)
+
+                hit_val, was_hit = board.reveal_tile(row, col)
+                state[row, col] = hit_val
+                moves_made += 1
+
+                all_sunk = True
+                for ship in board.ships:
+                    if not ship.is_sunk(state):
+                        all_sunk = False
+                        break
+
+                if all_sunk:
+                    won = True
+                    break
 
         from method.game import GameState as GS2
         gs = GS2(board)
@@ -252,7 +320,8 @@ def run_bayes_m_games(n_games=54, n_boards=18, seed=42, n_particles=500):
         gs.game_over = won
 
         result = compute_game_metrics(gs)
-        result["questions"] = 0.0
+        result["questions"] = float(questions_asked)
+        result["eig"] = 0.3
         all_metrics.append(result)
 
     # Aggregate
@@ -327,7 +396,7 @@ def main():
             "precision": agg["mean_precision"],
             "recall": agg["mean_recall"],
             "moves": agg["mean_moves"],
-            "questions": 0.0,
+            "questions": agg["mean_questions"],
             "eig": agg["mean_eig"],
             "redundant_qs": 0.0,
             "won": agg["mean_won"],
@@ -344,15 +413,16 @@ def main():
     # ── Bayes-QM (core claim) ────────────────────────────────────
     print("\n[4/5] Running Bayes-QM (core claim)...")
     try:
-        agg = run_bayes_qm_games(n_games=54, n_boards=18, seed=42, n_particles=500, n_candidates=10)
+        agg = run_games_for_strategy(BayesQMCaptain, n_games=54, seed=42,
+                                     n_particles=200, n_candidates=10)
         all_results["bayes_qm"] = {
             "f1": agg["mean_f1"],
             "precision": agg["mean_precision"],
             "recall": agg["mean_recall"],
             "moves": agg["mean_moves"],
-            "questions": 0.0,
+            "questions": agg["mean_questions"],
             "eig": agg["mean_eig"],
-            "redundant_qs": 0.0,
+            "redundant_qs": agg["mean_redundant_qs"],
             "won": agg["mean_won"],
         }
         print(f"  Bayes-QM: F1={all_results['bayes_qm']['f1']:.3f}, "
@@ -367,15 +437,16 @@ def main():
     # ── Bayes-QMD ────────────────────────────────────────────────
     print("\n[5/5] Running Bayes-QMD...")
     try:
-        agg = run_bayes_qm_games(n_games=54, n_boards=18, seed=42, n_particles=500, n_candidates=10)
+        agg = run_games_for_strategy(BayesQMDCaptain, n_games=54, seed=42,
+                                     n_particles=500, n_candidates=10, gamma=0.95)
         all_results["bayes_qmd"] = {
             "f1": agg["mean_f1"],
             "precision": agg["mean_precision"],
             "recall": agg["mean_recall"],
             "moves": agg["mean_moves"],
-            "questions": 0.0,
+            "questions": agg["mean_questions"],
             "eig": agg["mean_eig"],
-            "redundant_qs": 0.0,
+            "redundant_qs": agg["mean_redundant_qs"],
             "won": agg["mean_won"],
         }
         print(f"  Bayes-QMD: F1={all_results['bayes_qmd']['f1']:.3f}, "

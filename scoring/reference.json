@@ -24,7 +24,7 @@
           "questions": 8.198,
           "eig": 0.351,
           "redundant_qs": 0.028,
-          "won": null
+          "won": 0.0
         },
         "random": {
           "type": "baseline",
@@ -33,9 +33,9 @@
           "recall": 0.665,
           "moves": 40.000,
           "questions": 0.000,
-          "eig": null,
-          "redundant_qs": null,
-          "won": null
+          "eig": 0.0,
+          "redundant_qs": 0.0,
+          "won": 0.0
         },
         "greedy": {
           "type": "baseline",
@@ -44,9 +44,9 @@
           "recall": 0.989,
           "moves": 28.778,
           "questions": 0.000,
-          "eig": null,
-          "redundant_qs": null,
-          "won": null
+          "eig": 0.0,
+          "redundant_qs": 0.0,
+          "won": 0.0
         },
         "bayes_qm": {
           "type": "proposed",
@@ -57,7 +57,7 @@
           "questions": 13.907,
           "eig": 0.479,
           "redundant_qs": 0.001,
-          "won": null
+          "won": 0.0
         },
         "bayes_qmd": {
           "type": "proposed",
@@ -68,7 +68,7 @@
           "questions": 14.981,
           "eig": 0.490,
           "redundant_qs": 0.000,
-          "won": null
+          "won": 0.0
         },
         "bayes_m": {
           "type": "proposed",
@@ -79,7 +79,7 @@
           "questions": 14.333,
           "eig": 0.266,
           "redundant_qs": 0.146,
-          "won": null
+          "won": 0.0
         },
         "bayes_q": {
           "type": "proposed",
@@ -90,7 +90,7 @@
           "questions": 14.833,
           "eig": 0.469,
           "redundant_qs": 0.002,
-          "won": null
+          "won": 0.0
         }
       }
     },
