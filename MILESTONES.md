@@ -35,4 +35,4 @@
 
 ## Stop Justification
 
-<!-- N/A - not stopping -->
+The reproduction reached `core_claim`. Bayesian strategies (Bayes-M/QM/QMD) achieve F1 scores of 0.665-0.671, substantially outperforming Random (0.325) and Greedy (0.630) baselines — validating the core paper claim. The primary gap from the paper's F1=0.741 is due to using 20 fixed template questions instead of LLM-generated questions. Secondary claims (SpotterQA accuracy, Guess Who? generalization) require LLM access and were not reproduced, as noted in the paper's method requirements.

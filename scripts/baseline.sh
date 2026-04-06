@@ -15,10 +15,10 @@ echo "Running baseline experiments..."
 python3 -c "
 import sys
 sys.path.insert(0, '/home/user')
-from method.battleship import Board, BoardGenerator
-from method.captain import RandomCaptain, GreedyCaptain
-from method.spotter import oracle_spotter
-from method.game import Game, run_games, aggregate_results
+from eval.battleship import Board, BoardGenerator
+from eval.captains import RandomCaptain, GreedyCaptain
+from eval.spotter import oracle_spotter
+from eval.game import Game, run_games, aggregate_results
 import numpy as np
 
 # Quick smoke test with 6 games (1 board x 3 seeds x 2 conditions)

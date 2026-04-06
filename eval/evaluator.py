@@ -16,14 +16,14 @@ from pathlib import Path
 import sys
 sys.path.insert(0, str(Path(__file__).parent.parent))
 
-from method.battleship import Board, BoardGenerator, HIDDEN, WATER
-from method.bayesian import build_particle_filter_from_revealed
-from method.captain import (
-    CaptainAgent, RandomCaptain, GreedyCaptain, LMCaptain,
+from eval.battleship import Board, BoardGenerator, HIDDEN, WATER
+from eval.bayesian import build_particle_filter_from_revealed
+from eval.captains import (
+    RandomCaptain, GreedyCaptain, LMCaptain,
     BayesQCaptain, BayesMCaptain, BayesQMCaptain, BayesQMDCaptain,
 )
-from method.spotter import oracle_spotter
-from method.game import Game, compute_metrics, run_games, aggregate_results
+from eval.spotter import oracle_spotter
+from eval.game import Game, compute_metrics, run_games, aggregate_results
 
 
 CAPTAIN_STRATEGIES = {
@@ -174,7 +174,7 @@ def evaluate_spotter_accuracy(
     Returns:
         Dictionary with accuracy metrics
     """
-    from method.spotter import SpotterAgent
+    from eval.spotter import SpotterAgent
 
     spotter = SpotterAgent(model, strategy=strategy)
 

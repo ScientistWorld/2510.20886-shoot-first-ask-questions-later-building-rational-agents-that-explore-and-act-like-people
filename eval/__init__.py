@@ -1,2 +1,2 @@
 # Evaluation code for Collaborative Battleship
-from eval.evaluator import evaluate_captain_strategy, evaluate_spotter_accuracy
+# Note: evaluator.py must be imported explicitly due to numpy dependency
