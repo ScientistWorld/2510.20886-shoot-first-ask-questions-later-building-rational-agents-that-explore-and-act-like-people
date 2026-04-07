@@ -8,7 +8,7 @@
 # IMPORTANT: Python packages go in setup.sh, NOT here.
 
 Bootstrap: docker
-From: ghcr.io/homebrew/ubuntu22.04:main
+From: quay.io/toolbx/ubuntu-toolbox:22.04
 
 %post
     # Install system dependencies
