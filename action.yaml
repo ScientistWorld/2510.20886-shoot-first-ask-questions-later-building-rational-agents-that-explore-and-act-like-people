@@ -5,4 +5,4 @@ action: submit
 gpus: 1
 test: true
 milestone: none
-notes: "Smoke-test the offline official CaptainQA path on one board with a local Qwen model, then score and validate the results."
+notes: "Retry the 1-board offline CaptainQA smoke test with scratch bootstrap from a workspace-local Ubuntu base tarball resolved relative to container.def."
