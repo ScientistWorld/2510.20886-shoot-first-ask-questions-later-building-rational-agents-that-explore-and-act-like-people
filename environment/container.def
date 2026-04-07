@@ -10,11 +10,9 @@
 Bootstrap: scratch
 
 %setup
-    BUILDDEF="${APPTAINER_BUILDDEF:-$SINGULARITY_BUILDDEF}"
     ROOTFS="${APPTAINER_ROOTFS:-$SINGULARITY_ROOTFS}"
-    DEF_DIR="$(cd "$(dirname "$BUILDDEF")" && pwd)"
     mkdir -p "$ROOTFS"
-    tar -xzf "$DEF_DIR/ubuntu-base-22.04.5-base-amd64.tar.gz" -C "$ROOTFS"
+    tar -xzf environment/ubuntu-base-22.04.5-base-amd64.tar.gz -C "$ROOTFS"
 
 %post
     # Install system dependencies

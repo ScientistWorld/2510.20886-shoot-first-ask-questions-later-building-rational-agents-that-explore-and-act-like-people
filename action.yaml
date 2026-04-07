@@ -5,4 +5,4 @@ action: submit
 gpus: 1
 test: true
 milestone: none
-notes: "Retry the 1-board offline CaptainQA smoke test with scratch bootstrap from a workspace-local Ubuntu base tarball resolved relative to container.def."
+notes: "Retry the 1-board offline CaptainQA smoke test with scratch bootstrap from a workspace-local Ubuntu base tarball addressed by workspace-relative path in %setup."
