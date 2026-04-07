@@ -7,14 +7,17 @@
 #
 # IMPORTANT: Python packages go in setup.sh, NOT here.
 
-Bootstrap: debootstrap
-OSVersion: jammy
-MirrorURL: http://archive.ubuntu.com/ubuntu/
-Include: ca-certificates
+Bootstrap: scratch
+
+%setup
+    ROOTFS="${APPTAINER_ROOTFS:-$SINGULARITY_ROOTFS}"
+    mkdir -p "$ROOTFS"
+    tar -xzf /home/user/shared/images/ubuntu-base-22.04.5-base-amd64.tar.gz -C "$ROOTFS"
 
 %post
     # Install system dependencies
     apt-get update && apt-get install -y --no-install-recommends \
+        bash \
         python3 python3-pip python3-dev \
         ca-certificates \
         tmux nano vim-tiny less curl wget git \
