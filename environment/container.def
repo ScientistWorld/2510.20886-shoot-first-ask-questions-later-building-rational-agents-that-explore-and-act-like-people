@@ -8,7 +8,7 @@
 # IMPORTANT: Python packages go in setup.sh, NOT here.
 
 Bootstrap: docker
-From: quay.io/toolbx/ubuntu-toolbox:22.04
+From: mcr.microsoft.com/devcontainers/base:ubuntu-22.04
 
 %post
     # Install system dependencies
