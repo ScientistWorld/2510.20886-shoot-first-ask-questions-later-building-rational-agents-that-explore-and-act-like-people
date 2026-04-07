@@ -1,20 +1,19 @@
 #!/bin/bash
 # Download all data and models needed for this environment.
 #
-# Estimated total download size: 0 GB (using only local shared resources)
-# Estimated disk usage: 0 GB
+# Estimated total download size: 0 GB if shared Qwen models are already cached.
+# Estimated disk usage: 0 GB in this workspace.
 #
 # This environment uses:
-#   - Qwen2.5-1.5B-Instruct from /home/user/shared/models/
-#   - No external datasets (game is procedurally generated)
-#   - No pretrained models from HuggingFace Hub (using local copies)
+#   - Qwen2.5-1.5B-Instruct or Qwen3-1.7B from /home/user/shared/models/
+#   - The official Battleship boards vendored in method/official_repo
 #
 # Run on a node with internet access BEFORE building the container.
 
 set -e
 cd "$(dirname "$0")"
 
-echo "Checking required resources..."
+echo "Checking required local resources..."
 
 # Check shared models directory
 if [ -d "/home/user/shared/models/Qwen2.5-1.5B-Instruct" ]; then
@@ -37,6 +36,4 @@ if [ -d "/home/user/shared/models/hf" ]; then
 fi
 
 echo ""
-echo "All required resources are available locally."
-echo "No additional downloads needed."
-echo "The game uses procedurally generated boards — no external dataset required."
+echo "If a required model is missing, pre-download it into /home/user/shared/models before submitting."
