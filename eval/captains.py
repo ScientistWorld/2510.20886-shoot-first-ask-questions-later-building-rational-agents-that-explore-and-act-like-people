@@ -27,6 +27,7 @@ from eval.bayesian import (
 )
 from eval.models import extract_answer
 from eval.captain import CaptainAgent, parse_sunk_ships
+from eval.questions import QUESTION_BANK, lookup_question_fn
 
 
 GAME_SETUP_PROMPT = """You are playing the board game Battleship. In this variant, pairs of players collaborate as a team to find the location of ships on the board.
@@ -703,44 +704,10 @@ class BayesMCaptain(GreedyCaptain):
         return "Move"
 
     def choose_move(self, revealed_board, history, questions_remaining, moves_remaining, top_k: int = 100):
-        """Fast move selection using soft-weighted pool based on history.
-
-        Args:
-            top_k: If > 0, keep only top-k boards by soft weight for move selection.
-                   This concentrates the hit probability on the most likely boards.
-        """
-        pool = self._ensure_pool()
-        n_pool = pool.shape[0]
-        if n_pool == 0:
-            return (0, 0)
-
-        hidden_mask = (revealed_board == -1)
-        template_answers = self._get_template_answers()
-
-        # Compute soft weights based on revealed cells and history
-        weights = self._compute_soft_weights_with_history(
-            pool, revealed_board, history, template_answers
+        pf = build_particle_filter_from_revealed(
+            revealed_board, history, n_particles=self.n_particles, seed=42
         )
-
-        # Optionally filter to top-k boards for sharper probability estimates
-        if top_k > 0 and weights.sum() > 0:
-            topk_idx = np.argsort(weights)[-top_k:]
-            topk_pool = pool[topk_idx]
-            topk_weights = weights[topk_idx]
-            ship_mask = (topk_pool != 0)
-            weighted_hits = ship_mask * topk_weights[:, None, None]
-            total_weight = topk_weights.sum()
-            probs = weighted_hits.sum(axis=0) / total_weight if total_weight > 0 else np.zeros((8, 8))
-        else:
-            # Weighted hit probability: each board's weight × whether it has a ship
-            ship_mask = (pool != 0)  # (n_pool, 8, 8)
-            weighted_hits = ship_mask * weights[:, None, None]
-            total_weight = weights.sum()
-            probs = weighted_hits.sum(axis=0) / total_weight if total_weight > 0 else np.zeros((8, 8))
-
-        probs_masked = np.where(hidden_mask, probs, -1.0)
-        best_idx = np.unravel_index(np.argmax(probs_masked), (8, 8))
-        return tuple(int(x) for x in best_idx)
+        return pf.best_move(partial_board=revealed_board)
 
     def ask_question(self, revealed_board, history, questions_remaining, moves_remaining):
         """EIG-based question selection (Bayes-Q) for Bayes-M ablation."""
@@ -752,45 +719,19 @@ class BayesMCaptain(GreedyCaptain):
             response = self.model.generate(prompt, max_tokens=256)
             return extract_answer(response, "question") or "Is there a ship in row A?"
 
-        pool = self._ensure_pool()
-        n_pool = pool.shape[0]
-        if n_pool == 0:
-            return "Is there a ship in row A?"
-
-        template_answers = self._get_template_answers()
-
-        # Template texts in same order as pre-computed answers
-        template_texts = []
-        for row in range(8):
-            template_texts.append(f"Is there a ship in row {chr(ord('A') + row)}?")
-        for col in range(8):
-            template_texts.append(f"Is there a ship in column {col + 1}?")
-        for qr in range(2):
-            for qc in range(2):
-                template_texts.append(
-                    f"Is there a ship in the {'upper' if qr == 0 else 'lower'} {'left' if qc == 0 else 'right'} quadrant?"
-                )
-
-        eps = 0.1
-
-        def h_b(p):
-            if p <= 0 or p >= 1:
-                return 0.0
-            return -p * math.log2(p) - (1 - p) * math.log2(1 - p)
-
+        pf = build_particle_filter_from_revealed(
+            revealed_board, history, n_particles=self.n_particles, seed=42
+        )
+        asked = {q for q, _ in history}
+        best_q = QUESTION_BANK[0].text
         best_eig = -1.0
-        best_q = "Is there a ship in row A?"
-
-        for t_idx, q_text in enumerate(template_texts):
-            yes_count = template_answers[t_idx].sum()
-            p_t = yes_count / n_pool
-            noisy_p = eps + (1 - 2 * eps) * p_t
-            noisy_p = max(0.0, min(1.0, noisy_p))
-            eig = h_b(noisy_p) - h_b(eps)
+        for template in QUESTION_BANK:
+            if template.text in asked:
+                continue
+            eig = pf.compute_eig(template.fn, partial_board=revealed_board)
             if eig > best_eig:
                 best_eig = eig
-                best_q = q_text
-
+                best_q = template.text
         return best_q
 
 
@@ -822,84 +763,25 @@ class BayesQMCaptain(GreedyCaptain):
         return "Move"
 
     def choose_move(self, revealed_board, history, questions_remaining, moves_remaining, top_k: int = 100):
-        """Fast move selection using soft-weighted pool with top-k filtering."""
-        pool = self._ensure_pool()
-        n_pool = pool.shape[0]
-        if n_pool == 0:
-            return (0, 0)
-
-        hidden_mask = (revealed_board == -1)
-        template_answers = self._get_template_answers()
-
-        # Soft weights based on revealed cells AND history
-        weights = self._compute_soft_weights_with_history(
-            pool, revealed_board, history, template_answers
+        pf = build_particle_filter_from_revealed(
+            revealed_board, history, n_particles=self.n_particles, seed=42
         )
-
-        # Top-k filtering: keep only the most consistent boards for sharper hit probs
-        if top_k > 0 and weights.sum() > 0:
-            topk_idx = np.argsort(weights)[-top_k:]
-            topk_pool = pool[topk_idx]
-            topk_weights = weights[topk_idx]
-            ship_mask = (topk_pool != 0)
-            weighted_hits = ship_mask * topk_weights[:, None, None]
-            total_weight = topk_weights.sum()
-            probs = weighted_hits.sum(axis=0) / total_weight if total_weight > 0 else np.zeros((8, 8))
-        else:
-            ship_mask = (pool != 0)
-            weighted_hits = ship_mask * weights[:, None, None]
-            total_weight = weights.sum()
-            probs = weighted_hits.sum(axis=0) / total_weight if total_weight > 0 else np.zeros((8, 8))
-
-        probs_masked = np.where(hidden_mask, probs, -1.0)
-        best_idx = np.unravel_index(np.argmax(probs_masked), (8, 8))
-        return tuple(int(x) for x in best_idx)
+        return pf.best_move(partial_board=revealed_board)
 
     def ask_question(self, revealed_board, history, questions_remaining, moves_remaining):
-        """Use Bayes-Q to select the best question via EIG maximization using pre-computed answers."""
-        pool = self._ensure_pool()
-        n_pool = pool.shape[0]
-        if n_pool == 0:
-            return "Is there a ship in row A?"
-
-        template_answers = self._get_template_answers()
-
-        # Template texts in same order as pre-computed answers
-        template_texts = []
-        # Row questions (0-7)
-        for row in range(8):
-            template_texts.append(f"Is there a ship in row {chr(ord('A') + row)}?")
-        # Column questions (8-15)
-        for col in range(8):
-            template_texts.append(f"Is there a ship in column {col + 1}?")
-        # Quadrant questions (16-19)
-        for qr in range(2):
-            for qc in range(2):
-                template_texts.append(
-                    f"Is there a ship in the {'upper' if qr == 0 else 'lower'} {'left' if qc == 0 else 'right'} quadrant?"
-                )
-
-        eps = 0.1
-
-        def h_b(p):
-            if p <= 0 or p >= 1:
-                return 0.0
-            return -p * math.log2(p) - (1 - p) * math.log2(1 - p)
-
+        pf = build_particle_filter_from_revealed(
+            revealed_board, history, n_particles=self.n_particles, seed=42
+        )
+        asked = {q for q, _ in history}
+        best_q = QUESTION_BANK[0].text
         best_eig = -1.0
-        best_q = "Is there a ship in row A?"
-
-        # Evaluate EIG for each template using pre-computed answers (vectorized)
-        for t_idx, q_text in enumerate(template_texts):
-            yes_count = template_answers[t_idx].sum()  # fast numpy sum
-            p_t = yes_count / n_pool
-            noisy_p = eps + (1 - 2 * eps) * p_t
-            noisy_p = max(0.0, min(1.0, noisy_p))
-            eig = h_b(noisy_p) - h_b(eps)
+        for template in QUESTION_BANK:
+            if template.text in asked:
+                continue
+            eig = pf.compute_eig(template.fn, partial_board=revealed_board)
             if eig > best_eig:
                 best_eig = eig
-                best_q = q_text
-
+                best_q = template.text
         return best_q
 
 
@@ -916,54 +798,45 @@ class BayesQMDCaptain(BayesQMCaptain):
         One-step lookahead decision: compare expected post-question hit prob
         with current best hit prob.
         """
-        if self.model is None:
-            # Interleave questions and moves: ask with probability qr/(qr+mr).
-            if questions_remaining > 0:
-                p_ask = questions_remaining / (questions_remaining + moves_remaining)
-                if np.random.random() < p_ask:
-                    return "Question"
+        if self.model is None and questions_remaining <= 0:
             return "Move"
         if questions_remaining <= 0:
             return "Move"
 
-        sunk = parse_sunk_ships(revealed_board)
+        pf = build_particle_filter_from_revealed(
+            revealed_board, history, n_particles=self.n_particles, seed=42
+        )
+        current_move = pf.best_move(partial_board=revealed_board)
+        current_hit = pf.compute_hit_probability(*current_move)
 
-        # Get consistent board pool
-        consistent = self.get_consistent_pool(revealed_board)
-        if consistent.shape[0] == 0:
+        best_q = self.ask_question(revealed_board, history, questions_remaining, moves_remaining)
+        q_fn = lookup_question_fn(best_q)
+        if q_fn is None:
             return "Move"
 
-        # Get best question (Bayes-Q)
-        best_q = self.ask_question(revealed_board, history, questions_remaining, moves_remaining)
-        q_fn = self._question_to_fn(best_q, revealed_board)
+        p_yes = DEFAULT_EPSILON + (1 - 2 * DEFAULT_EPSILON) * pf.compute_p_t(
+            q_fn, partial_board=revealed_board
+        )
 
-        # Compute pre-question best move and hit probability from pool
-        hidden_mask = (revealed_board == -1)
-        n = consistent.shape[0]
-        hit_counts = np.sum(consistent != 0, axis=0)
-        probs = hit_counts / n
-        probs_masked = np.where(hidden_mask, probs, -1.0)
-        pre_row, pre_col = np.unravel_index(np.argmax(probs_masked), (8, 8))
-        pre_hit_prob = probs[pre_row, pre_col]
+        yes_pf = build_particle_filter_from_revealed(
+            revealed_board, history + [(best_q, 1)], n_particles=self.n_particles, seed=42
+        )
+        no_pf = build_particle_filter_from_revealed(
+            revealed_board, history + [(best_q, 0)], n_particles=self.n_particles, seed=42
+        )
+        yes_move = yes_pf.best_move(partial_board=revealed_board)
+        no_move = no_pf.best_move(partial_board=revealed_board)
+        expected_post = (
+            p_yes * yes_pf.compute_hit_probability(*yes_move)
+            + (1 - p_yes) * no_pf.compute_hit_probability(*no_move)
+        )
 
-        # Compute p_t for the question (fraction of boards where q_fn = 1)
-        yes_count = sum(1 for fb in consistent if q_fn(fb) == 1)
-        p_t = yes_count / n
-
-        # Compute EIG for the question
-        eig = self.compute_eig_from_pool(consistent, q_fn)
-
-        # Expected post-question hit probability
-        post_hit_prob = pre_hit_prob + self.gamma * eig * (1 - pre_hit_prob)
-
-        # Decision: ask if expected improvement outweighs immediate action
-        if post_hit_prob > pre_hit_prob:
+        if self.gamma * expected_post > current_hit:
             return "Question"
         return "Move"
 
     def _question_to_fn(self, question: str, revealed_board: np.ndarray) -> Callable:
-        """Convert a question string to a function."""
-        all_questions = question_templates_to_functions([question])
-        for _, q_fn in all_questions:
+        q_fn = lookup_question_fn(question)
+        if q_fn is not None:
             return q_fn
-        return lambda b: 1
+        return lambda b, p: 1

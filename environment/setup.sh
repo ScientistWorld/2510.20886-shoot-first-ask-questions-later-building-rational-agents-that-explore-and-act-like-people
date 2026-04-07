@@ -11,14 +11,20 @@ set -e
 
 echo "Installing Python dependencies..."
 
-# Install core ML packages
+# Install runtime dependencies for the official Battleship implementation and
+# the local Hugging Face backend used in place of OpenRouter.
 uv pip install --system \
     numpy \
+    pandas \
+    matplotlib \
+    ipython \
     torch \
     transformers \
     accelerate \
     sentencepiece \
+    python-dotenv \
+    rich \
     2>&1 | tail -5
 
 echo "Dependencies installed successfully."
-python3 -c "import numpy; import torch; import transformers; print(f'numpy={numpy.__version__}, torch={torch.__version__}')"
+python3 -c "import numpy, pandas, torch, transformers; print(f'numpy={numpy.__version__}, pandas={pandas.__version__}, torch={torch.__version__}, transformers={transformers.__version__}')"

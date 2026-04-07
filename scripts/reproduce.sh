@@ -1,32 +1,21 @@
 #!/bin/bash
-# Reproduce the paper's results end-to-end.
-#
-# Assumes:
-#   - Container is built (environment/container.sif)
-#   - Data and models are downloaded (via scripts/download.sh)
-#   - Working directory is /home/user
-#
-# This script runs the full reproduction pipeline.
+# End-to-end reproduction for the offline CaptainQA path.
 
 set -e
 cd /home/user
 
+export BATTLESHIP_LLM_BACKEND=${BATTLESHIP_LLM_BACKEND:-local}
+
 echo "===== Full Reproduction Pipeline ====="
 echo "Started at: $(date)"
 
-# Run baselines first
-echo ""
-echo "=== Running baselines ==="
-bash scripts/baseline.sh
-
-# Run paper's method
 echo ""
 echo "=== Running paper's method ==="
-bash scripts/method.sh
+bash scripts/method.sh "$@"
 
-# Validate
 echo ""
-echo "=== Validating results ==="
+echo "=== Scoring and validating results ==="
+bash scripts/evaluate.sh /home/user/checkpoints/captainqa_results.json
 python3 validate.py --compare
 
 echo ""

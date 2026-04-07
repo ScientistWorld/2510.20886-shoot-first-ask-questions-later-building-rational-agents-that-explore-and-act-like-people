@@ -1,8 +1,8 @@
 # IMPORTANT: Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends. Sleeping blocks the entire pipeline.
-action: pending
+action: submit
 gpus: 1
-test: false
-milestone: method_runs
-notes: ""
+test: true
+milestone: none
+notes: "Smoke-test the offline official CaptainQA path on one board with a local Qwen model, then score and validate the results."

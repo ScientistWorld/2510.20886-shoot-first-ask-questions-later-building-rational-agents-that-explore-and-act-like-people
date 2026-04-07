@@ -1,28 +1,29 @@
 #!/bin/bash
-# Job submission script for Collaborative Battleship reproduction.
-#
-# This runs inside the compute container with:
-#   - Your workspace mounted at /home/user
-#   - GPU(s) available
-#   - No internet access (all data must be pre-downloaded)
+# Test-node smoke test for the offline official CaptainQA pipeline.
 
 set -e
 cd /home/user
 
-echo "===== Collaborative Battleship Reproduction ====="
+export BATTLESHIP_LLM_BACKEND=${BATTLESHIP_LLM_BACKEND:-local}
+
+echo "===== Collaborative Battleship Official Offline Smoke Test ====="
 echo "Job started at: $(date)"
 
-# Step 1: Smoke test the game engine
 echo ""
-echo "=== Step 1: Smoke test game engine ==="
-python3 method/test_engine.py
+echo "=== Step 1: Run 1-board CaptainQA smoke test ==="
+bash scripts/method.sh \
+  --captains random greedy lm bayes_qm bayes_qmd \
+  --boards B01 \
+  --seeds 0 \
+  --map-samples 128 \
+  --eig-samples 128 \
+  --eig-k 3 \
+  --output /home/user/checkpoints/captainqa_results.json
 
-# Step 2: Run full evaluation
 echo ""
-echo "=== Step 2: Full evaluation ==="
-python3 eval/run.py
+echo "=== Step 2: Score smoke-test results ==="
+bash scripts/evaluate.sh /home/user/checkpoints/captainqa_results.json
 
-# Step 3: Validate results
 echo ""
 echo "=== Step 3: Validation ==="
 python3 validate.py --compare 2>&1 || true

@@ -16,6 +16,7 @@ import numpy as np
 from typing import Optional, Tuple, Dict, Any
 
 from eval.battleship import Board, HIDDEN, WATER, board_to_numpy_repr
+from eval.questions import lookup_question_fn
 
 
 # Board symbol mapping for prompts
@@ -272,6 +273,10 @@ class SpotterAgent:
         Compute the ground truth answer programmatically.
         Used as fallback when model-based answering fails.
         """
+        q_fn = lookup_question_fn(question)
+        if q_fn is not None:
+            return int(q_fn(full_board, partial_board))
+
         question_lower = question.lower()
 
         # Check if question asks about a ship in a row
@@ -326,7 +331,10 @@ def oracle_spotter(full_board: np.ndarray, partial_board: np.ndarray, question: 
     Oracle Spotter: always returns the correct answer.
     Used for evaluating the Bayes-Q/M strategies.
     """
-    # Simple ground truth computation
+    q_fn = lookup_question_fn(question)
+    if q_fn is not None:
+        return int(q_fn(full_board, partial_board))
+
     question_lower = question.lower()
 
     row_match = re.search(r"row\s+([a-h])", question_lower)

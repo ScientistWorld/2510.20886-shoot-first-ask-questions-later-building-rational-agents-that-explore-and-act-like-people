@@ -48,6 +48,17 @@
           "redundant_qs": 0.0,
           "won": 0.0
         },
+        "lm": {
+          "type": "baseline",
+          "f1": 0.367,
+          "precision": 0.279,
+          "recall": 0.538,
+          "moves": 31.389,
+          "questions": 14.907,
+          "eig": 0.242,
+          "redundant_qs": 0.185,
+          "won": 0.0
+        },
         "bayes_qm": {
           "type": "proposed",
           "f1": 0.741,

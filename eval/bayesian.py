@@ -16,6 +16,7 @@ from typing import List, Tuple, Optional, Callable, Dict
 import math
 
 from eval.battleship import Board, BoardGenerator, HIDDEN, WATER, BOARD_SIZE, SHIP_CODES
+from eval.questions import QUESTION_BANK, lookup_question_fn
 
 
 # Binary entropy function
@@ -101,7 +102,12 @@ class ParticleFilter:
             for p in self.particles:
                 p.weight = 1.0 / n
 
-    def update(self, question_fn: Callable[[np.ndarray], int], observed_answer: int):
+    def update(
+        self,
+        question_fn: Callable[[np.ndarray, np.ndarray], int],
+        observed_answer: int,
+        partial_board: Optional[np.ndarray] = None,
+    ):
         """
         Update particle weights based on an observed answer.
 
@@ -111,7 +117,10 @@ class ParticleFilter:
             observed_answer: The observed answer (1=yes, 0=no)
         """
         for p in self.particles:
-            predicted = question_fn(p.full_board)
+            board_partial = partial_board
+            if board_partial is None:
+                board_partial = np.full_like(p.full_board, HIDDEN)
+            predicted = question_fn(p.full_board, board_partial)
             if predicted == observed_answer:
                 p.weight *= (1 - self.epsilon)
             else:
@@ -119,7 +128,11 @@ class ParticleFilter:
         self.normalize_weights()
         self.resample()
 
-    def compute_p_t(self, question_fn: Callable[[np.ndarray], int]) -> float:
+    def compute_p_t(
+        self,
+        question_fn: Callable[[np.ndarray, np.ndarray], int],
+        partial_board: Optional[np.ndarray] = None,
+    ) -> float:
         """
         Compute p_t = Pr(A_t = 1 | x, H) = fraction of weighted mass predicting "yes".
 
@@ -131,13 +144,17 @@ class ParticleFilter:
         """
         yes_mass = 0.0
         for p in self.particles:
-            if question_fn(p.full_board) == 1:
+            board_partial = partial_board
+            if board_partial is None:
+                board_partial = np.full_like(p.full_board, HIDDEN)
+            if question_fn(p.full_board, board_partial) == 1:
                 yes_mass += p.weight
         return yes_mass
 
     def compute_eig(
         self,
-        question_fn: Callable[[np.ndarray], int],
+        question_fn: Callable[[np.ndarray, np.ndarray], int],
+        partial_board: Optional[np.ndarray] = None,
         epsilon: Optional[float] = None,
     ) -> float:
         """
@@ -155,7 +172,7 @@ class ParticleFilter:
         if epsilon is None:
             epsilon = self.epsilon
 
-        p_t = self.compute_p_t(question_fn)
+        p_t = self.compute_p_t(question_fn, partial_board=partial_board)
         noisy_p = epsilon + (1 - 2 * epsilon) * p_t
         noisy_p = max(0.0, min(1.0, noisy_p))
         return binary_entropy(noisy_p) - binary_entropy(epsilon)
@@ -177,7 +194,7 @@ class ParticleFilter:
                 hit_mass += p.weight
         return hit_mass
 
-    def best_move(self) -> Tuple[int, int]:
+    def best_move(self, partial_board: Optional[np.ndarray] = None) -> Tuple[int, int]:
         """
         Select the tile with highest hit probability under current belief.
         Returns (row, col) of the best move.
@@ -186,6 +203,8 @@ class ParticleFilter:
         best_move = (0, 0)
         for r in range(8):
             for c in range(8):
+                if partial_board is not None and partial_board[r, c] != HIDDEN:
+                    continue
                 prob = self.compute_hit_probability(r, c)
                 if prob > best_prob:
                     best_prob = prob
@@ -261,66 +280,15 @@ def question_templates_to_functions(questions: List[str]) -> List[Tuple[str, Cal
     template-based questions that can be evaluated programmatically.
     """
     result = []
-
-    # Template questions that can be programmatically evaluated
-    templates = []
-
-    # Row/column questions
-    for row in range(BOARD_SIZE):
-        row_letter = chr(ord('A') + row)
-        templates.append(
-            (f"Is there a ship in row {row_letter}?",
-             lambda b, r=row: int(np.any(b[r, :] != WATER)))
-        )
-
-    for col in range(BOARD_SIZE):
-        templates.append(
-            (f"Is there a ship in column {col + 1}?",
-             lambda b, c=col: int(np.any(b[:, c] != WATER)))
-        )
-
-    # Quadrant questions
-    half = BOARD_SIZE // 2
-    for qr in range(2):
-        for qc in range(2):
-            templates.append(
-                (f"Is there a ship in the {'upper' if qr == 0 else 'lower'} {'left' if qc == 0 else 'right'} quadrant?",
-                 lambda b, qr=qr, qc=qc: int(np.any(
-                     b[qr*half:(qr+1)*half, qc*half:(qc+1)*half] != WATER)))
-            )
-
-    # Ship-specific questions
-    for ship_code, ship_name in SHIP_CODES.items():
-        # Use default args to capture loop variable values
-        def is_ship_at(board, code=ship_code):
-            rows, cols = np.where(board == code)
-            if len(rows) == 0:
-                return 0
-            return int(len(np.unique(rows)) == 1) if len(rows) > 0 else 0
-
-        def ship_orient(board, code=ship_code):
-            rows, cols = np.where(board == code)
-            if len(rows) == 0:
-                return 0
-            return int(len(np.unique(rows)) == 1)  # horizontal if all same row
-
-        templates.append(
-            (f"Is the {ship_name} ship horizontal?",
-             lambda b, fn=is_ship_at: fn(b))
-        )
-
-    # Add the provided questions
+    seen = set()
     for q_text in questions:
-        # For questions we can't programmatically evaluate, use a dummy
-        def dummy_fn(b, q=q_text):
-            # Return "yes" for 50% of boards as a fallback
-            return 1
-        result.append((q_text, dummy_fn))
-
-    # Add template questions
-    for q_text, q_fn in templates:
-        result.append((q_text, q_fn))
-
+        q_fn = lookup_question_fn(q_text)
+        if q_fn is not None:
+            result.append((q_text, q_fn))
+            seen.add(q_text)
+    for template in QUESTION_BANK:
+        if template.text not in seen:
+            result.append((template.text, template.fn))
     return result
 
 
@@ -395,7 +363,7 @@ def build_particle_filter_from_revealed(
             if q_fns:
                 _, q_fn = q_fns[0]
                 try:
-                    answer = q_fn(fb)
+                    answer = q_fn(fb, revealed_board)
                     if answer != expected_answer:
                         consistent_with_history = False
                         break
