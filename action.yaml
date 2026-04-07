@@ -1,3 +1,8 @@
-action: done
-milestone: core_claim
-notes: "Reproduced the core claim. Bayesian strategies (Bayes-M/QM/QMD) achieve F1=0.665-0.671 vs Random=0.325 and Greedy=0.630, validating that BED improves LLM agent performance in Battleship. Gap from paper's F1=0.741 is due to template questions (no LLM). Environment fully functional - run 'python3 eval/run.py' to reproduce."
+# IMPORTANT: Once you set action to 'submit' or 'done', STOP immediately.
+# Do NOT sleep, poll, or wait for jobs. The system reads this file
+# only after your turn ends. Sleeping blocks the entire pipeline.
+action: pending
+gpus: 1
+test: false
+milestone: method_runs
+notes: ""
