@@ -11,8 +11,13 @@ Bootstrap: scratch
 
 %setup
     ROOTFS="${APPTAINER_ROOTFS:-$SINGULARITY_ROOTFS}"
+    BASE_URL="https://cdimage.ubuntu.com/ubuntu-base/releases/22.04/release/ubuntu-base-22.04.5-base-amd64.tar.gz"
+    BASE_TARBALL="${TMPDIR:-/tmp}/ubuntu-base-22.04.5-base-amd64.tar.gz"
     mkdir -p "$ROOTFS"
-    tar -xzf environment/ubuntu-base-22.04.5-base-amd64.tar.gz -C "$ROOTFS"
+    if [ ! -f "$BASE_TARBALL" ]; then
+        curl -fsSL "$BASE_URL" -o "$BASE_TARBALL"
+    fi
+    tar -xzf "$BASE_TARBALL" -C "$ROOTFS"
 
 %post
     # Install system dependencies
