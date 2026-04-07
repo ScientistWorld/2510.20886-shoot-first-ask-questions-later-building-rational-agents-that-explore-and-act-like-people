@@ -7,8 +7,10 @@
 #
 # IMPORTANT: Python packages go in setup.sh, NOT here.
 
-Bootstrap: docker
-From: mcr.microsoft.com/devcontainers/base:ubuntu-22.04
+Bootstrap: debootstrap
+OSVersion: jammy
+MirrorURL: http://archive.ubuntu.com/ubuntu/
+Include: ca-certificates
 
 %post
     # Install system dependencies
