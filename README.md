@@ -82,7 +82,7 @@ The board is treated as a binary classification problem: ship tiles are positive
 For a question q evaluated against particle j, the "yes" probability is p̂ = Σ w_j × 1{f_j(board_j) = 1}. EIG = H_b(ε + (1-2ε)p̂) - H_b(ε) where H_b is binary entropy and ε=0.1 is the BSC noise parameter. Higher EIG = more informative question. Maximum possible EIG ≈ 0.531 bits.
 
 ### Win Rate
-Fraction of games where all ships are sunk within 40 moves. Ties broken by F1 score.
+Pairwise board-matched comparison: the winner is the Captain that sinks all ships in fewer moves, with F1 used as a tiebreaker. This is reported in the paper, but the reusable scoring target in this workspace focuses on directly computed per-game metrics.
 
 ### SpotterQA Accuracy
 Fraction of questions where the Spotter's answer matches the gold annotation. 931 gold questions from human-human games.
@@ -107,7 +107,7 @@ SpotterQA: Code generation + CoT boosts accuracy by ~14.7pp over base across 15 
 
 1. Generate 18 random Battleship boards (8×8, ships lengths 2/3/4/5, no adjacency)
 2. Run 3 games per board (54 total) with fixed random seed
-3. Use oracle Spotter (ground truth answers) to isolate Captain quality
+3. Use a fixed high-quality Spotter for all Captain strategies. In the paper this is GPT-5 `(CoT+Code)`, and the Captain-side EIG uses `ε=0.1`, calibrated from that Spotter's observed accuracy.
 4. Evaluate F1, EIG, moves, questions per game; aggregate with mean/std
 5. For SpotterQA: evaluate on gold question set or synthetic QA pairs
 
@@ -202,6 +202,27 @@ SpotterQA: Code generation + CoT boosts accuracy by ~14.7pp over base across 15 
 **Current: none**
 
 ## Progress Log
+
+### [2026-04-08 00:25] - none
+- Replaced the brittle scratch-based Apptainer definition with a standard Docker base and restored the required separation between `environment/container.def` and `environment/setup.sh`
+- Tightened CaptainQA scoring so `scores.json` only reports directly computed metrics aligned with the reusable reference contract
+- Updated the offline runner and documentation to better match the paper's fixed-Spotter CaptainQA setup
+
+### [2026-04-08 00:40] - none
+- Environment build failed before job submission because Docker Hub rate-limited the `nvidia/cuda` base image pull
+- Switched `environment/container.def` back to a Docker-Hub-free Ubuntu bootstrap tarball so the container build no longer depends on unauthenticated registry pulls
+
+### [2026-04-08 00:50] - none
+- The Ubuntu tarball bootstrap still failed under fakeroot because `tar` tried to preserve source ownerships that are invalid in this namespace
+- Updated the `%setup` extraction command to use `--no-same-owner --no-same-permissions` so the bootstrap can unpack cleanly on the cluster
+
+### [2026-04-08 21:13] - none
+- The next retry got past container bootstrap and failed in `environment/setup.sh` while `uv pip install --system` tried to install `optimum`
+- Trimmed `setup.sh` to the minimal runtime dependencies used by the offline CaptainQA path and switched to `python3 -m pip install --break-system-packages` to avoid the overlay-specific `uv` install failure
+
+### [2026-04-08 21:13] - none
+- The follow-up retry still tried to install into `/usr/local`, which failed again under the cluster overlay with `Invalid argument (os error 22)`
+- Switched Python dependency installation to an explicit non-system target at `/opt/paper_python` and exported that path from all runtime scripts so the job no longer depends on mutating system site-packages
 
 ### [2026-04-07 21:45] - none
 - Audited the previous workspace state and found that the claimed results came from a template-question scaffold rather than the paper's actual LM question-generation pipeline

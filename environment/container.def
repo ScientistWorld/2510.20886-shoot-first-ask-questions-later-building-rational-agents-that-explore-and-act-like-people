@@ -3,8 +3,18 @@
 # Keep this file limited to OS-level dependencies so setup.sh remains the
 # only place that installs Python packages.
 
-Bootstrap: docker
-From: nvidia/cuda:12.4.1-runtime-ubuntu22.04
+Bootstrap: scratch
+
+%setup
+    ROOTFS="${APPTAINER_ROOTFS:-$SINGULARITY_ROOTFS}"
+    BASE_URL="https://cdimage.ubuntu.com/ubuntu-base/releases/22.04/release/ubuntu-base-22.04.5-base-amd64.tar.gz"
+    BASE_TARBALL="${TMPDIR:-/tmp}/ubuntu-base-22.04.5-base-amd64.tar.gz"
+
+    mkdir -p "$ROOTFS"
+    if [ ! -f "$BASE_TARBALL" ]; then
+        curl -fsSL "$BASE_URL" -o "$BASE_TARBALL"
+    fi
+    tar --no-same-owner --no-same-permissions -xzf "$BASE_TARBALL" -C "$ROOTFS"
 
 %post
     export DEBIAN_FRONTEND=noninteractive

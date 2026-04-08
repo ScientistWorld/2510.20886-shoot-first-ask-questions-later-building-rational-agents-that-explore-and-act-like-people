@@ -16,9 +16,10 @@
 5. Shell scripts now target the offline official runner instead of the broken `eval/run.py` entrypoint.
 6. The environment packaging now follows the required split:
    - `environment/container.def` contains only OS-level dependencies
-   - `environment/setup.sh` contains Python package installation via `uv pip install --system`
+   - `environment/setup.sh` contains Python package installation only, separate from container bootstrap
 7. The method runner can keep the Spotter fixed independently of the Captain model, matching the paper's CaptainQA setup more closely.
 8. CaptainQA scoring now only reports directly computed per-game metrics that cleanly match the reusable scoring contract.
+9. The runtime shell scripts now export a dedicated Python package path (`/opt/paper_python`) so compute jobs can import dependencies without writing into system site-packages.
 
 ## Results Achieved
 
@@ -39,9 +40,21 @@ The previous template-question scaffold has been retired from scoring because it
 2. The earlier local scaffold replaced LM question generation with fixed templates, so its reported numbers were not milestone-valid for this paper.
 3. The official repository is tied to OpenRouter by default; an offline local backend was required because compute nodes have no internet and paid APIs are disallowed.
 4. The prior container definition bundled Python installs directly into `container.def`, which violated the environment contract and likely contributed to repeated build instability. This turn moves those installs back into `setup.sh`.
+5. The subsequent retry failed before `%post` because Apptainer hit Docker Hub's unauthenticated pull-rate limit while fetching `nvidia/cuda:12.4.1-runtime-ubuntu22.04`.
+6. The direct Ubuntu tarball bootstrap then failed in `%setup` because fakeroot could not apply some archived uid/gid ownerships during extraction.
+7. After the bootstrap fix, `environment/setup.sh` still failed because `uv pip install --system` hit an overlay filesystem error while installing `optimum`, which is not required by the active offline CaptainQA path.
+8. After trimming the dependency list, the install backend still targeted `/usr/local` and failed on the same overlay class; the environment now installs into `/opt/paper_python` instead.
 
 ## Deviations From Paper
 
 1. Model substitution: the paper reports GPT-4o, GPT-5, and Llama-4-Scout. This reproduction uses a local cached Qwen instruct model because paid/internet APIs are unavailable on compute nodes.
 2. Spotter substitution: the paper fixes the CaptainQA Spotter to GPT-5 with CoT+Code. This reproduction keeps a single fixed local Spotter implementation for all captain conditions because API access is unavailable.
 3. Scope reduction: this turn focuses on CaptainQA first. SpotterQA and Guess Who? are not yet rerun in the faithful offline pipeline.
+
+## Latest Retry Plan
+
+1. Avoid Docker Hub entirely during environment build by bootstrapping Ubuntu from the direct `cdimage.ubuntu.com` tarball.
+2. Extract the Ubuntu base tarball without preserving archived ownership/perms so it works under the cluster's fakeroot namespace.
+3. Keep `setup.sh` limited to the runtime dependencies imported by the offline CaptainQA smoke test and install them into `/opt/paper_python`.
+4. Export `/opt/paper_python` from the runtime shell scripts so the method and evaluator see the installed packages.
+5. Re-run the same 1-board GPU smoke test once the environment builds.

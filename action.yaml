@@ -5,4 +5,4 @@ action: submit
 gpus: 1
 test: true
 milestone: none
-notes: "GPU smoke test for the faithful offline CaptainQA pipeline after fixing container packaging and aligning runner/scoring with the paper's fixed-Spotter setup."
+notes: "Retry the 1-board GPU smoke test after moving Python package installs to `/opt/paper_python` and exporting that path from the runtime scripts, avoiding writes to system site-packages."

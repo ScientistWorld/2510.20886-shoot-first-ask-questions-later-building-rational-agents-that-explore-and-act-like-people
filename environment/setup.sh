@@ -10,10 +10,15 @@
 set -e
 
 echo "Installing Python dependencies..."
+TARGET_DIR=/opt/paper_python
 
-# Install runtime dependencies for the official Battleship implementation and
-# the local Hugging Face backend used in place of OpenRouter.
-uv pip install --system \
+mkdir -p "$TARGET_DIR"
+
+# Install only the runtime dependencies used by the faithful offline
+# CaptainQA smoke-test path. Avoid legacy benchmark extras that are not used
+# by `method/run_official_captain.py` and were causing overlay install errors.
+python3 -m pip install \
+    --target "$TARGET_DIR" \
     numpy \
     pandas \
     matplotlib \
@@ -23,11 +28,8 @@ uv pip install --system \
     accelerate \
     sentencepiece \
     python-dotenv \
-    rich \
     tqdm \
-    scipy \
-    openai \
     2>&1 | tail -5
 
 echo "Dependencies installed successfully."
-python3 -c "import numpy, pandas, torch, transformers; print(f'numpy={numpy.__version__}, pandas={pandas.__version__}, torch={torch.__version__}, transformers={transformers.__version__}')"
+PYTHONPATH="$TARGET_DIR${PYTHONPATH:+:$PYTHONPATH}" python3 -c "import numpy, pandas, torch, transformers; print(f'numpy={numpy.__version__}, pandas={pandas.__version__}, torch={torch.__version__}, transformers={transformers.__version__}')"

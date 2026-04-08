@@ -9,6 +9,7 @@ set -e
 cd /home/user
 
 export BATTLESHIP_LLM_BACKEND=${BATTLESHIP_LLM_BACKEND:-local}
+export PYTHONPATH=/opt/paper_python${PYTHONPATH:+:$PYTHONPATH}
 
 echo "Running captain experiments with backend: $BATTLESHIP_LLM_BACKEND"
 python3 method/run_official_captain.py "$@"

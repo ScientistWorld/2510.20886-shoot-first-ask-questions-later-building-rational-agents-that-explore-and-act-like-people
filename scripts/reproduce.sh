@@ -5,6 +5,7 @@ set -e
 cd /home/user
 
 export BATTLESHIP_LLM_BACKEND=${BATTLESHIP_LLM_BACKEND:-local}
+export PYTHONPATH=/opt/paper_python${PYTHONPATH:+:$PYTHONPATH}
 
 echo "===== Full Reproduction Pipeline ====="
 echo "Started at: $(date)"

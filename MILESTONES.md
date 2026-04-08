@@ -9,6 +9,22 @@
 - Tightened CaptainQA scoring so `scores.json` only reports directly computed metrics aligned with the reusable reference contract
 - Updated the offline runner and documentation to better match the paper's fixed-Spotter CaptainQA setup
 
+### [2026-04-08 00:40] - none
+- Environment build failed before job submission because Docker Hub rate-limited the `nvidia/cuda` base image pull
+- Switched `environment/container.def` back to a Docker-Hub-free Ubuntu bootstrap tarball so the container build no longer depends on unauthenticated registry pulls
+
+### [2026-04-08 00:50] - none
+- The Ubuntu tarball bootstrap still failed under fakeroot because `tar` tried to preserve source ownerships that are invalid in this namespace
+- Updated the `%setup` extraction command to use `--no-same-owner --no-same-permissions` so the bootstrap can unpack cleanly on the cluster
+
+### [2026-04-08 21:13] - none
+- The next retry got past container bootstrap and failed in `environment/setup.sh` while `uv pip install --system` tried to install `optimum`
+- Trimmed `setup.sh` to the minimal runtime dependencies used by the offline CaptainQA path and switched to `python3 -m pip install --break-system-packages` to avoid the overlay-specific `uv` install failure
+
+### [2026-04-08 21:13] - none
+- The follow-up retry still tried to install into `/usr/local`, which failed again under the cluster overlay with `Invalid argument (os error 22)`
+- Switched Python dependency installation to an explicit non-system target at `/opt/paper_python` and exported that path from all runtime scripts so the job no longer depends on mutating system site-packages
+
 ### [2026-04-07 21:45] - none
 - Audited the previous workspace state and found that the claimed results came from a template-question scaffold rather than the paper's actual LM question-generation pipeline
 - Patched the official repository to use a local Hugging Face backend instead of OpenRouter

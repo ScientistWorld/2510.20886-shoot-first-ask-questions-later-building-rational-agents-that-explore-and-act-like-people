@@ -7,6 +7,7 @@
 
 set -e
 cd /home/user
+export PYTHONPATH=/opt/paper_python${PYTHONPATH:+:$PYTHONPATH}
 
 RAW_RESULTS=${1:-/home/user/checkpoints/captainqa_results.json}
 

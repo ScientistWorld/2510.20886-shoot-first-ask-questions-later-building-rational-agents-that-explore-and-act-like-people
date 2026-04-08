@@ -5,6 +5,7 @@ set -e
 cd /home/user
 
 export BATTLESHIP_LLM_BACKEND=${BATTLESHIP_LLM_BACKEND:-local}
+export PYTHONPATH=/opt/paper_python${PYTHONPATH:+:$PYTHONPATH}
 CAPTAIN_MODEL=${CAPTAIN_MODEL:-/home/user/shared/models/Qwen2.5-1.5B-Instruct}
 SPOTTER_MODEL=${SPOTTER_MODEL:-$CAPTAIN_MODEL}
 
