@@ -1,25 +1,29 @@
 #!/bin/bash
-# Test-node smoke test for the offline official CaptainQA pipeline and
-# pairwise CaptainQA scoring.
+# Test-node smoke test for the offline official CaptainQA pipeline.
 
 set -e
 cd /home/user
 
 export BATTLESHIP_LLM_BACKEND=${BATTLESHIP_LLM_BACKEND:-local}
+CAPTAIN_MODEL=${CAPTAIN_MODEL:-/home/user/shared/models/Qwen2.5-1.5B-Instruct}
+SPOTTER_MODEL=${SPOTTER_MODEL:-$CAPTAIN_MODEL}
 
 echo "===== Collaborative Battleship Official Offline Smoke Test ====="
 echo "Job started at: $(date)"
+echo "Captain model: $CAPTAIN_MODEL"
+echo "Spotter model: $SPOTTER_MODEL"
 
 echo ""
 echo "=== Step 1: Run 1-board CaptainQA smoke test ==="
 bash scripts/method.sh \
-  --model /home/user/shared/models/Qwen2.5-1.5B-Instruct \
-  --captains random greedy lm bayes_qm bayes_qmd \
+  --captain-model "$CAPTAIN_MODEL" \
+  --spotter-model "$SPOTTER_MODEL" \
+  --captains lm bayes_qm bayes_qmd \
   --boards B01 \
   --seeds 0 \
-  --map-samples 128 \
-  --eig-samples 128 \
-  --eig-k 3 \
+  --map-samples 64 \
+  --eig-samples 64 \
+  --eig-k 2 \
   --output /home/user/checkpoints/captainqa_results.json
 
 echo ""

@@ -18,6 +18,7 @@
 - [x] Local Hugging Face backend shim for offline inference
 - [x] Method runner writes raw per-game results
 - [x] Eval code aggregates raw results without importing `method/`
+- [x] Runner supports fixed-Spotter evaluation setup
 - [ ] CaptainQA offline pipeline validated on compute
 - [ ] Larger CaptainQA run completed
 

@@ -17,7 +17,8 @@
 6. The environment packaging now follows the required split:
    - `environment/container.def` contains only OS-level dependencies
    - `environment/setup.sh` contains Python package installation via `uv pip install --system`
-7. CaptainQA scoring now computes a real pairwise `win_rate` over board-matched runs, matching the paper's evaluation more closely than the previous `is_won` placeholder.
+7. The method runner can keep the Spotter fixed independently of the Captain model, matching the paper's CaptainQA setup more closely.
+8. CaptainQA scoring now only reports directly computed per-game metrics that cleanly match the reusable scoring contract.
 
 ## Results Achieved
 

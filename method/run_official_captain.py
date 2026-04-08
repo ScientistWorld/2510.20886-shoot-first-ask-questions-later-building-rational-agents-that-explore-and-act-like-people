@@ -36,9 +36,14 @@ CAPTAIN_TYPES = {
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description="Run offline CaptainQA benchmarks.")
     parser.add_argument(
-        "--model",
+        "--captain-model",
         default="/home/user/shared/models/Qwen2.5-1.5B-Instruct",
-        help="Local model path or alias.",
+        help="Local model path or alias for the captain LM.",
+    )
+    parser.add_argument(
+        "--spotter-model",
+        default=None,
+        help="Optional local model path or alias for the fixed Spotter LM. Defaults to captain model.",
     )
     parser.add_argument(
         "--captains",
@@ -93,7 +98,8 @@ def run_single_game(
     captain_name: str,
     board_id: str,
     seed: int,
-    model_name: str,
+    captain_model_name: str,
+    spotter_model_name: str,
     map_samples: int,
     eig_samples: int,
     eig_k: int,
@@ -108,7 +114,7 @@ def run_single_game(
         captain = create_captain(
             captain_type=CAPTAIN_TYPES[captain_name],
             seed=seed,
-            llm=model_name,
+            llm=captain_model_name,
             board_id=board_id,
             map_samples=map_samples,
             eig_samples=eig_samples,
@@ -120,7 +126,7 @@ def run_single_game(
             spotter_type="CodeSpotterModel",
             board_id=board_id,
             board_experiment="collaborative",
-            llm=model_name,
+            llm=spotter_model_name,
             temperature=None,
             use_cot=True,
             json_path=str(spotter_log),
@@ -140,6 +146,8 @@ def run_single_game(
             "captain": captain_name,
             "board_id": board_id,
             "seed": seed,
+            "captain_model": captain_model_name,
+            "spotter_model": spotter_model_name,
             "metrics": {
                 "f1": score["f1_score"],
                 "precision": score["precision"],
@@ -156,6 +164,7 @@ def run_single_game(
 def main() -> None:
     args = parse_args()
     os.environ.setdefault("BATTLESHIP_LLM_BACKEND", "local")
+    spotter_model = args.spotter_model or args.captain_model
 
     results = []
     total = len(args.captains) * len(args.boards) * len(args.seeds)
@@ -173,7 +182,8 @@ def main() -> None:
                         captain_name=captain_name,
                         board_id=board_id,
                         seed=seed,
-                        model_name=args.model,
+                        captain_model_name=args.captain_model,
+                        spotter_model_name=spotter_model,
                         map_samples=args.map_samples,
                         eig_samples=args.eig_samples,
                         eig_k=args.eig_k,
@@ -184,7 +194,15 @@ def main() -> None:
     output_path = Path(args.output)
     output_path.parent.mkdir(parents=True, exist_ok=True)
     with output_path.open("w") as handle:
-        json.dump({"games": results}, handle, indent=2)
+        json.dump(
+            {
+                "captain_model": args.captain_model,
+                "spotter_model": spotter_model,
+                "games": results,
+            },
+            handle,
+            indent=2,
+        )
     print(f"Wrote raw results to {output_path}")
 
 

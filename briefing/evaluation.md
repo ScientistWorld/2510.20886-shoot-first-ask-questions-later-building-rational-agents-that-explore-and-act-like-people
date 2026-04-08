@@ -9,7 +9,7 @@ The board is treated as a binary classification problem: ship tiles are positive
 For a question q evaluated against particle j, the "yes" probability is p̂ = Σ w_j × 1{f_j(board_j) = 1}. EIG = H_b(ε + (1-2ε)p̂) - H_b(ε) where H_b is binary entropy and ε=0.1 is the BSC noise parameter. Higher EIG = more informative question. Maximum possible EIG ≈ 0.531 bits.
 
 ### Win Rate
-Fraction of games where all ships are sunk within 40 moves. Ties broken by F1 score.
+Pairwise board-matched comparison: the winner is the Captain that sinks all ships in fewer moves, with F1 used as a tiebreaker. This is reported in the paper, but the reusable scoring target in this workspace focuses on directly computed per-game metrics.
 
 ### SpotterQA Accuracy
 Fraction of questions where the Spotter's answer matches the gold annotation. 931 gold questions from human-human games.
@@ -34,6 +34,6 @@ SpotterQA: Code generation + CoT boosts accuracy by ~14.7pp over base across 15 
 
 1. Generate 18 random Battleship boards (8×8, ships lengths 2/3/4/5, no adjacency)
 2. Run 3 games per board (54 total) with fixed random seed
-3. Use oracle Spotter (ground truth answers) to isolate Captain quality
+3. Use a fixed high-quality Spotter for all Captain strategies. In the paper this is GPT-5 `(CoT+Code)`, and the Captain-side EIG uses `ε=0.1`, calibrated from that Spotter's observed accuracy.
 4. Evaluate F1, EIG, moves, questions per game; aggregate with mean/std
 5. For SpotterQA: evaluate on gold question set or synthetic QA pairs

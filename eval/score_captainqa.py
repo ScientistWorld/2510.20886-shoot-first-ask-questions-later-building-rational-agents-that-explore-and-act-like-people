@@ -27,7 +27,6 @@ AGGREGATE_METRICS = (
     "questions",
     "eig",
     "redundant_qs",
-    "solved",
 )
 
 

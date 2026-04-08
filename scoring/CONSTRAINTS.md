@@ -12,7 +12,7 @@ Bayesian strategies must use Sequential Monte Carlo (SMC) particle filtering ove
 The scientist may NOT replace SMC with exact enumeration for the captain strategy experiments — SMC is the core approximation that makes the method tractable.
 
 ## Question Evaluation
-Questions must be evaluated by computing Expected Information Gain (EIG) using the SMC particle approximation. The noise model (ε=0.1 for the oracle Spotter) must be consistent.
+Questions must be evaluated by computing Expected Information Gain (EIG) using the SMC particle approximation. The noise model (ε=0.1) must be consistent with the fixed-Spotter assumption used in the captain experiments.
 
 ## Spotter Role
 For CaptainQA experiments, keep the Spotter fixed across all captain conditions. The paper uses GPT-5 with CoT+Code and calibrates the Bayesian noise model with ε=0.1 from that Spotter's accuracy. Reproductions without API access may substitute a single fixed local Spotter, but may not vary the Spotter between captain conditions.

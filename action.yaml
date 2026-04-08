@@ -5,4 +5,4 @@ action: submit
 gpus: 1
 test: true
 milestone: none
-notes: "Smoke test the official offline CaptainQA pipeline after fixing the container/setup split and correcting pairwise win-rate scoring."
+notes: "GPU smoke test for the faithful offline CaptainQA pipeline after fixing container packaging and aligning runner/scoring with the paper's fixed-Spotter setup."
