@@ -14,6 +14,10 @@
    - `method/run_official_captain.py` writes raw per-game outputs
    - `eval/score_captainqa.py` aggregates raw outputs into `scoring/scores.json`
 5. Shell scripts now target the offline official runner instead of the broken `eval/run.py` entrypoint.
+6. The environment packaging now follows the required split:
+   - `environment/container.def` contains only OS-level dependencies
+   - `environment/setup.sh` contains Python package installation via `uv pip install --system`
+7. CaptainQA scoring now computes a real pairwise `win_rate` over board-matched runs, matching the paper's evaluation more closely than the previous `is_won` placeholder.
 
 ## Results Achieved
 
@@ -33,8 +37,10 @@ The previous template-question scaffold has been retired from scoring because it
 1. The workspace previously pointed every main script at `eval/run.py`, which does not exist.
 2. The earlier local scaffold replaced LM question generation with fixed templates, so its reported numbers were not milestone-valid for this paper.
 3. The official repository is tied to OpenRouter by default; an offline local backend was required because compute nodes have no internet and paid APIs are disallowed.
+4. The prior container definition bundled Python installs directly into `container.def`, which violated the environment contract and likely contributed to repeated build instability. This turn moves those installs back into `setup.sh`.
 
 ## Deviations From Paper
 
 1. Model substitution: the paper reports GPT-4o, GPT-5, and Llama-4-Scout. This reproduction uses a local cached Qwen instruct model because paid/internet APIs are unavailable on compute nodes.
-2. Scope reduction: this turn focuses on CaptainQA first. SpotterQA and Guess Who? are not yet rerun in the faithful offline pipeline.
+2. Spotter substitution: the paper fixes the CaptainQA Spotter to GPT-5 with CoT+Code. This reproduction keeps a single fixed local Spotter implementation for all captain conditions because API access is unavailable.
+3. Scope reduction: this turn focuses on CaptainQA first. SpotterQA and Guess Who? are not yet rerun in the faithful offline pipeline.

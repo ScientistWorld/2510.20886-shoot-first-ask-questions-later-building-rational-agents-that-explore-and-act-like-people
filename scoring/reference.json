@@ -1,7 +1,7 @@
 {
   "experiments": {
     "captainqa_overall": {
-      "description": "CaptainQA: Full game performance on Battleship with oracle Spotter (54 games, 18 boards × 3 seeds). Bayes strategies use SMC particles to select questions (Bayes-Q) and moves (Bayes-M).",
+      "description": "CaptainQA: Full game performance on Battleship over 54 games (18 boards x 3 seeds) with a fixed high-accuracy Spotter. Bayes strategies use SMC particles to select questions (Bayes-Q) and moves (Bayes-M).",
       "weight": 0.5,
       "primary_metric": "f1",
       "metrics": {
@@ -9,10 +9,10 @@
         "precision": {"higher_is_better": true, "coefficient": 0.3},
         "recall": {"higher_is_better": true, "coefficient": 0.3},
         "moves": {"higher_is_better": false, "coefficient": -0.1},
-        "questions": {"higher_is_better": true, "coefficient": 0.1},
+        "questions": {"higher_is_better": false, "coefficient": -0.05},
         "eig": {"higher_is_better": true, "coefficient": 0.5},
         "redundant_qs": {"higher_is_better": false, "coefficient": -0.5},
-        "won": {"higher_is_better": true, "coefficient": 1.0}
+        "win_rate": {"higher_is_better": true, "coefficient": 1.0}
       },
       "results": {
         "human": {
@@ -23,8 +23,7 @@
           "moves": 28.325,
           "questions": 8.198,
           "eig": 0.351,
-          "redundant_qs": 0.028,
-          "won": 0.0
+          "redundant_qs": 0.028
         },
         "random": {
           "type": "baseline",
@@ -34,8 +33,7 @@
           "moves": 40.000,
           "questions": 0.000,
           "eig": 0.0,
-          "redundant_qs": 0.0,
-          "won": 0.0
+          "redundant_qs": 0.0
         },
         "greedy": {
           "type": "baseline",
@@ -45,8 +43,7 @@
           "moves": 28.778,
           "questions": 0.000,
           "eig": 0.0,
-          "redundant_qs": 0.0,
-          "won": 0.0
+          "redundant_qs": 0.0
         },
         "lm": {
           "type": "baseline",
@@ -57,7 +54,7 @@
           "questions": 14.907,
           "eig": 0.242,
           "redundant_qs": 0.185,
-          "won": 0.0
+          "win_rate": 0.688
         },
         "bayes_qm": {
           "type": "proposed",
@@ -67,8 +64,7 @@
           "moves": 21.667,
           "questions": 13.907,
           "eig": 0.479,
-          "redundant_qs": 0.001,
-          "won": 0.0
+          "redundant_qs": 0.001
         },
         "bayes_qmd": {
           "type": "proposed",
@@ -79,7 +75,7 @@
           "questions": 14.981,
           "eig": 0.490,
           "redundant_qs": 0.000,
-          "won": 0.0
+          "win_rate": 0.82
         },
         "bayes_m": {
           "type": "proposed",
@@ -89,8 +85,7 @@
           "moves": 24.926,
           "questions": 14.333,
           "eig": 0.266,
-          "redundant_qs": 0.146,
-          "won": 0.0
+          "redundant_qs": 0.146
         },
         "bayes_q": {
           "type": "proposed",
@@ -100,8 +95,7 @@
           "moves": 29.352,
           "questions": 14.833,
           "eig": 0.469,
-          "redundant_qs": 0.002,
-          "won": 0.0
+          "redundant_qs": 0.002
         }
       }
     },

@@ -1,26 +1,13 @@
 # Apptainer definition file for Collaborative Battleship reproduction.
 #
-# Build:  apptainer build container.sif container.def
-#
-# The container packages everything needed to run the Battleship
-# information-seeking experiments.
-#
-# IMPORTANT: Python packages go in setup.sh, NOT here.
+# Keep this file limited to OS-level dependencies so setup.sh remains the
+# only place that installs Python packages.
 
-Bootstrap: scratch
-
-%setup
-    ROOTFS="${APPTAINER_ROOTFS:-$SINGULARITY_ROOTFS}"
-    BASE_URL="https://cdimage.ubuntu.com/ubuntu-base/releases/22.04/release/ubuntu-base-22.04.5-base-amd64.tar.gz"
-    BASE_TARBALL="${TMPDIR:-/tmp}/ubuntu-base-22.04.5-base-amd64.tar.gz"
-    mkdir -p "$ROOTFS"
-    if [ ! -f "$BASE_TARBALL" ]; then
-        curl -fsSL "$BASE_URL" -o "$BASE_TARBALL"
-    fi
-    tar -xzf "$BASE_TARBALL" -C "$ROOTFS"
+Bootstrap: docker
+From: ubuntu:22.04
 
 %post
-    # Install system dependencies
+    export DEBIAN_FRONTEND=noninteractive
     apt-get update && apt-get install -y --no-install-recommends \
         bash \
         python3 python3-pip python3-dev \
@@ -31,40 +18,6 @@ Bootstrap: scratch
     ln -sf /usr/bin/vim.tiny /usr/bin/vim
     mkdir -p /home/user/data /home/user/checkpoints
     chmod 755 /home/user
-
-
-    # --- Merged from setup.sh ---
-    pip install --break-system-packages uv 2>/dev/null || pip install uv 2>/dev/null || true
-    export UV_SYSTEM_PYTHON=1 UV_BREAK_SYSTEM_PACKAGES=1
-    # Install Python packages into the container.
-    #
-    # This script is run by the system on the login node (which has internet)
-    # inside the container with a persistent overlay. Changes persist across
-    # job submissions without rebuilding the container.
-    #
-    # IMPORTANT: Install into the SYSTEM Python, not a virtual environment.
-    
-    set -e
-    
-    echo "Installing Python dependencies..."
-    
-    # Install runtime dependencies for the official Battleship implementation and
-    # the local Hugging Face backend used in place of OpenRouter.
-    uv pip install --system \
-        numpy \
-        pandas \
-        matplotlib \
-        ipython \
-        torch \
-        transformers \
-        accelerate \
-        sentencepiece \
-        python-dotenv \
-        rich \
-        2>&1 | tail -5
-    
-    echo "Dependencies installed successfully."
-    python3 -c "import numpy, pandas, torch, transformers; print(f'numpy={numpy.__version__}, pandas={pandas.__version__}, torch={torch.__version__}, transformers={transformers.__version__}')"
 
 %environment
     export HOME=/home/user

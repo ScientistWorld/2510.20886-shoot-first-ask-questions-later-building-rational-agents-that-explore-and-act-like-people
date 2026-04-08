@@ -15,7 +15,7 @@ The scientist may NOT replace SMC with exact enumeration for the captain strateg
 Questions must be evaluated by computing Expected Information Gain (EIG) using the SMC particle approximation. The noise model (ε=0.1 for the oracle Spotter) must be consistent.
 
 ## Spotter Role
-For CaptainQA experiments, the Spotter must be set to oracle (ground truth answers). This ensures the evaluation measures Captain strategy quality, not Spotter accuracy.
+For CaptainQA experiments, keep the Spotter fixed across all captain conditions. The paper uses GPT-5 with CoT+Code and calibrates the Bayesian noise model with ε=0.1 from that Spotter's accuracy. Reproductions without API access may substitute a single fixed local Spotter, but may not vary the Spotter between captain conditions.
 
 ## Data
 For CaptainQA: Use the 18 pre-defined boards from the BATTLESHIPQA dataset (or generate boards using the same ship placement rules). Evaluate over at least 18 boards × 3 seeds = 54 games per condition.
@@ -28,6 +28,6 @@ The scientist may use any language model for the LM-based strategies (LM, Bayes-
 ## Compliance Checklist
 - [ ] Board is 8×8 with ships of lengths 2, 3, 4, 5
 - [ ] Bayesian strategies use SMC particle filtering (not exact enumeration)
-- [ ] Spotter is oracle (ground truth) for CaptainQA experiments
+- [ ] Spotter is fixed across captain conditions
 - [ ] Evaluation uses at least 18 boards with 3 seeds each (54 games)
 - [ ] EIG computed using SMC particle approximation with BSC(ε=0.1) noise model

@@ -24,6 +24,9 @@ uv pip install --system \
     sentencepiece \
     python-dotenv \
     rich \
+    tqdm \
+    scipy \
+    openai \
     2>&1 | tail -5
 
 echo "Dependencies installed successfully."

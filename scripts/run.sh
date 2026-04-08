@@ -1,5 +1,6 @@
 #!/bin/bash
-# Test-node smoke test for the offline official CaptainQA pipeline.
+# Test-node smoke test for the offline official CaptainQA pipeline and
+# pairwise CaptainQA scoring.
 
 set -e
 cd /home/user
@@ -12,6 +13,7 @@ echo "Job started at: $(date)"
 echo ""
 echo "=== Step 1: Run 1-board CaptainQA smoke test ==="
 bash scripts/method.sh \
+  --model /home/user/shared/models/Qwen2.5-1.5B-Instruct \
   --captains random greedy lm bayes_qm bayes_qmd \
   --boards B01 \
   --seeds 0 \

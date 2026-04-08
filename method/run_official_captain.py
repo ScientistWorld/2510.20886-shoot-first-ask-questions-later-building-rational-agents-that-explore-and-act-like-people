@@ -148,7 +148,7 @@ def run_single_game(
                 "questions": game.question_count,
                 "eig": question_stats["eig"],
                 "redundant_qs": question_stats["redundant_qs"],
-                "won": float(score["is_won"]),
+                "solved": float(score["is_won"]),
             },
         }
 

@@ -19,6 +19,18 @@ def parse_args() -> argparse.Namespace:
     return parser.parse_args()
 
 
+AGGREGATE_METRICS = (
+    "f1",
+    "precision",
+    "recall",
+    "moves",
+    "questions",
+    "eig",
+    "redundant_qs",
+    "solved",
+)
+
+
 def aggregate(games: list[dict]) -> dict:
     grouped: dict[str, list[dict]] = {}
     for game in games:
@@ -26,12 +38,52 @@ def aggregate(games: list[dict]) -> dict:
 
     results = {}
     for captain, metrics_list in grouped.items():
-        metric_names = metrics_list[0].keys()
         results[captain] = {
             metric: mean(float(item[metric]) for item in metrics_list)
-            for metric in metric_names
+            for metric in AGGREGATE_METRICS
+            if metric in metrics_list[0]
         }
     return results
+
+
+def _winner(a: dict, b: dict) -> float:
+    if a["moves"] < b["moves"]:
+        return 1.0
+    if a["moves"] > b["moves"]:
+        return 0.0
+    if a["f1"] > b["f1"]:
+        return 1.0
+    if a["f1"] < b["f1"]:
+        return 0.0
+    return 0.5
+
+
+def compute_win_rates(games: list[dict]) -> dict[str, float]:
+    grouped: dict[tuple[str, int], dict[str, dict]] = {}
+    captains = set()
+    for game in games:
+        key = (game["board_id"], int(game["seed"]))
+        grouped.setdefault(key, {})[game["captain"]] = game["metrics"]
+        captains.add(game["captain"])
+
+    win_totals = {captain: 0.0 for captain in captains}
+    comparisons = {captain: 0 for captain in captains}
+
+    for matchup in grouped.values():
+        captain_names = sorted(matchup)
+        for i, captain_a in enumerate(captain_names):
+            for captain_b in captain_names[i + 1 :]:
+                result_a = _winner(matchup[captain_a], matchup[captain_b])
+                result_b = 1.0 - result_a if result_a != 0.5 else 0.5
+                win_totals[captain_a] += result_a
+                win_totals[captain_b] += result_b
+                comparisons[captain_a] += 1
+                comparisons[captain_b] += 1
+
+    return {
+        captain: (win_totals[captain] / comparisons[captain] if comparisons[captain] else 0.0)
+        for captain in sorted(captains)
+    }
 
 
 def main() -> None:
@@ -43,10 +95,15 @@ def main() -> None:
     with input_path.open() as handle:
         payload = json.load(handle)
 
+    aggregated = aggregate(payload["games"])
+    win_rates = compute_win_rates(payload["games"])
+    for captain, win_rate in win_rates.items():
+        aggregated.setdefault(captain, {})["win_rate"] = win_rate
+
     scores = {
         "experiments": {
             "captainqa_overall": {
-                "results": aggregate(payload["games"]),
+                "results": aggregated,
             }
         }
     }

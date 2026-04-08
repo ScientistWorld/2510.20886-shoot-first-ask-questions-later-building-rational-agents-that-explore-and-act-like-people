@@ -1,8 +1,8 @@
 # IMPORTANT: Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends. Sleeping blocks the entire pipeline.
-action: done
-gpus: 0
-test: false
+action: submit
+gpus: 1
+test: true
 milestone: none
-notes: "Stopped by scheduler after 10 consecutive environment build failures. No job was submitted; milestone remains none."
+notes: "Smoke test the official offline CaptainQA pipeline after fixing the container/setup split and correcting pairwise win-rate scoring."
