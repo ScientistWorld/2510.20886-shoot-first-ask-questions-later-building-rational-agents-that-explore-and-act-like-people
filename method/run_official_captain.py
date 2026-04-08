@@ -28,6 +28,7 @@ CAPTAIN_TYPES = {
     "greedy": "MAPCaptain",
     "lm": "LLMDecisionCaptain_cot",
     "bayes_q": "EIGCaptain_cot",
+    "bayes_m": "BayesMCaptain_cot",
     "bayes_qm": "MAPEIGCaptain_cot",
     "bayes_qmd": "PlannerCaptain_cot",
 }

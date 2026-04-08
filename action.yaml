@@ -5,4 +5,4 @@ action: submit
 gpus: 1
 test: true
 milestone: none
-notes: "Retry the 1-board GPU smoke test after moving Python package installs to `/opt/paper_python` and exporting that path from the runtime scripts, avoiding writes to system site-packages."
+notes: "Retry the 1-board GPU smoke test with the corrected noisy-answer Bayes-D planner and explicit `bayes_m` strategy, after moving Python packages to `/opt/paper_python`."
