@@ -20,6 +20,10 @@
 7. The method runner can keep the Spotter fixed independently of the Captain model, matching the paper's CaptainQA setup more closely.
 8. CaptainQA scoring now only reports directly computed per-game metrics that cleanly match the reusable scoring contract.
 9. The runtime shell scripts now export a dedicated Python package path (`/opt/paper_python`) so compute jobs can import dependencies without writing into system site-packages.
+10. The planner-side Bayes-D implementation now marginalizes over noisy observed answers using the paper's binary symmetric channel parameter `epsilon`, rather than a noiseless partition shortcut.
+11. The offline runner now exposes `bayes_m` as its own strategy, matching the paper's CaptainQA strategy ladder more closely.
+10. The environment setup now uses `uv pip install --target /opt/paper_python` with pinned runtime versions, copy mode, and fail-fast shell semantics, which matches the cluster overlay constraints better than the previous system-site install path.
+11. The runtime scripts now force offline Hugging Face behavior and a non-interactive matplotlib backend so compute jobs do not attempt network access or GUI rendering.
 
 ## Results Achieved
 
@@ -44,6 +48,7 @@ The previous template-question scaffold has been retired from scoring because it
 6. The direct Ubuntu tarball bootstrap then failed in `%setup` because fakeroot could not apply some archived uid/gid ownerships during extraction.
 7. After the bootstrap fix, `environment/setup.sh` still failed because `uv pip install --system` hit an overlay filesystem error while installing `optimum`, which is not required by the active offline CaptainQA path.
 8. After trimming the dependency list, the install backend still targeted `/usr/local` and failed on the same overlay class; the environment now installs into `/opt/paper_python` instead.
+9. The earlier `setup.sh` piped install output through `tail`, which could mask dependency install failures by returning the status code from `tail` instead of the installer.
 
 ## Deviations From Paper
 
@@ -58,3 +63,5 @@ The previous template-question scaffold has been retired from scoring because it
 3. Keep `setup.sh` limited to the runtime dependencies imported by the offline CaptainQA smoke test and install them into `/opt/paper_python`.
 4. Export `/opt/paper_python` from the runtime shell scripts so the method and evaluator see the installed packages.
 5. Re-run the same 1-board GPU smoke test once the environment builds.
+6. Verify that the corrected Bayes-D planner and newly exposed `bayes_m` both execute inside the official offline path.
+6. Keep the smoke test narrow until the official offline run completes once, then expand to a multi-board comparison.

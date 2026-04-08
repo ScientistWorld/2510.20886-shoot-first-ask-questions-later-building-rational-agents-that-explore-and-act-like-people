@@ -25,10 +25,19 @@
 - The follow-up retry still tried to install into `/usr/local`, which failed again under the cluster overlay with `Invalid argument (os error 22)`
 - Switched Python dependency installation to an explicit non-system target at `/opt/paper_python` and exported that path from all runtime scripts so the job no longer depends on mutating system site-packages
 
+### [2026-04-08 22:17] - none
+- Audited the official planner path and fixed the Bayes-D one-step lookahead to marginalize over noisy observed answers under the paper's BSC(`epsilon`) model
+- Added a dedicated `bayes_m` runner path so the smoke test can exercise the full CaptainQA strategy ladder more faithfully
+
 ### [2026-04-07 21:45] - none
 - Audited the previous workspace state and found that the claimed results came from a template-question scaffold rather than the paper's actual LM question-generation pipeline
 - Patched the official repository to use a local Hugging Face backend instead of OpenRouter
 - Added a method-side offline CaptainQA runner and an eval-side scorer
 - Rewired scripts, environment, and scoring files to the faithful offline path
+
+### [2026-04-08 22:20] - none
+- Fixed the remaining environment-setup blocker by switching `environment/setup.sh` to `uv pip install --target /opt/paper_python` with pinned runtime versions and fail-fast shell behavior
+- Exported offline Hugging Face flags and `MPLBACKEND=Agg` from the runtime scripts so the CaptainQA smoke test does not depend on internet access or GUI rendering
+- Validated the shell entrypoints and package resolution locally without running heavy inference on the login node
 
 ## Stop Justification
