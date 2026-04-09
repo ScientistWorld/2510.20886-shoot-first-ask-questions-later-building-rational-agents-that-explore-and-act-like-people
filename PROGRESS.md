@@ -24,6 +24,9 @@
 11. The offline runner now exposes `bayes_m` as its own strategy, matching the paper's CaptainQA strategy ladder more closely.
 10. The environment setup now uses `uv pip install --target /opt/paper_python` with pinned runtime versions, copy mode, and fail-fast shell semantics, which matches the cluster overlay constraints better than the previous system-site install path.
 11. The runtime scripts now force offline Hugging Face behavior and a non-interactive matplotlib backend so compute jobs do not attempt network access or GUI rendering.
+12. The runtime defaults now prefer the stronger cached local Qwen3-1.7B model, falling back to Qwen2.5-1.5B-Instruct when needed.
+13. The smoke-test job now includes `random` and `greedy` Captain baselines alongside the LM-based Bayesian variants on the same board.
+14. The legacy `method/bayesian.py` and `method/captain.py` shims are now explicitly marked as inactive compatibility modules so the active method path is unambiguous.
 
 ## Results Achieved
 
@@ -65,3 +68,4 @@ The previous template-question scaffold has been retired from scoring because it
 5. Re-run the same 1-board GPU smoke test once the environment builds.
 6. Verify that the corrected Bayes-D planner and newly exposed `bayes_m` both execute inside the official offline path.
 6. Keep the smoke test narrow until the official offline run completes once, then expand to a multi-board comparison.
+7. Use the 1-board test job to verify that Bayesian variants outperform simple non-question baselines under the fixed local Spotter setup before scaling to more boards.

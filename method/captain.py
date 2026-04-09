@@ -1,5 +1,10 @@
-# Captain Agent implementations
-# Re-exports from eval/ for backward compatibility
+"""Deprecated compatibility shim.
+
+The active reproduction uses the vendored official paper code in
+`method/official_repo/` plus `method/run_official_captain.py`.
+This module only preserves older imports and is not part of the active method.
+"""
+
 from eval.captain import CaptainAgent, parse_sunk_ships
 from eval.captains import (
     RandomCaptain,

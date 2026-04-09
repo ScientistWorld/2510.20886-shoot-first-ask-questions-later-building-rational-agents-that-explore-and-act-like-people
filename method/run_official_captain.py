@@ -6,7 +6,6 @@ import os
 import sys
 import tempfile
 from pathlib import Path
-from statistics import mean
 from typing import Dict, List
 
 
@@ -34,11 +33,22 @@ CAPTAIN_TYPES = {
 }
 
 
+def default_local_model() -> str:
+    candidates = (
+        "/home/user/shared/models/Qwen3-1.7B",
+        "/home/user/shared/models/Qwen2.5-1.5B-Instruct",
+    )
+    for candidate in candidates:
+        if Path(candidate).exists():
+            return candidate
+    return candidates[-1]
+
+
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description="Run offline CaptainQA benchmarks.")
     parser.add_argument(
         "--captain-model",
-        default="/home/user/shared/models/Qwen2.5-1.5B-Instruct",
+        default=default_local_model(),
         help="Local model path or alias for the captain LM.",
     )
     parser.add_argument(

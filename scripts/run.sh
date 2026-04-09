@@ -9,7 +9,11 @@ export PYTHONPATH=/opt/paper_python${PYTHONPATH:+:$PYTHONPATH}
 export TRANSFORMERS_OFFLINE=1
 export HF_HUB_OFFLINE=1
 export MPLBACKEND=Agg
-CAPTAIN_MODEL=${CAPTAIN_MODEL:-/home/user/shared/models/Qwen2.5-1.5B-Instruct}
+DEFAULT_CAPTAIN_MODEL=/home/user/shared/models/Qwen3-1.7B
+if [ ! -d "$DEFAULT_CAPTAIN_MODEL" ]; then
+  DEFAULT_CAPTAIN_MODEL=/home/user/shared/models/Qwen2.5-1.5B-Instruct
+fi
+CAPTAIN_MODEL=${CAPTAIN_MODEL:-$DEFAULT_CAPTAIN_MODEL}
 SPOTTER_MODEL=${SPOTTER_MODEL:-$CAPTAIN_MODEL}
 
 echo "===== Collaborative Battleship Official Offline Smoke Test ====="
@@ -22,7 +26,7 @@ echo "=== Step 1: Run 1-board CaptainQA smoke test ==="
 bash scripts/method.sh \
   --captain-model "$CAPTAIN_MODEL" \
   --spotter-model "$SPOTTER_MODEL" \
-  --captains lm bayes_m bayes_qm bayes_qmd \
+  --captains random greedy lm bayes_m bayes_qm bayes_qmd \
   --boards B01 \
   --seeds 0 \
   --map-samples 64 \

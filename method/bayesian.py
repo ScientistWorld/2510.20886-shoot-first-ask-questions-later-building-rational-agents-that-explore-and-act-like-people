@@ -1,5 +1,10 @@
-# Bayesian Experimental Design implementation
-# Re-exports from eval/ for backward compatibility
+"""Deprecated compatibility shim.
+
+The active reproduction uses the vendored official paper code in
+`method/official_repo/` plus `method/run_official_captain.py`.
+This module only preserves older imports and is not part of the active method.
+"""
+
 from eval.bayesian import (
     ParticleFilter,
     build_particle_filter_from_revealed,

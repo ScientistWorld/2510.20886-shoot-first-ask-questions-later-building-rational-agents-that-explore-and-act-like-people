@@ -40,4 +40,9 @@
 - Exported offline Hugging Face flags and `MPLBACKEND=Agg` from the runtime scripts so the CaptainQA smoke test does not depend on internet access or GUI rendering
 - Validated the shell entrypoints and package resolution locally without running heavy inference on the login node
 
+### [2026-04-09 14:10] - none
+- Audited the scoring contract and confirmed the active optimization target is `captainqa_overall`, matching the runnable evaluation pipeline
+- Updated the smoke-test submission to prefer the stronger cached Qwen3-1.7B model, with Qwen2.5-1.5B-Instruct as fallback
+- Expanded the 1-board smoke test to include `random` and `greedy` baselines so the first completed job provides a more informative CaptainQA comparison
+
 ## Stop Justification
