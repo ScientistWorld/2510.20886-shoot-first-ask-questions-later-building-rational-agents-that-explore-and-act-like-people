@@ -52,6 +52,15 @@ The previous template-question scaffold has been retired from scoring because it
 7. After the bootstrap fix, `environment/setup.sh` still failed because `uv pip install --system` hit an overlay filesystem error while installing `optimum`, which is not required by the active offline CaptainQA path.
 8. After trimming the dependency list, the install backend still targeted `/usr/local` and failed on the same overlay class; the environment now installs into `/opt/paper_python` instead.
 9. The earlier `setup.sh` piped install output through `tail`, which could mask dependency install failures by returning the status code from `tail` instead of the installer.
+10. The first compute smoke test failed immediately because the cluster container uses Python 3.10, while the vendored official Battleship repo imported `enum.StrEnum`, which is only available in Python 3.11+.
+
+## Latest Job Outcome
+
+The first real compute-node run reached the containerized method entrypoint and failed before gameplay started with:
+
+`ImportError: cannot import name 'StrEnum' from 'enum' (/usr/lib/python3.10/enum.py)`
+
+This is a packaging/runtime compatibility bug, not an algorithmic failure. The next retry patches the vendored repo with a small Python-3.10-compatible `StrEnum` fallback and reruns the same 1-board CaptainQA smoke test.
 
 ## Deviations From Paper
 

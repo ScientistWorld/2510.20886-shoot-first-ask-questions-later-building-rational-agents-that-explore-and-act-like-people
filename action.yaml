@@ -5,4 +5,4 @@ action: submit
 gpus: 1
 test: true
 milestone: none
-notes: "Run a 1-board GPU CaptainQA smoke test with the official offline path, preferring local Qwen3-1.7B and comparing random/greedy baselines against lm, bayes_m, bayes_qm, and bayes_qmd."
+notes: "Retry the 1-board GPU CaptainQA smoke test after patching Python 3.10 compatibility for the vendored official Battleship repo (`StrEnum` fallback)."

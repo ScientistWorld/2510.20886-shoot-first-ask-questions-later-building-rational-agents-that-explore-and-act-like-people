@@ -45,4 +45,8 @@
 - Updated the smoke-test submission to prefer the stronger cached Qwen3-1.7B model, with Qwen2.5-1.5B-Instruct as fallback
 - Expanded the 1-board smoke test to include `random` and `greedy` baselines so the first completed job provides a more informative CaptainQA comparison
 
+### [2026-04-09 14:20] - none
+- The first compute-node smoke test launched the official offline CaptainQA entrypoint successfully but failed immediately on a Python-version incompatibility in the vendored repo (`enum.StrEnum` under Python 3.10)
+- Added a small compatibility backport for `StrEnum` and rewired the active Battleship modules to use it before resubmitting the same targeted smoke test
+
 ## Stop Justification
