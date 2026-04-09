@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import logging
 import os
 from dataclasses import dataclass
 from pathlib import Path
@@ -7,6 +8,7 @@ from typing import Dict, List, Optional
 
 
 _BACKEND_CACHE: Dict[str, "LocalHFBackend"] = {}
+LOGGER = logging.getLogger(__name__)
 
 
 def resolve_model_path(model_name: str) -> str:
@@ -67,11 +69,26 @@ class LocalHFBackend:
         resolved = resolve_model_path(model_name)
         self.model_name = resolved
         self.torch = torch
-        self.tokenizer = AutoTokenizer.from_pretrained(
-            resolved,
-            local_files_only=True,
-            trust_remote_code=True,
-        )
+        tokenizer_kwargs = {
+            "local_files_only": True,
+            "trust_remote_code": True,
+        }
+        try:
+            self.tokenizer = AutoTokenizer.from_pretrained(
+                resolved,
+                **tokenizer_kwargs,
+            )
+        except Exception as exc:
+            LOGGER.warning(
+                "Fast tokenizer load failed for %s; retrying with use_fast=False. Error: %s",
+                resolved,
+                exc,
+            )
+            self.tokenizer = AutoTokenizer.from_pretrained(
+                resolved,
+                use_fast=False,
+                **tokenizer_kwargs,
+            )
         if self.tokenizer.pad_token is None:
             self.tokenizer.pad_token = self.tokenizer.eos_token
 

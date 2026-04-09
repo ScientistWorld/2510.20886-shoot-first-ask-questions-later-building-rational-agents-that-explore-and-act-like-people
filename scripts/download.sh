@@ -5,8 +5,8 @@
 # Estimated disk usage: 0 GB in this workspace.
 #
 # This environment uses:
-#   - Preferred: Qwen3-1.7B from /home/user/shared/models/
-#   - Fallback: Qwen2.5-1.5B-Instruct from /home/user/shared/models/
+#   - Preferred runtime default: Qwen2.5-1.5B-Instruct from /home/user/shared/models/
+#   - Optional alternative: Qwen3-1.7B from /home/user/shared/models/
 #   - The official Battleship boards vendored in method/official_repo
 #
 # Run on a node with internet access BEFORE building the container.
@@ -17,17 +17,17 @@ cd "$(dirname "$0")"
 echo "Checking required local resources..."
 
 # Check shared models directory
-if [ -d "/home/user/shared/models/Qwen3-1.7B" ]; then
-    echo "  ✓ Preferred model Qwen3-1.7B found in shared models"
+if [ -d "/home/user/shared/models/Qwen2.5-1.5B-Instruct" ]; then
+    echo "  ✓ Preferred runtime default Qwen2.5-1.5B-Instruct found in shared models"
 else
-    echo "  ! Preferred model Qwen3-1.7B NOT found"
+    echo "  ✗ Preferred runtime default Qwen2.5-1.5B-Instruct NOT found in shared models"
+    echo "    Expected at: /home/user/shared/models/Qwen2.5-1.5B-Instruct"
 fi
 
-if [ -d "/home/user/shared/models/Qwen2.5-1.5B-Instruct" ]; then
-    echo "  ✓ Fallback model Qwen2.5-1.5B-Instruct found in shared models"
+if [ -d "/home/user/shared/models/Qwen3-1.7B" ]; then
+    echo "  ✓ Optional alternative Qwen3-1.7B found in shared models"
 else
-    echo "  ✗ Fallback model Qwen2.5-1.5B-Instruct NOT found in shared models"
-    echo "    Expected at: /home/user/shared/models/Qwen2.5-1.5B-Instruct"
+    echo "  ! Optional alternative Qwen3-1.7B NOT found"
 fi
 
 if [ -d "/home/user/shared/models/hf" ]; then

@@ -53,6 +53,7 @@ The previous template-question scaffold has been retired from scoring because it
 8. After trimming the dependency list, the install backend still targeted `/usr/local` and failed on the same overlay class; the environment now installs into `/opt/paper_python` instead.
 9. The earlier `setup.sh` piped install output through `tail`, which could mask dependency install failures by returning the status code from `tail` instead of the installer.
 10. The first compute smoke test failed immediately because the cluster container uses Python 3.10, while the vendored official Battleship repo imported `enum.StrEnum`, which is only available in Python 3.11+.
+11. The second compute smoke test got into the LM-backed Captain path and failed while loading the cached `Qwen3-1.7B` tokenizer under the pinned `transformers` version; the next retry switches the default smoke-test model back to the compatible cached `Qwen2.5-1.5B-Instruct` and adds a slow-tokenizer fallback.
 
 ## Latest Job Outcome
 
@@ -61,6 +62,12 @@ The first real compute-node run reached the containerized method entrypoint and 
 `ImportError: cannot import name 'StrEnum' from 'enum' (/usr/lib/python3.10/enum.py)`
 
 This is a packaging/runtime compatibility bug, not an algorithmic failure. The next retry patches the vendored repo with a small Python-3.10-compatible `StrEnum` fallback and reruns the same 1-board CaptainQA smoke test.
+
+The follow-up compute run progressed farther: `random` and `greedy` completed, and the run then entered the first LM-backed Captain condition before failing in `AutoTokenizer.from_pretrained()` for `Qwen3-1.7B` with:
+
+`Exception: data did not match any variant of untagged enum ModelWrapper`
+
+This indicates a model-stack compatibility issue in the offline local backend rather than a CaptainQA logic bug. The next retry uses the smaller cached Qwen2.5 model by default and falls back from fast to slow tokenizers automatically.
 
 ## Deviations From Paper
 

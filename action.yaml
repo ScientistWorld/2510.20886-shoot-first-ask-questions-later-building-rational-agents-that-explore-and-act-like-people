@@ -5,4 +5,4 @@ action: submit
 gpus: 1
 test: true
 milestone: none
-notes: "Retry the 1-board GPU CaptainQA smoke test after patching Python 3.10 compatibility for the vendored official Battleship repo (`StrEnum` fallback)."
+notes: "Retry the 1-board GPU CaptainQA smoke test with Qwen2.5-1.5B-Instruct as the default offline model and a slow-tokenizer fallback in the local HF backend after the Qwen3 tokenizer parse failure."

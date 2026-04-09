@@ -35,8 +35,8 @@ CAPTAIN_TYPES = {
 
 def default_local_model() -> str:
     candidates = (
-        "/home/user/shared/models/Qwen3-1.7B",
         "/home/user/shared/models/Qwen2.5-1.5B-Instruct",
+        "/home/user/shared/models/Qwen3-1.7B",
     )
     for candidate in candidates:
         if Path(candidate).exists():

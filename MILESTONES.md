@@ -49,4 +49,8 @@
 - The first compute-node smoke test launched the official offline CaptainQA entrypoint successfully but failed immediately on a Python-version incompatibility in the vendored repo (`enum.StrEnum` under Python 3.10)
 - Added a small compatibility backport for `StrEnum` and rewired the active Battleship modules to use it before resubmitting the same targeted smoke test
 
+### [2026-04-09 14:35] - none
+- The next compute-node retry advanced into the LM-backed Captain conditions after completing `random` and `greedy`, which confirms the containerized official game loop now starts correctly
+- The run then failed while loading the cached `Qwen3-1.7B` tokenizer under the pinned offline transformers stack, so the next retry switches the runtime default back to `Qwen2.5-1.5B-Instruct` and adds a slow-tokenizer fallback in the local HF backend
+
 ## Stop Justification

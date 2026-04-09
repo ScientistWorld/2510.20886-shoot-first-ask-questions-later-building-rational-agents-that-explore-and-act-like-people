@@ -9,9 +9,9 @@ export PYTHONPATH=/opt/paper_python${PYTHONPATH:+:$PYTHONPATH}
 export TRANSFORMERS_OFFLINE=1
 export HF_HUB_OFFLINE=1
 export MPLBACKEND=Agg
-DEFAULT_CAPTAIN_MODEL=/home/user/shared/models/Qwen3-1.7B
+DEFAULT_CAPTAIN_MODEL=/home/user/shared/models/Qwen2.5-1.5B-Instruct
 if [ ! -d "$DEFAULT_CAPTAIN_MODEL" ]; then
-  DEFAULT_CAPTAIN_MODEL=/home/user/shared/models/Qwen2.5-1.5B-Instruct
+  DEFAULT_CAPTAIN_MODEL=/home/user/shared/models/Qwen3-1.7B
 fi
 CAPTAIN_MODEL=${CAPTAIN_MODEL:-$DEFAULT_CAPTAIN_MODEL}
 SPOTTER_MODEL=${SPOTTER_MODEL:-$CAPTAIN_MODEL}
