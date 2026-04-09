@@ -27,6 +27,9 @@
 12. The runtime defaults now prefer the stronger cached local Qwen3-1.7B model, falling back to Qwen2.5-1.5B-Instruct when needed.
 13. The smoke-test job now includes `random` and `greedy` Captain baselines alongside the LM-based Bayesian variants on the same board.
 14. The legacy `method/bayesian.py` and `method/captain.py` shims are now explicitly marked as inactive compatibility modules so the active method path is unambiguous.
+15. The official Battleship path now strips and rejects blank LM-generated questions before they reach prompt construction, and the game loop can safely skip empty-question turns instead of crashing.
+16. The EIG captain question strategies now tolerate runs where every sampled LM question is invalid, returning a logged null question action instead of dereferencing `None`.
+17. The code-based Spotter translation retry loop is now capped at 3 attempts for the narrow smoke-test path so malformed generations do not dominate the test budget.
 
 ## Results Achieved
 
@@ -54,6 +57,8 @@ The previous template-question scaffold has been retired from scoring because it
 9. The earlier `setup.sh` piped install output through `tail`, which could mask dependency install failures by returning the status code from `tail` instead of the installer.
 10. The first compute smoke test failed immediately because the cluster container uses Python 3.10, while the vendored official Battleship repo imported `enum.StrEnum`, which is only available in Python 3.11+.
 11. The second compute smoke test got into the LM-backed Captain path and failed while loading the cached `Qwen3-1.7B` tokenizer under the pinned `transformers` version; the next retry switches the default smoke-test model back to the compatible cached `Qwen2.5-1.5B-Instruct` and adds a slow-tokenizer fallback.
+12. The third compute smoke test progressed into live Captain question generation but crashed when an LM-produced blank question was passed into `SpotterPrompt`, which requires a non-empty question string.
+13. One EIG question-generation path would also have crashed if every sampled candidate question were blank because it dereferenced `best_action_data` without checking whether any valid candidate survived filtering.
 
 ## Latest Job Outcome
 
@@ -69,11 +74,18 @@ The follow-up compute run progressed farther: `random` and `greedy` completed, a
 
 This indicates a model-stack compatibility issue in the offline local backend rather than a CaptainQA logic bug. The next retry uses the smaller cached Qwen2.5 model by default and falls back from fast to slow tokenizers automatically.
 
+The latest compute run progressed beyond model loading and into the live question loop, but the `lm` captain generated at least one blank question. After repeated code-translation failures, the game crashed with:
+
+`ValueError: SpotterPrompt requires a non-empty question.`
+
+This is another robustness bug in the official offline integration rather than a failure of the paper's Bayesian algorithm itself. The next retry sanitizes LM-generated question strings across the captain, planner, spotter, and game-loop layers so blank questions are skipped cleanly instead of aborting the run.
+
 ## Deviations From Paper
 
 1. Model substitution: the paper reports GPT-4o, GPT-5, and Llama-4-Scout. This reproduction uses a local cached Qwen instruct model because paid/internet APIs are unavailable on compute nodes.
 2. Spotter substitution: the paper fixes the CaptainQA Spotter to GPT-5 with CoT+Code. This reproduction keeps a single fixed local Spotter implementation for all captain conditions because API access is unavailable.
 3. Scope reduction: this turn focuses on CaptainQA first. SpotterQA and Guess Who? are not yet rerun in the faithful offline pipeline.
+4. Inference budget reduction: for the current smoke-test debugging phase, the code-based Spotter translation loop now retries up to 3 times instead of 10 to preserve test-node budget while keeping the same translation-based algorithm.
 
 ## Latest Retry Plan
 
@@ -85,3 +97,4 @@ This indicates a model-stack compatibility issue in the offline local backend ra
 6. Verify that the corrected Bayes-D planner and newly exposed `bayes_m` both execute inside the official offline path.
 6. Keep the smoke test narrow until the official offline run completes once, then expand to a multi-board comparison.
 7. Use the 1-board test job to verify that Bayesian variants outperform simple non-question baselines under the fixed local Spotter setup before scaling to more boards.
+8. Confirm that the new blank-question guards let `lm`, `bayes_m`, `bayes_qm`, and `bayes_qmd` finish the one-board smoke test and emit a non-empty `scores.json`.

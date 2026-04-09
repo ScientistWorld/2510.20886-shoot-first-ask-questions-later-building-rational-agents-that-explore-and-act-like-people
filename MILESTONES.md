@@ -53,4 +53,8 @@
 - The next compute-node retry advanced into the LM-backed Captain conditions after completing `random` and `greedy`, which confirms the containerized official game loop now starts correctly
 - The run then failed while loading the cached `Qwen3-1.7B` tokenizer under the pinned offline transformers stack, so the next retry switches the runtime default back to `Qwen2.5-1.5B-Instruct` and adds a slow-tokenizer fallback in the local HF backend
 
+### [2026-04-09 14:57] - none
+- The next smoke test progressed past model loading and entered the CaptainQA question/answer loop, which confirms the official offline runner now reaches live LM question generation and code-based Spotter translation
+- The run failed when an LM-generated blank question reached `SpotterPrompt`, so the official repo has been patched to strip and reject empty questions, skip spotter calls for blank questions, and handle no-valid-candidate EIG turns without crashing before the next retry
+
 ## Stop Justification
