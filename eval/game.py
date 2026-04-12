@@ -12,8 +12,8 @@ from typing import List, Tuple, Optional, Dict, Any
 import random
 
 from eval.battleship import Board, BoardGenerator, HIDDEN, WATER
-from eval.spotter import SpotterAgent, oracle_spotter
-from eval.captain import CaptainAgent
+from eval.spotter import oracle_spotter
+from eval.captains import CaptainAgent
 
 
 MAX_QUESTIONS = 15

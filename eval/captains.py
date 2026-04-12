@@ -684,10 +684,29 @@ class BayesQCaptain(CaptainAgent):
 class BayesMCaptain(GreedyCaptain):
     """Bayesian move selection: uses posterior hit probabilities for moves."""
 
+    # Per-seed PF cache to avoid rebuilding for every turn
+    _pf_cache: dict = {}
+
+    def __init__(self, model=None, n_particles=200, board_pool_size=0):
+        # board_pool_size=0 disables the pool (not needed for Bayes-M which uses PF)
+        GreedyCaptain.__init__(self, model, n_particles, board_pool_size if board_pool_size else 0)
+
+    def _get_pf(self, revealed_board, history):
+        """Get or build cached particle filter for a board state."""
+        # Build a cache key from board content + history
+        board_hash = int(np.sum(revealed_board.astype(np.int64) * np.arange(64).astype(np.int64).reshape(8,8)) % (2**31))
+        hist_hash = hash(tuple(sorted(history))) if history else 0
+        key = (board_hash, hist_hash)
+
+        if key not in BayesMCaptain._pf_cache:
+            BayesMCaptain._pf_cache[key] = build_particle_filter_from_revealed(
+                revealed_board, history, n_particles=self.n_particles, seed=42
+            )
+        return BayesMCaptain._pf_cache[key]
+
     def decide(self, revealed_board, history, questions_remaining, moves_remaining):
         if self.model is None:
             # Interleave questions and moves: ask with probability qr/(qr+mr).
-            # This naturally spaces out 15 questions across ~30 turns.
             if questions_remaining > 0:
                 p_ask = questions_remaining / (questions_remaining + moves_remaining)
                 if np.random.random() < p_ask:
@@ -704,9 +723,7 @@ class BayesMCaptain(GreedyCaptain):
         return "Move"
 
     def choose_move(self, revealed_board, history, questions_remaining, moves_remaining, top_k: int = 100):
-        pf = build_particle_filter_from_revealed(
-            revealed_board, history, n_particles=self.n_particles, seed=42
-        )
+        pf = self._get_pf(revealed_board, history)
         return pf.best_move(partial_board=revealed_board)
 
     def ask_question(self, revealed_board, history, questions_remaining, moves_remaining):
@@ -719,19 +736,28 @@ class BayesMCaptain(GreedyCaptain):
             response = self.model.generate(prompt, max_tokens=256)
             return extract_answer(response, "question") or "Is there a ship in row A?"
 
-        pf = build_particle_filter_from_revealed(
-            revealed_board, history, n_particles=self.n_particles, seed=42
-        )
+        pf = self._get_pf(revealed_board, history)
         asked = {q for q, _ in history}
-        best_q = QUESTION_BANK[0].text
+
+        # Use smaller question bank for speed (just row/col/quadrant, skip ship-region combos)
+        # Focus on 8 row + 8 col + 8 quadrant = 24 questions
+        candidates = [q for q in QUESTION_BANK
+                      if q.text not in asked and
+                      ('row ' in q.text.lower() or 'column ' in q.text.lower() or 'quadrant' in q.text.lower())]
+        if not candidates:
+            candidates = [q for q in QUESTION_BANK if q.text not in asked]
+
+        best_q = candidates[0].text if candidates else "Is there a ship in row A?"
         best_eig = -1.0
-        for template in QUESTION_BANK:
-            if template.text in asked:
+        for template in candidates:
+            try:
+                eig = pf.compute_eig(template.fn, partial_board=revealed_board)
+                if eig > best_eig:
+                    best_eig = eig
+                    best_q = template.text
+            except Exception:
                 continue
-            eig = pf.compute_eig(template.fn, partial_board=revealed_board)
-            if eig > best_eig:
-                best_eig = eig
-                best_q = template.text
+
         return best_q
 
 

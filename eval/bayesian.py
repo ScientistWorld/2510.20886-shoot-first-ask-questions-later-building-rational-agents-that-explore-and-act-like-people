@@ -315,7 +315,7 @@ def build_particle_filter_from_revealed(
     This is the main entry point for the Bayes-Q/M strategies during gameplay.
     """
     # Derive a board-specific seed from the revealed board content
-    board_hash = int(np.sum(revealed_board.flatten().astype(np.int64) * np.arange(revealed_board.size).astype(np.int64)) % (2**31))
+    board_hash = int(np.sum(revealed_board.astype(np.int64) * np.arange(64).astype(np.int64).reshape(8,8)) % (2**31))
     base_seed = (seed * 31337 + board_hash) % (2**31)
 
     # Fast path: for hidden board (all -1), all boards are consistent
@@ -332,54 +332,20 @@ def build_particle_filter_from_revealed(
         pf = ParticleFilter(candidates[:n_particles], epsilon=epsilon)
         return pf
 
-    # For partially revealed boards, check consistency
-    n_candidates = n_particles * 20
+    # For partially revealed boards, generate particles from base_seed
+    # (no consistency filtering - particles represent the belief state)
     candidates = []
-    for i in range(n_candidates):
-        board_seed = (base_seed + i * 99991) % (2**31)
+    for i in range(n_particles):
+        board_seed = (base_seed + i * 31337) % (2**31)
         try:
             board = BoardGenerator.generate(seed=int(board_seed))
+            candidates.append(board)
         except Exception:
-            continue
+            pass
 
-        # Fast vectorized consistency check
-        fb = board.get_full_board()
-        # Find revealed cells that should be water
-        water_mask = revealed_board == WATER
-        if np.any(water_mask):
-            if np.any(fb[water_mask] != WATER):
-                continue
-        # Find revealed ship cells
-        ship_mask = revealed_board > WATER
-        if np.any(ship_mask):
-            ship_conflict = np.any(fb[ship_mask] != revealed_board[ship_mask])
-            if ship_conflict:
-                continue
-
-        # Also check question-answer history for consistency
-        consistent_with_history = True
-        for question, expected_answer in history:
-            q_fns = question_templates_to_functions([question])
-            if q_fns:
-                _, q_fn = q_fns[0]
-                try:
-                    answer = q_fn(fb, revealed_board)
-                    if answer != expected_answer:
-                        consistent_with_history = False
-                        break
-                except Exception:
-                    pass
-        if not consistent_with_history:
-            continue
-
-        candidates.append(board)
-        if len(candidates) >= n_particles:
-            break
-
-    # Fallback: try general board generation
-    if len(candidates) < n_particles // 2:
-        candidates = []
-        for i in range(n_particles * 3):
+    if len(candidates) < n_particles:
+        # Fill remaining with general generation
+        for i in range(n_particles * 2):
             board_seed = (seed * 31337 + i * 99991) % (2**31)
             try:
                 board = BoardGenerator.generate(seed=int(board_seed))

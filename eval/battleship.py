@@ -16,11 +16,12 @@ from typing import List, Tuple, Optional, Dict, Any
 # Board symbols
 HIDDEN = -1  # Hidden tile (not yet revealed)
 WATER = 0   # Water (confirmed empty)
-SHIP_CODES = {1: "red", 2: "green", 3: "purple", 4: "orange"}
-SHIP_NAMES = {"red": 1, "green": 2, "purple": 3, "orange": 4}
+# Ship codes - must match the order of SHIP_LENGTHS (1-indexed for ship ID)
+SHIP_CODES = {1: "red", 2: "green", 3: "purple", 4: "orange", 5: "blue"}
+SHIP_NAMES = {"red": 1, "green": 2, "purple": 3, "orange": 4, "blue": 5}
 
-# Ship lengths: red=2, green=3, purple=4, orange=5
-SHIP_LENGTHS = [2, 3, 4, 5]
+# Ship lengths match the paper: R=5, G=4, P=3, O=3, B=2 (5 ships, 17 total tiles)
+SHIP_LENGTHS = [5, 4, 3, 3, 2]
 BOARD_SIZE = 8
 
 
@@ -117,7 +118,7 @@ class BoardGenerator:
             random_state = None
 
         ships: List[Ship] = []
-        colors = ["red", "green", "purple", "orange"]
+        colors = ["red", "green", "purple", "orange", "blue"]
         attempts = 0
         max_attempts = 10000
 
