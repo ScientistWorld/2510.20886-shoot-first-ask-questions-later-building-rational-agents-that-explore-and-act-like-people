@@ -1,5 +1,5 @@
 action: submit
-gpus: 1
+gpus: 0
 test: false
 milestone: method_runs
-notes: "1-board smoke test: all 6 captain types (random/greedy/lm/bayes_m/bayes_qm/bayes_qmd) on B01 with Qwen model to verify offline pipeline end-to-end."
+notes: "CPU-only 18-board smoke test with random/greedy/bayes_m captains. Expect ~30 min runtime."

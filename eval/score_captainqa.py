@@ -2,8 +2,18 @@ from __future__ import annotations
 
 import argparse
 import json
+import numpy as np
 from pathlib import Path
 from statistics import mean
+
+
+class NumpyEncoder(json.JSONEncoder):
+    def default(self, obj):
+        if isinstance(obj, np.integer):
+            return int(obj)
+        if isinstance(obj, np.floating):
+            return float(obj)
+        return super().default(obj)
 
 
 def parse_args() -> argparse.Namespace:

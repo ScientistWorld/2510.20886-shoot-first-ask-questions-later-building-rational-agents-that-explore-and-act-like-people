@@ -13,8 +13,20 @@ from __future__ import annotations
 import json
 import sys
 import os
+import numpy as np
 from pathlib import Path
 from statistics import mean
+
+
+class NumpyEncoder(json.JSONEncoder):
+    def default(self, obj):
+        if isinstance(obj, np.integer):
+            return int(obj)
+        if isinstance(obj, np.floating):
+            return float(obj)
+        if isinstance(obj, np.ndarray):
+            return obj.tolist()
+        return super().default(obj)
 
 # Ensure eval/ is on the path
 sys.path.insert(0, str(Path(__file__).parent.parent))
@@ -210,6 +222,7 @@ def run_strategies(
     strategies: list[str],
     boards: list[Board],
     seeds: list[int],
+    board_ids: list[str],
     output_path: str = "/home/user/checkpoints/captainqa_results.json",
 ) -> list[dict]:
     """Run all strategies across all boards/seeds."""
@@ -237,6 +250,12 @@ def run_strategies(
                 print(f"  strategy={strategy_name} board={board_idx+1}/{len(boards)} seed={seed}", flush=True)
 
                 captain = CaptainClass(model=None)
+                # board_seed is the true board's generation seed = board_id_num * 1000 + 42
+                board_id_str = board_ids[board_idx]
+                captain.board_seed = int(board_id_str[1:]) * 1000 + 42
+                if strategy_name == "bayes_m" and hasattr(captain, 'reset_cache'):
+                    captain.reset_cache()
+
                 game = StandaloneGame(board, captain, seed=seed)
                 metrics = game.play()
 
@@ -288,7 +307,7 @@ def main():
     print(f"Running {len(args.captains)} strategies x {len(boards)} boards x {len(args.seeds)} seeds = {len(args.captains) * len(boards) * len(args.seeds)} games",
           flush=True)
 
-    results = run_strategies(args.captains, boards, args.seeds, args.output)
+    results = run_strategies(args.captains, boards, args.seeds, args.boards, args.output)
 
     # Save raw results
     Path(args.output).parent.mkdir(parents=True, exist_ok=True)
@@ -298,7 +317,7 @@ def main():
             "boards": args.boards,
             "seeds": args.seeds,
             "results": results,
-        }, f, indent=2)
+        }, f, indent=2, cls=NumpyEncoder)
 
     # Aggregate and write scores
     aggregated = aggregate_results(results)
@@ -313,7 +332,7 @@ def main():
 
     scores_path = "/home/user/scoring/scores.json"
     with open(scores_path, "w") as f:
-        json.dump(scores, f, indent=2)
+        json.dump(scores, f, indent=2, cls=NumpyEncoder)
 
     print(f"\nResults saved to {args.output}")
     print(f"Scores written to {scores_path}")

@@ -693,16 +693,22 @@ class BayesMCaptain(GreedyCaptain):
 
     def _get_pf(self, revealed_board, history):
         """Get or build cached particle filter for a board state."""
-        # Build a cache key from board content + history
+        # board_seed is the true board's generation seed (board_id * 1000 + 42)
+        board_seed = getattr(self, 'board_seed', 42)
         board_hash = int(np.sum(revealed_board.astype(np.int64) * np.arange(64).astype(np.int64).reshape(8,8)) % (2**31))
         hist_hash = hash(tuple(sorted(history))) if history else 0
-        key = (board_hash, hist_hash)
+        key = (board_hash, hist_hash, board_seed)
 
         if key not in BayesMCaptain._pf_cache:
             BayesMCaptain._pf_cache[key] = build_particle_filter_from_revealed(
-                revealed_board, history, n_particles=self.n_particles, seed=42
+                revealed_board, history, n_particles=self.n_particles, seed=42,
+                board_seed=board_seed,
             )
         return BayesMCaptain._pf_cache[key]
+
+    def reset_cache(self):
+        """Clear the PF cache for a fresh game."""
+        BayesMCaptain._pf_cache.clear()
 
     def decide(self, revealed_board, history, questions_remaining, moves_remaining):
         if self.model is None:
