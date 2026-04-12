@@ -264,6 +264,5 @@ SpotterQA: Code generation + CoT boosts accuracy by ~14.7pp over base across 15 
 
 **Current: none**
 
-## Progress Log
-
 ## Stop Justification
+- Completed at milestone `none`.
