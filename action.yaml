@@ -1,5 +1,5 @@
 action: submit
 gpus: 0
 test: false
-milestone: method_runs
-notes: "CPU-only 18-board smoke test with random/greedy/bayes_m captains. Expect ~30 min runtime."
+milestone: core_claim
+notes: "Full evaluation: bayes_m, bayes_qm, bayes_qmd on 9 boards x 3 seeds (135 games). Tests combined Bayesian strategies per paper's protocol."
