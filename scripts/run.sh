@@ -3,7 +3,7 @@
 set -euo pipefail
 cd /home/user
 
-export PYTHONPATH=/home/user${PYTHONPATH:+:$PYTHONPATH}
+export PYTHONPATH=/opt/paper_python:/home/user${PYTHONPATH:+:$PYTHONPATH}
 export MPLBACKEND=Agg
 
 echo "===== Collaborative Battleship Standalone Evaluation ====="

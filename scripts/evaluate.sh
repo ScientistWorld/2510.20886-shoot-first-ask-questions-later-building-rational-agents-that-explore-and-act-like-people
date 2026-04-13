@@ -7,7 +7,7 @@
 
 set -e
 cd /home/user
-export PYTHONPATH=/home/user${PYTHONPATH:+:$PYTHONPATH}
+export PYTHONPATH=/opt/paper_python:/home/user${PYTHONPATH:+:$PYTHONPATH}
 export MPLBACKEND=Agg
 
 RAW_RESULTS=${1:-/home/user/checkpoints/captainqa_results.json}
