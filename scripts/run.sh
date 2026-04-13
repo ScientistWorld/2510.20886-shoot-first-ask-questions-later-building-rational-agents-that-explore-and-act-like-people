@@ -10,13 +10,12 @@ echo "===== Collaborative Battleship Standalone Evaluation ====="
 echo "Started at: $(date)"
 echo ""
 
-# Run Bayesian strategies on 9 boards x 3 seeds (81 games each for bayes_m, bayes_qm, bayes_qmd)
-# Plus greedy and random baselines
-# Total: 9 boards x 3 seeds x 5 captains = 135 games
-# Estimated time: ~55 min (bayes_m ~5s/g, bayes_qm ~10s/g, bayes_qmd ~40s/g)
+# Run all Bayesian strategies on 18 boards x 3 seeds (162 games)
+# Total: 18 boards x 3 seeds x 5 captains = 162 games
+# Estimated time: ~55 min
 python3 eval/run_captainqa.py \
   --captains random greedy bayes_m bayes_qm bayes_qmd \
-  --boards B01 B02 B03 B04 B05 B06 B07 B08 B09 \
+  --boards B01 B02 B03 B04 B05 B06 B07 B08 B09 B10 B11 B12 B13 B14 B15 B16 B17 B18 \
   --seeds 0 1 2 \
   --output /home/user/checkpoints/captainqa_results.json
 
