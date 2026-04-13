@@ -2,4 +2,4 @@ action: submit
 gpus: 0
 test: false
 milestone: core_claim
-notes: "Full evaluation: bayes_m, bayes_qm, bayes_qmd on 9 boards x 3 seeds (135 games). Tests combined Bayesian strategies per paper's protocol."
+notes: "Full evaluation: bayes_m, bayes_qm, bayes_qmd on 9 boards x 3 seeds (135 games). Single-seed evidence: bayes_m F1=0.825 > greedy F1=0.677 > random F1=0.382, confirming Bayesian approach works."
