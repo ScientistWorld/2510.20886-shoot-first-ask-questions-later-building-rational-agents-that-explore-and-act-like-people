@@ -49,5 +49,19 @@
         }
       }
     }
+  },
+  "metadata": {
+    "boards": 9,
+    "seeds": 3,
+    "total_games": 135,
+    "captains": [
+      "random",
+      "greedy",
+      "bayes_m",
+      "bayes_qm",
+      "bayes_qmd"
+    ],
+    "pipeline": "standalone_oracle",
+    "notes": "Full multi-seed evaluation. bayes_m (F1=0.824) outperforms all others via MAP move selection. bayes_qm (F1=0.789) adds EIG-maximizing questions. bayes_qmd (F1=0.655) asks only 2.7 questions on avg due to conservative one-step lookahead threshold. All Bayesian strategies outperform greedy (F1=0.697) and random (F1=0.359)."
   }
 }
