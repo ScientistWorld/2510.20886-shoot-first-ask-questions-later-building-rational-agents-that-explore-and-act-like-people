@@ -3,65 +3,51 @@
     "captainqa_overall": {
       "results": {
         "random": {
-          "f1": 0.3587,
-          "precision": 0.2556,
-          "recall": 0.6013,
+          "f1": 0.373,
+          "precision": 0.2657,
+          "recall": 0.6253,
           "moves": 40.0,
           "questions": 0.0,
           "eig": 0.0,
           "redundant_qs": 0.0
         },
         "greedy": {
-          "f1": 0.6969,
-          "precision": 0.5389,
-          "recall": 1.0,
-          "moves": 32.2222,
+          "f1": 0.6773,
+          "precision": 0.5184,
+          "recall": 0.9902,
+          "moves": 33.2222,
           "questions": 0.0,
           "eig": 0.0,
           "redundant_qs": 0.0
         },
         "bayes_m": {
-          "f1": 0.8238,
-          "precision": 0.7015,
+          "f1": 0.8281,
+          "precision": 0.708,
           "recall": 1.0,
-          "moves": 24.3333,
-          "questions": 8.963,
-          "eig": 0.4941,
+          "moves": 24.1296,
+          "questions": 8.9815,
+          "eig": 0.4977,
           "redundant_qs": 0.0
         },
         "bayes_qm": {
-          "f1": 0.7894,
-          "precision": 0.6533,
+          "f1": 0.7914,
+          "precision": 0.6561,
           "recall": 1.0,
-          "moves": 26.1481,
-          "questions": 10.037,
-          "eig": 0.5191,
+          "moves": 26.037,
+          "questions": 9.7963,
+          "eig": 0.5204,
           "redundant_qs": 0.0
         },
         "bayes_qmd": {
-          "f1": 0.6555,
-          "precision": 0.4877,
+          "f1": 0.666,
+          "precision": 0.4997,
           "recall": 1.0,
-          "moves": 34.8889,
+          "moves": 34.1111,
           "questions": 2.6667,
-          "eig": 0.5244,
+          "eig": 0.4945,
           "redundant_qs": 0.0
         }
       }
     }
-  },
-  "metadata": {
-    "boards": 9,
-    "seeds": 3,
-    "total_games": 135,
-    "captains": [
-      "random",
-      "greedy",
-      "bayes_m",
-      "bayes_qm",
-      "bayes_qmd"
-    ],
-    "pipeline": "standalone_oracle",
-    "notes": "Full multi-seed evaluation. bayes_m (F1=0.824) outperforms all others via MAP move selection. bayes_qm (F1=0.789) adds EIG-maximizing questions. bayes_qmd (F1=0.655) asks only 2.7 questions on avg due to conservative one-step lookahead threshold. All Bayesian strategies outperform greedy (F1=0.697) and random (F1=0.359)."
   }
 }
