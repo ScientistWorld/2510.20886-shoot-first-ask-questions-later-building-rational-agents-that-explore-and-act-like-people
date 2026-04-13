@@ -568,7 +568,8 @@ class LMCaptain(CaptainAgent):
                 return parsed
         # Fallback to greedy
         pf = build_particle_filter_from_revealed(
-            revealed_board, history, n_particles=500, seed=42
+            revealed_board, history, n_particles=500, seed=42,
+            board_seed=getattr(self, 'board_seed', 42)
         )
         return pf.best_move()
 
@@ -616,7 +617,8 @@ class BayesQCaptain(CaptainAgent):
                     return parsed
         # Fallback: use greedy (Bayes-M)
         pf = build_particle_filter_from_revealed(
-            revealed_board, history, n_particles=self.n_particles, seed=42
+            revealed_board, history, n_particles=self.n_particles, seed=42,
+            board_seed=getattr(self, 'board_seed', 42)
         )
         return pf.best_move()
 
@@ -655,7 +657,8 @@ class BayesQCaptain(CaptainAgent):
 
         # Build particle filter
         pf = build_particle_filter_from_revealed(
-            revealed_board, history, n_particles=self.n_particles, seed=42
+            revealed_board, history, n_particles=self.n_particles, seed=42,
+            board_seed=getattr(self, 'board_seed', 42)
         )
 
         # Convert questions to functions and evaluate EIG
@@ -796,13 +799,15 @@ class BayesQMCaptain(GreedyCaptain):
 
     def choose_move(self, revealed_board, history, questions_remaining, moves_remaining, top_k: int = 100):
         pf = build_particle_filter_from_revealed(
-            revealed_board, history, n_particles=self.n_particles, seed=42
+            revealed_board, history, n_particles=self.n_particles, seed=42,
+            board_seed=getattr(self, 'board_seed', 42)
         )
         return pf.best_move(partial_board=revealed_board)
 
     def ask_question(self, revealed_board, history, questions_remaining, moves_remaining):
         pf = build_particle_filter_from_revealed(
-            revealed_board, history, n_particles=self.n_particles, seed=42
+            revealed_board, history, n_particles=self.n_particles, seed=42,
+            board_seed=getattr(self, 'board_seed', 42)
         )
         asked = {q for q, _ in history}
         best_q = QUESTION_BANK[0].text
@@ -836,7 +841,8 @@ class BayesQMDCaptain(BayesQMCaptain):
             return "Move"
 
         pf = build_particle_filter_from_revealed(
-            revealed_board, history, n_particles=self.n_particles, seed=42
+            revealed_board, history, n_particles=self.n_particles, seed=42,
+            board_seed=getattr(self, 'board_seed', 42)
         )
         current_move = pf.best_move(partial_board=revealed_board)
         current_hit = pf.compute_hit_probability(*current_move)
@@ -851,10 +857,12 @@ class BayesQMDCaptain(BayesQMCaptain):
         )
 
         yes_pf = build_particle_filter_from_revealed(
-            revealed_board, history + [(best_q, 1)], n_particles=self.n_particles, seed=42
+            revealed_board, history + [(best_q, 1)], n_particles=self.n_particles, seed=42,
+            board_seed=getattr(self, 'board_seed', 42)
         )
         no_pf = build_particle_filter_from_revealed(
-            revealed_board, history + [(best_q, 0)], n_particles=self.n_particles, seed=42
+            revealed_board, history + [(best_q, 0)], n_particles=self.n_particles, seed=42,
+            board_seed=getattr(self, 'board_seed', 42)
         )
         yes_move = yes_pf.best_move(partial_board=revealed_board)
         no_move = no_pf.best_move(partial_board=revealed_board)
