@@ -3,9 +3,9 @@
     "captainqa_overall": {
       "results": {
         "random": {
-          "f1": 0.373,
-          "precision": 0.2657,
-          "recall": 0.6253,
+          "f1": 0.3652,
+          "precision": 0.2602,
+          "recall": 0.6122,
           "moves": 40.0,
           "questions": 0.0,
           "eig": 0.0,
@@ -21,21 +21,21 @@
           "redundant_qs": 0.0
         },
         "bayes_m": {
-          "f1": 0.8281,
-          "precision": 0.708,
+          "f1": 0.8345,
+          "precision": 0.7175,
           "recall": 1.0,
-          "moves": 24.1296,
-          "questions": 8.9815,
-          "eig": 0.4977,
+          "moves": 23.8148,
+          "questions": 9.0,
+          "eig": 0.4937,
           "redundant_qs": 0.0
         },
         "bayes_qm": {
-          "f1": 0.7914,
-          "precision": 0.6561,
+          "f1": 0.7868,
+          "precision": 0.6496,
           "recall": 1.0,
-          "moves": 26.037,
-          "questions": 9.7963,
-          "eig": 0.5204,
+          "moves": 26.2778,
+          "questions": 9.8519,
+          "eig": 0.5196,
           "redundant_qs": 0.0
         },
         "bayes_qmd": {

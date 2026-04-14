@@ -1,5 +1,8 @@
-action: submit
-gpus: 0
+# IMPORTANT: Once you set action to 'submit' or 'done', STOP immediately.
+# Do NOT sleep, poll, or wait for jobs. The system reads this file
+# only after your turn ends. Sleeping blocks the entire pipeline.
+action: pending
+gpus: 1
 test: false
-milestone: core_claim_plus
-notes: "Scale up to 18 boards x 3 seeds (162 games) for core_claim_plus. Multi-seed evidence already shows bayes_m F1=0.824 > greedy F1=0.697 > random F1=0.359."
+milestone: core_claim
+notes: ""
