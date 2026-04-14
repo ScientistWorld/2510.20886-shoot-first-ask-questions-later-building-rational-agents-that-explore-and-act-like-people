@@ -4,7 +4,7 @@
 
 Current milestone: `method_runs`.
 
-The earlier `core_claim_plus` claim is withdrawn. The custom CaptainQA evaluator seeded the particle filter around the hidden true board, which made the Bayesian captain scores unusable as evidence for the core claim. I removed that leakage path and am submitting an official-method smoke test before scaling the experiment back up.
+The earlier `core_claim_plus` claim is withdrawn. The custom CaptainQA evaluator seeded the particle filter around the hidden true board, which made the Bayesian captain scores unusable as evidence for the core claim. I removed that leakage path. A follow-up audit found the official local-LLM smoke path is still too fragile for a milestone run because the small local model can fail to emit parseable questions/code, so the next job uses the standalone SMC implementation with the same Bayesian posterior, EIG question ranking, MAP move policy, and one-step lookahead decision logic.
 
 ## What Works
 
@@ -14,7 +14,7 @@ The earlier `core_claim_plus` claim is withdrawn. The custom CaptainQA evaluator
 
 3. **Environment separation**: eval/ module contains all problem definition and scoring code. method/ contains the paper's implementation and local HuggingFace backend. No cross-imports between eval/ and method/.
 
-4. **Official repo integration**: The paper's original repository (gabegrand/battleship) is vendored in method/official_repo/ with a local HuggingFace client for offline inference.
+4. **Official repo integration**: The paper's original repository (gabegrand/battleship) is vendored in method/official_repo/ with a local HuggingFace client for offline inference. This path is useful for inspection, but the current local model is unreliable at producing parseable questions/code for smoke tests.
 
 ## Results Achieved
 
@@ -45,9 +45,9 @@ Key findings:
 
 ## What Remains
 
-1. Run the vendored official Battleship implementation on a small GPU smoke test using the local HuggingFace backend.
-2. If the smoke test succeeds, scale CaptainQA to enough boards and seeds to re-establish `core_claim`.
-3. Recompute `scoring/scores.json` from fresh, non-leaking results.
+1. Run the deterministic standalone SMC CaptainQA job on 9 boards x 2 seeds to re-establish whether the Bayesian method beats random/greedy after removing the hidden-board seed leakage.
+2. Recompute `scoring/scores.json` from fresh, non-leaking results via `scripts/evaluate.sh`.
+3. If the standalone run succeeds, scale CaptainQA to more boards/seeds and revisit the official local-LLM path if budget allows.
 4. Guess Who? is not yet reproduced.
 
 ## Deviations From Paper
@@ -59,7 +59,7 @@ Key findings:
 
 ## Latest Job Outcome
 
-Latest valid action: evaluator integrity fix and official smoke-test preparation. The prior job outcome below is invalidated for CaptainQA because of the true-board seed leakage.
+Latest valid action: evaluator integrity fix and standalone SMC evaluation preparation. The prior job outcome below is invalidated for CaptainQA because of the true-board seed leakage.
 
 162-game CaptainQA evaluation completed on compute cluster:
 - bayes_m: F1=0.835, 54/54 wins, avg moves=23.8, EIG=0.494

@@ -66,7 +66,7 @@ def build_captain_board_prompt(
                 cells.append(" . ")
             elif v > WATER:
                 # Ship revealed - show first letter
-                names = {1: "R", 2: "G", 3: "P", 4: "O"}
+                names = {1: "R", 2: "G", 3: "P", 4: "O", 5: "B"}
                 cells.append(f" {names.get(v, 'S')} ")
         rows.append(f"{row_letter} |" + "|".join(cells) + "|")
         rows.append("  +" + "-" * 31 + "+")
@@ -86,7 +86,7 @@ Board Display:
 ```txt
 {board_display}
 ```
-- '?' = unknown tile, '.' = water, 'R' = red ship, 'G' = green ship, 'P' = purple ship, 'O' = orange ship
+- '?' = unknown tile, '.' = water, 'R' = red ship, 'G' = green ship, 'P' = purple ship, 'O' = orange ship, 'B' = blue ship
 {history_str}
 
 You have {questions_remaining} questions remaining and {moves_remaining} moves remaining.

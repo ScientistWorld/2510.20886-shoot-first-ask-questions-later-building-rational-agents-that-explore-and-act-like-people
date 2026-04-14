@@ -14,6 +14,7 @@ import json
 import sys
 import os
 import numpy as np
+import random
 from pathlib import Path
 from statistics import mean
 
@@ -48,7 +49,9 @@ class StandaloneGame:
     def __init__(self, board: Board, captain, seed: int = 0):
         self.board = board
         self.captain = captain
-        self.rng = __import__('random')  # Use random module for seed
+        self.rng = random.Random(seed)
+        random.seed(seed)
+        np.random.seed(seed)
 
         # Game state
         self.revealed_board = board.get_hidden_board()

@@ -8,3 +8,8 @@
 - Found that the prior custom CaptainQA scores were not valid evidence for `core_claim` because the standalone evaluator seeded particles around the hidden true board.
 - Removed the true-board seed path from the standalone particle filter and captain wrappers.
 - Downgraded the claimed milestone pending a fresh official-method run without that leakage.
+
+### [2026-04-14 04:38] - method_runs
+- Audited the continued workspace and kept the milestone at `method_runs`; no fresh non-leaking CaptainQA scores exist yet.
+- Found that the official local-LLM smoke path remains fragile because the small local model can fail to emit parseable questions/code.
+- Prepared a deterministic standalone SMC CaptainQA job covering random, greedy, Bayes-M, Bayes-QM, and Bayes-QMD on 9 boards x 2 seeds.

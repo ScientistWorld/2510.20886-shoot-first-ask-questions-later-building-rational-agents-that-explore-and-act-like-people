@@ -11,7 +11,7 @@
 - [x] `scoring/TARGETS.md`
 - [x] `scoring/CONSTRAINTS.md`
 - [x] `scoring/DIRECTION.md`
-- [ ] `scoring/scores.json` recomputed from non-leaking offline-official results
+- [ ] `scoring/scores.json` recomputed from non-leaking standalone SMC results
 
 ## Code
 - [x] Official repository available in `method/official_repo/`
@@ -19,7 +19,7 @@
 - [x] Method runner writes raw per-game results
 - [x] Eval code aggregates raw results without importing `method/`
 - [x] Runner supports fixed-Spotter evaluation setup
-- [ ] CaptainQA offline pipeline revalidated on compute after particle-filter fix
+- [ ] CaptainQA standalone SMC pipeline revalidated on compute after particle-filter fix
 - [ ] Larger CaptainQA run rerun after particle-filter fix
 
 ## Scripts

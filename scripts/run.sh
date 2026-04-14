@@ -1,37 +1,29 @@
 #!/bin/bash
-# Official-method smoke test after evaluator integrity fixes.
+# Standalone CaptainQA SMC evaluation after evaluator integrity fixes.
 set -euo pipefail
 cd /home/user
 
-export BATTLESHIP_LLM_BACKEND=${BATTLESHIP_LLM_BACKEND:-local}
 export PYTHONPATH=/opt/paper_python:/home/user${PYTHONPATH:+:$PYTHONPATH}
 export MPLBACKEND=Agg
-export TRANSFORMERS_OFFLINE=1
-export HF_HUB_OFFLINE=1
 
-echo "===== Official Collaborative Battleship Smoke Test ====="
+echo "===== Standalone CaptainQA SMC Evaluation ====="
 echo "Started at: $(date)"
 echo ""
 
-echo "=== CaptainQA: official random, greedy, and Bayes-QM captains ==="
-bash scripts/method.sh \
-  --captains random greedy bayes_qm \
-  --boards B01 \
-  --seeds 0 \
-  --map-samples 100 \
-  --eig-samples 100 \
-  --eig-k 2 \
-  --output /home/user/checkpoints/official_smoke_captainqa_results.json
+echo "=== CaptainQA: random, greedy, Bayes-M, Bayes-QM, and Bayes-QMD ==="
+python3 eval/run_captainqa.py \
+  --captains random greedy bayes_m bayes_qm bayes_qmd \
+  --boards B01 B02 B03 B04 B05 B06 B07 B08 B09 \
+  --seeds 0 1 \
+  --output /home/user/checkpoints/captainqa_results.json
 
 echo ""
-echo "=== Scoring official smoke results ==="
-python3 eval/score_captainqa.py \
-  --input /home/user/checkpoints/official_smoke_captainqa_results.json \
-  --output /home/user/scoring/scores.json
+echo "=== Scoring CaptainQA results ==="
+bash scripts/evaluate.sh /home/user/checkpoints/captainqa_results.json
 
 echo ""
 echo "=== Validation ==="
-python3 validate.py --compare 2>&1 || true
+python3 validate.py --compare
 
 echo ""
 echo "Completed at: $(date)"
