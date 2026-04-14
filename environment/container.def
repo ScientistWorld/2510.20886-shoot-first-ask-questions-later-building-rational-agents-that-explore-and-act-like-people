@@ -1,7 +1,8 @@
 # Apptainer definition file for Collaborative Battleship reproduction.
 #
-# Keep this file limited to OS-level dependencies so setup.sh remains the
-# only place that installs Python packages.
+# Keep this file limited to OS-level dependencies. NumPy is installed from
+# Ubuntu packages because repeated overlay setup attempts timed out before pip
+# could finish, and the standalone SMC reproduction only requires NumPy.
 
 Bootstrap: scratch
 
@@ -21,6 +22,7 @@ Bootstrap: scratch
     apt-get update && apt-get install -y --no-install-recommends \
         bash \
         python3 python3-pip python3-dev \
+        python3-numpy \
         ca-certificates \
         tmux nano vim-tiny less curl wget git \
         && rm -rf /var/lib/apt/lists/*
