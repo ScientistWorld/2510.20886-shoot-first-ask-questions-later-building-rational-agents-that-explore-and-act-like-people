@@ -59,7 +59,7 @@ Key findings:
 
 ## Latest Job Outcome
 
-Latest valid action: evaluator integrity fix and standalone SMC evaluation preparation. The prior job outcome below is invalidated for CaptainQA because of the true-board seed leakage.
+Latest valid action: evaluator integrity fix and standalone SMC evaluation preparation. The first resubmission attempt did not reach the job because environment setup timed out after 20 minutes while installing the full Torch/Transformers stack. I slimmed the default setup to the dependencies needed for the standalone SMC reproduction path and left local-HF extras behind an opt-in `INSTALL_LLM_EXTRAS=1` flag. The prior job outcome below is invalidated for CaptainQA because of the true-board seed leakage.
 
 162-game CaptainQA evaluation completed on compute cluster:
 - bayes_m: F1=0.835, 54/54 wins, avg moves=23.8, EIG=0.494

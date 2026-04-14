@@ -15,25 +15,29 @@ rm -rf "${TARGET_DIR:?}/"*
 
 # Use uv for fast dependency resolution while avoiding writes into /usr/local.
 # Copy mode avoids filesystem-specific linking issues on the cluster overlay.
+# Keep the default install lean enough for the scheduler setup timeout: the
+# standalone SMC reproduction only needs NumPy, while the vendored official
+# repo's non-HF imports use pandas/dotenv/openai/rich. The local HF LLM stack is
+# optional because Torch/Transformers downloads can exceed the setup time limit.
 UV_LINK_MODE=copy uv pip install \
     --python /usr/bin/python3 \
     --target "$TARGET_DIR" \
     numpy==1.26.4 \
     pandas==2.1.4 \
-    matplotlib==3.8.4 \
-    ipython==8.30.0 \
-    torch==2.1.2 \
-    transformers==4.43.1 \
-    accelerate==0.33.0 \
-    sentencepiece==0.2.0 \
     python-dotenv==1.0.1 \
-    tqdm==4.66.5 \
-    scipy==1.11.4 \
-    lark==1.1.9 \
-    nltk==3.8.1 \
     openai==1.77.0 \
-    scikit-learn==1.6.1 \
     rich==14.0.0
 
+if [ "${INSTALL_LLM_EXTRAS:-0}" = "1" ]; then
+    echo "Installing optional local-HF LLM dependencies..."
+    UV_LINK_MODE=copy uv pip install \
+        --python /usr/bin/python3 \
+        --target "$TARGET_DIR" \
+        torch==2.1.2 \
+        transformers==4.43.1 \
+        accelerate==0.33.0 \
+        sentencepiece==0.2.0
+fi
+
 echo "Dependencies installed successfully."
-PYTHONPATH="$TARGET_DIR${PYTHONPATH:+:$PYTHONPATH}" python3 -c "import numpy, pandas, torch, transformers, scipy, lark, openai; print(f'numpy={numpy.__version__}, pandas={pandas.__version__}, torch={torch.__version__}, transformers={transformers.__version__}, scipy={scipy.__version__}')"
+PYTHONPATH="$TARGET_DIR${PYTHONPATH:+:$PYTHONPATH}" python3 -c "import numpy, pandas, openai, rich; print(f'numpy={numpy.__version__}, pandas={pandas.__version__}, openai={openai.__version__}')"
