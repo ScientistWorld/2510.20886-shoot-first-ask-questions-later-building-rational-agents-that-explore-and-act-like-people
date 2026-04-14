@@ -11,7 +11,7 @@
 - [x] `scoring/TARGETS.md`
 - [x] `scoring/CONSTRAINTS.md`
 - [x] `scoring/DIRECTION.md`
-- [x] `scoring/scores.json` populated with valid offline-official results
+- [ ] `scoring/scores.json` recomputed from non-leaking offline-official results
 
 ## Code
 - [x] Official repository available in `method/official_repo/`
@@ -19,8 +19,8 @@
 - [x] Method runner writes raw per-game results
 - [x] Eval code aggregates raw results without importing `method/`
 - [x] Runner supports fixed-Spotter evaluation setup
-- [x] CaptainQA offline pipeline validated on compute
-- [x] Larger CaptainQA run completed
+- [ ] CaptainQA offline pipeline revalidated on compute after particle-filter fix
+- [ ] Larger CaptainQA run rerun after particle-filter fix
 
 ## Scripts
 - [x] `scripts/download.sh`
@@ -36,5 +36,5 @@
 
 ## Milestones
 - [x] `method_runs`
-- [x] `core_claim`
-- [x] `core_claim_plus`
+- [ ] `core_claim`
+- [ ] `core_claim_plus`

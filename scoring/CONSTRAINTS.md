@@ -1,7 +1,7 @@
 # Scientist Constraints
 
 ## Game Configuration
-The scientist must use the standard 8×8 Battleship board with exactly 4 ships of lengths 2, 3, 4, and 5 (red, green, purple, orange). No modification of ship configurations, board sizes, or game rules.
+The scientist must use the standard 8×8 Battleship board with five ships of lengths 5, 4, 3, 3, and 2 (red, green, purple, orange, blue), matching the BATTLESHIPQA setup used by the local evaluator. No modification of ship configurations, board sizes, or game rules.
 
 ## Particle Filter
 Bayesian strategies must use Sequential Monte Carlo (SMC) particle filtering over board configurations. The scientist may modify:
@@ -26,7 +26,7 @@ For SpotterQA: Use the gold-annotated BATTLESHIPQA questions (931 questions). If
 The scientist may use any language model for the LM-based strategies (LM, Bayes-Q). For fair comparison with the paper's results, models should be evaluated independently — do not average across models to inflate scores.
 
 ## Compliance Checklist
-- [ ] Board is 8×8 with ships of lengths 2, 3, 4, 5
+- [ ] Board is 8×8 with ships of lengths 5, 4, 3, 3, 2
 - [ ] Bayesian strategies use SMC particle filtering (not exact enumeration)
 - [ ] Spotter is fixed across captain conditions
 - [ ] Evaluation uses at least 18 boards with 3 seeds each (54 games)

@@ -97,7 +97,7 @@
       }
     },
     "spotterqa_accuracy": {
-      "description": "SpotterQA: Question-answering accuracy on BATTLESHIPQA questions. Code generation boosts accuracy over direct answering by ~14.7pp (paper) / ~25.6pp (repro). Numbers from Table 3 of the paper.",
+      "description": "SpotterQA: Question-answering accuracy on BATTLESHIPQA questions. Code generation boosts accuracy over direct answering by ~14.7pp. Numbers from Table 3 of the paper.",
       "weight": 0.3,
       "primary_metric": "accuracy",
       "metrics": {
@@ -131,14 +131,6 @@
         "llama4scout_cot_code": {
           "type": "proposed",
           "accuracy": 0.784
-        },
-        "heuristic_base": {
-          "type": "baseline",
-          "accuracy": 0.744
-        },
-        "code_based": {
-          "type": "proposed",
-          "accuracy": 1.0
         }
       }
     },

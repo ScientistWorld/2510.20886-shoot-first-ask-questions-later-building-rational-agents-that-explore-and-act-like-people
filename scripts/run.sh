@@ -1,36 +1,33 @@
 #!/bin/bash
-# End-to-end evaluation: CaptainQA + SpotterQA
-# Run on compute node with GPU for LM-based strategies or CPU for algorithmic strategies.
+# Official-method smoke test after evaluator integrity fixes.
 set -euo pipefail
 cd /home/user
 
+export BATTLESHIP_LLM_BACKEND=${BATTLESHIP_LLM_BACKEND:-local}
 export PYTHONPATH=/opt/paper_python:/home/user${PYTHONPATH:+:$PYTHONPATH}
 export MPLBACKEND=Agg
 export TRANSFORMERS_OFFLINE=1
 export HF_HUB_OFFLINE=1
 
-echo "===== Collaborative Battleship Evaluation ====="
+echo "===== Official Collaborative Battleship Smoke Test ====="
 echo "Started at: $(date)"
 echo ""
 
-# Run CaptainQA evaluation
-echo "=== CaptainQA: Bayesian captain strategies ==="
-python3 eval/run_captainqa.py \
-  --captains random greedy bayes_m bayes_qm bayes_qmd \
-  --boards B01 B02 B03 B04 B05 B06 B07 B08 B09 B10 B11 B12 B13 B14 B15 B16 B17 B18 \
-  --seeds 0 1 2 \
-  --output /home/user/checkpoints/captainqa_results.json
+echo "=== CaptainQA: official random, greedy, and Bayes-QM captains ==="
+bash scripts/method.sh \
+  --captains random greedy bayes_qm \
+  --boards B01 \
+  --seeds 0 \
+  --map-samples 100 \
+  --eig-samples 100 \
+  --eig-k 2 \
+  --output /home/user/checkpoints/official_smoke_captainqa_results.json
 
 echo ""
-echo "=== SpotterQA: Code generation improves answering ==="
-python3 eval/run_spotterqa.py
-
-echo ""
-echo "=== Scoring ==="
+echo "=== Scoring official smoke results ==="
 python3 eval/score_captainqa.py \
-  --input /home/user/checkpoints/captainqa_results.json \
+  --input /home/user/checkpoints/official_smoke_captainqa_results.json \
   --output /home/user/scoring/scores.json
-python3 eval/score_spotterqa.py
 
 echo ""
 echo "=== Validation ==="

@@ -308,20 +308,14 @@ def build_particle_filter_from_revealed(
     epsilon: float = DEFAULT_EPSILON,
     n_particles: int = 500,
     seed: int = 42,
-    board_seed: Optional[int] = None,
 ) -> ParticleFilter:
     """
     Build a particle filter from the revealed board and question history.
 
-    Generates particles in a symmetric range around board_seed so the true
-    board is guaranteed to be included. Applies soft weighting for revealed
-    miss cells and question history answers.
+    Generates particles from the board prior and weights them by consistency
+    with the public revealed board and answered questions. This mirrors the
+    paper's SMC approximation without using any hidden-board identifier.
     """
-    # board_seed is the true board's generation seed. If provided, generate
-    # particles in a symmetric range around it so the true board is included.
-    if board_seed is None:
-        board_seed = seed
-
     is_fully_hidden = bool(np.all(revealed_board == HIDDEN))
 
     # Identify hit cells (revealed ship tiles) and miss cells (revealed water)
@@ -337,41 +331,41 @@ def build_particle_filter_from_revealed(
                 elif v > WATER:
                     hit_cells.append((r, c))
 
-    # Generate n_particles boards from the range [board_seed - n_particles//2, board_seed + n_particles//2 - 1]
-    # Since n_particles is even (500), board_seed is at index n_particles//2 = 250
-    # which is within the range [1042-250, 1042+249] = [792, 1291]
-    # For B01: board_seed=1042, range=[792, 1291], board_seed at index 250
-    # For B02: board_seed=2042, range=[1792, 2291], board_seed at index 250
-    # For all boards, board_seed is at index n_particles//2, guaranteed included
     candidates = []
-    half = n_particles // 2  # 250 for n_particles=500
-
-    for i in range(n_particles):
-        board_seed_val = board_seed - half + i
+    i = 0
+    # Some random placements fail under the no-adjacency constraint, so keep
+    # sampling deterministic prior seeds until we have the requested particle
+    # count or hit a conservative retry limit.
+    while len(candidates) < n_particles and i < n_particles * 20:
+        board_seed_val = seed + i * 1000
         try:
             board = BoardGenerator.generate(seed=int(board_seed_val))
             candidates.append(board)
         except Exception:
             pass
+        i += 1
 
     if not candidates:
         raise ValueError(f"Could not generate any valid boards for particle filter")
 
     pf = ParticleFilter(candidates[:n_particles], epsilon=epsilon)
 
-    # Apply soft weighting for miss cells and question history
-    # NOTE: We do NOT apply hit cell weighting because it would penalize
-    # all boards that don't have ships at the hit cells, even though most
-    # boards in the symmetric range naturally don't have ships there.
-    # The true board's presence in the PF already captures hit cell info.
-    if miss_cells or history:
+    # Apply Bayesian weights for all public evidence. Revealed board cells are
+    # noiseless game observations, while Q/A history follows the BSC noise model.
+    if hit_cells or miss_cells or history:
         weights = np.ones(len(pf.particles))
-        eps_miss = 0.5  # Prob of error in miss observation
+        impossible_weight = 1e-6
 
         for (r, c) in miss_cells:
             for i, p in enumerate(pf.particles):
                 if p.full_board[r, c] != WATER:
-                    weights[i] *= eps_miss
+                    weights[i] *= impossible_weight
+
+        for (r, c) in hit_cells:
+            observed_code = revealed_board[r, c]
+            for i, p in enumerate(pf.particles):
+                if p.full_board[r, c] != observed_code:
+                    weights[i] *= impossible_weight
 
         for q_text, observed_answer in history:
             q_fn = lookup_question_fn(q_text)
@@ -380,7 +374,9 @@ def build_particle_filter_from_revealed(
             for i, p in enumerate(pf.particles):
                 predicted = q_fn(p.full_board, revealed_board)
                 if predicted != observed_answer:
-                    weights[i] *= eps_miss
+                    weights[i] *= epsilon
+                else:
+                    weights[i] *= (1 - epsilon)
 
         total = weights.sum()
         if total > 0:

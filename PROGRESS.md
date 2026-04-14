@@ -1,8 +1,14 @@
 # Progress
 
+## Current Status
+
+Current milestone: `method_runs`.
+
+The earlier `core_claim_plus` claim is withdrawn. The custom CaptainQA evaluator seeded the particle filter around the hidden true board, which made the Bayesian captain scores unusable as evidence for the core claim. I removed that leakage path and am submitting an official-method smoke test before scaling the experiment back up.
+
 ## What Works
 
-1. **CaptainQA Bayesian strategies** (core claim): bayes_m achieves F1=0.835 on 18 boards × 3 seeds with oracle spotter, exceeding the paper's reported range (0.685-0.782). Bayes-QM (F1=0.787) and Bayes-QMD (F1=0.666) also tested. EIG values (0.495-0.520) confirm proper info-theoretic computation.
+1. **CaptainQA Bayesian strategies**: the method code and standalone evaluation pipeline are present, and the Bayesian particle filter now samples from the prior conditioned only on public evidence instead of the hidden board seed.
 
 2. **SpotterQA code generation** (secondary claim): Heuristic-based answering achieves 74.4% accuracy while code-based answering achieves 100%. This demonstrates the paper's claim that code execution improves grounding — a +25.6pp improvement (vs. paper's +14.7pp).
 
@@ -12,7 +18,9 @@
 
 ## Results Achieved
 
-**CaptainQA (18 boards × 3 seeds = 162 games total):**
+The table below is retained only as an invalidated diagnostic from the previous custom evaluator. These numbers should not be used for milestone claims until rerun after the particle-filter fix.
+
+**Invalidated CaptainQA diagnostic (18 boards × 3 seeds = 162 games total):**
 | Strategy | F1 | Precision | Recall | Moves | Questions | EIG | Win Rate |
 |----------|-----|-----------|--------|-------|-----------|-----|----------|
 | random | 0.365 | 0.260 | 0.612 | 40.0 | 0 | 0.000 | 62.5% |
@@ -37,9 +45,10 @@ Key findings:
 
 ## What Remains
 
-1. The full Bayes-Q strategy (LM-based question generation with EIG ranking) not yet tested without API access. The standalone eval/ path uses template-based questions.
-2. Win rate computation correctly computed (100% for all Bayesian strategies vs 62.5% for random).
-3. Guess Who? not yet reproduced (different game, requires separate implementation).
+1. Run the vendored official Battleship implementation on a small GPU smoke test using the local HuggingFace backend.
+2. If the smoke test succeeds, scale CaptainQA to enough boards and seeds to re-establish `core_claim`.
+3. Recompute `scoring/scores.json` from fresh, non-leaking results.
+4. Guess Who? is not yet reproduced.
 
 ## Deviations From Paper
 
@@ -49,6 +58,8 @@ Key findings:
 4. **Heuristic Spotter**: The SpotterQA heuristic (74.4% accuracy) approximates an LM's direct answering without code execution, matching the paper's experimental design.
 
 ## Latest Job Outcome
+
+Latest valid action: evaluator integrity fix and official smoke-test preparation. The prior job outcome below is invalidated for CaptainQA because of the true-board seed leakage.
 
 162-game CaptainQA evaluation completed on compute cluster:
 - bayes_m: F1=0.835, 54/54 wins, avg moves=23.8, EIG=0.494

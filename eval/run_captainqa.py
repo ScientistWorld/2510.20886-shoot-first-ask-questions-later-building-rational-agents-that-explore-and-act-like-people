@@ -250,9 +250,7 @@ def run_strategies(
                 print(f"  strategy={strategy_name} board={board_idx+1}/{len(boards)} seed={seed}", flush=True)
 
                 captain = CaptainClass(model=None)
-                # board_seed is the true board's generation seed = board_id_num * 1000 + 42
                 board_id_str = board_ids[board_idx]
-                captain.board_seed = int(board_id_str[1:]) * 1000 + 42
                 if strategy_name == "bayes_m" and hasattr(captain, 'reset_cache'):
                     captain.reset_cache()
 
@@ -261,6 +259,7 @@ def run_strategies(
 
                 all_results.append({
                     "captain": strategy_name,
+                    "board_id": board_id_str,
                     "board_idx": board_idx,
                     "seed": seed,
                     "metrics": metrics,

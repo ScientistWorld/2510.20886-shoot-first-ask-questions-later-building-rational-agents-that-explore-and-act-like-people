@@ -104,8 +104,15 @@ def main() -> None:
     with input_path.open() as handle:
         payload = json.load(handle)
 
-    aggregated = aggregate(payload["games"])
-    win_rates = compute_win_rates(payload["games"])
+    games = payload.get("games") or payload.get("results")
+    if games is None:
+        raise KeyError("Expected raw results to contain either 'games' or 'results'")
+    for game in games:
+        if "board_id" not in game and "board_idx" in game:
+            game["board_id"] = f"B{int(game['board_idx']) + 1:02d}"
+
+    aggregated = aggregate(games)
+    win_rates = compute_win_rates(games)
     for captain, win_rate in win_rates.items():
         aggregated.setdefault(captain, {})["win_rate"] = win_rate
 

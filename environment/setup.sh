@@ -27,7 +27,13 @@ UV_LINK_MODE=copy uv pip install \
     accelerate==0.33.0 \
     sentencepiece==0.2.0 \
     python-dotenv==1.0.1 \
-    tqdm==4.66.5
+    tqdm==4.66.5 \
+    scipy==1.11.4 \
+    lark==1.1.9 \
+    nltk==3.8.1 \
+    openai==1.77.0 \
+    scikit-learn==1.6.1 \
+    rich==14.0.0
 
 echo "Dependencies installed successfully."
-PYTHONPATH="$TARGET_DIR${PYTHONPATH:+:$PYTHONPATH}" python3 -c "import numpy, pandas, torch, transformers; print(f'numpy={numpy.__version__}, pandas={pandas.__version__}, torch={torch.__version__}, transformers={transformers.__version__}')"
+PYTHONPATH="$TARGET_DIR${PYTHONPATH:+:$PYTHONPATH}" python3 -c "import numpy, pandas, torch, transformers, scipy, lark, openai; print(f'numpy={numpy.__version__}, pandas={pandas.__version__}, torch={torch.__version__}, transformers={transformers.__version__}, scipy={scipy.__version__}')"
