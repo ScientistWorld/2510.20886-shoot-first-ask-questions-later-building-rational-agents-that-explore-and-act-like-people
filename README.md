@@ -297,4 +297,7 @@ SpotterQA: Code generation + CoT boosts accuracy by ~14.7pp over base across 15 
 
 # Reproduction Milestones
 
-**Current: secondary_claims**
+**Current: core_claim_plus**
+
+## Stop Justification
+- Completed at milestone `core_claim_plus`.
