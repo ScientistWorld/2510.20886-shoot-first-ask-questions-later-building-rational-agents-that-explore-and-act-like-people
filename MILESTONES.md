@@ -5,4 +5,4 @@
 ## Progress Log
 
 ## Stop Justification
-- Completed at milestone `secondary_claims`.
+- Completed at milestone `core_claim_plus`.
