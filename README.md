@@ -297,12 +297,29 @@ SpotterQA: Code generation + CoT boosts accuracy by ~14.7pp over base across 15 
 - **Working time**: 27m | **GPU**: 0.0h
 - **Jobs**: 10 total (4 completed, 5 failed)
 
+### Iteration 4: gpt-5.4
+- **Milestone**: `method_runs` | **Status**: done
+- **Working time**: 41m | **GPU**: 0.0h
+- **Jobs**: 10 total (4 completed, 5 failed)
+
+<details>
+<summary>Progress Log</summary>
+
+### [2026-04-14 00:00] - method_runs
+- Found that the prior custom CaptainQA scores were not valid evidence for `core_claim` because the standalone evaluator seeded particles around the hidden true board.
+- Removed the true-board seed path from the standalone particle filter and captain wrappers.
+- Downgraded the claimed milestone pending a fresh official-method run without that leakage.
+
+### [2026-04-14 04:38] - method_runs
+- Audited the continued workspace and kept the milestone at `method_runs`; no fresh non-leaking CaptainQA scores exist yet.
+- Found that the official local-LLM smoke path remains fragile because the small local model can fail to emit parseable questions/code.
+- Prepared a deterministic standalone SMC CaptainQA job covering random, greedy, Bayes-M, Bayes-QM, and Bayes-QMD on 9 boards x 2 seeds.
+
+</details>
+
 
 ---
 
 # Reproduction Milestones
 
-**Current: core_claim_plus**
-
-## Stop Justification
-- Completed at milestone `core_claim_plus`.
+**Current: method_runs**
