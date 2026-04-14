@@ -48,6 +48,16 @@
           "redundant_qs": 0.0
         }
       }
+    },
+    "spotterqa_accuracy": {
+      "results": {
+        "heuristic_base": {
+          "accuracy": 0.7444
+        },
+        "code_based": {
+          "accuracy": 1.0
+        }
+      }
     }
   }
 }

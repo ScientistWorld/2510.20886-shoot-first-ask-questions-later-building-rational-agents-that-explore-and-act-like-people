@@ -1,5 +1,7 @@
 #!/bin/bash
-# End-to-end reproduction for the offline CaptainQA path.
+# End-to-end reproduction for the offline Battleship evaluation path.
+# Runs both CaptainQA (Bayesian strategies) and SpotterQA (code generation)
+# using the eval/ module which separates problem definition from the method.
 
 set -e
 cd /home/user
@@ -14,12 +16,22 @@ echo "===== Full Reproduction Pipeline ====="
 echo "Started at: $(date)"
 
 echo ""
-echo "=== Running paper's method ==="
-bash scripts/method.sh "$@"
+echo "=== Running CaptainQA experiments ==="
+# Run all Bayesian captain strategies
+python3 eval/run_captainqa.py \
+  --captains random greedy bayes_m bayes_qm bayes_qmd \
+  --boards B01 B02 B03 B04 B05 B06 B07 B08 B09 B10 B11 B12 B13 B14 B15 B16 B17 B18 \
+  --seeds 0 1 2 \
+  --output /home/user/checkpoints/captainqa_results.json
+
+echo ""
+echo "=== Running SpotterQA experiments ==="
+# Run SpotterQA to demonstrate code-generation improvement
+python3 eval/run_spotterqa.py
 
 echo ""
 echo "=== Scoring and validating results ==="
-bash scripts/evaluate.sh /home/user/checkpoints/captainqa_results.json
+bash scripts/evaluate.sh
 python3 validate.py --compare
 
 echo ""

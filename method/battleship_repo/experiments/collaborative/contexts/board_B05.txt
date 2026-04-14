@@ -1,0 +1,8 @@
+W,W,P,P,P,W,W,W
+W,W,W,W,W,W,W,W
+W,R,W,W,W,W,W,W
+W,R,W,O,O,O,O,O
+W,R,W,W,W,G,W,W
+W,W,W,W,W,G,W,W
+W,W,W,W,W,G,W,W
+W,W,W,W,W,G,W,W
