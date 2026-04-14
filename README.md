@@ -292,6 +292,11 @@ SpotterQA: Code generation + CoT boosts accuracy by ~14.7pp over base across 15 
 
 </details>
 
+### Iteration 3: MiniMax-M2.7
+- **Milestone**: `secondary_claims` | **Status**: done
+- **Working time**: 27m | **GPU**: 0.0h
+- **Jobs**: 10 total (4 completed, 5 failed)
+
 
 ---
 
@@ -300,4 +305,4 @@ SpotterQA: Code generation + CoT boosts accuracy by ~14.7pp over base across 15 
 **Current: core_claim_plus**
 
 ## Stop Justification
-- Completed at milestone `core_claim_plus`.
+- Completed at milestone `secondary_claims`.
