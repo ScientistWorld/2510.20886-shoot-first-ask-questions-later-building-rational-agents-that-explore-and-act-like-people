@@ -77,7 +77,9 @@ Key findings:
 
 ## Latest Job Outcome
 
-Latest valid job (`dbcc74ae-c9f`) completed successfully. It ran the fresh non-leaking standalone CaptainQA SMC evaluation on 18 boards x 3 seeds, wrote `checkpoints/captainqa_results.json` and `scoring/scores.json`, and `python3 validate.py --compare` passed. I then updated the reusable evaluator so `scripts/evaluate.sh` also writes the active SpotterQA secondary target when `checkpoints/spotterqa_results.json` exists. The combined score file now validates with CaptainQA and SpotterQA entries: SpotterQA maps the direct heuristic answerer to `gpt4o_base` and executable question logic to `gpt4o_code` so the output matches `reference.json`.
+Latest valid job (`8fc954ee-8d4`) completed successfully. It reran the full revised standard pipeline inside the container: paper-scale non-leaking CaptainQA, SpotterQA, combined scoring, and `python3 validate.py --compare`. The final score file contains two active experiments: `captainqa_overall` and `spotterqa_accuracy`. SpotterQA maps the direct heuristic answerer to `gpt4o_base` and executable question logic to `gpt4o_code` so the output matches `reference.json`.
+
+Final milestone remains `secondary_claims`. This is intentionally not promoted to `majority`: Guess Who? remains unreproduced, Bayes-Q with live LM decisions is not active in the reliable offline path, and the SpotterQA benchmark uses generated question examples because the paper's full BATTLESHIPQA dataset is not available in this workspace.
 
 The prior job outcome below is invalidated for CaptainQA because of the true-board seed leakage.
 

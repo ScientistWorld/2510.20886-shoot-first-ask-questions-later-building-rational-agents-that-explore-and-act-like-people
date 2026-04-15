@@ -1,5 +1,5 @@
-action: submit
+action: done
 gpus: 0
 test: false
 milestone: secondary_claims
-notes: "Verify the revised standard pipeline end-to-end: paper-scale non-leaking CaptainQA plus SpotterQA, combined scoring, and validate.py --compare."
+notes: "Reproduced the core CaptainQA claim at paper scale and a SpotterQA secondary claim; full standard pipeline verified in job 8fc954ee-8d4 with validate.py --compare passing."

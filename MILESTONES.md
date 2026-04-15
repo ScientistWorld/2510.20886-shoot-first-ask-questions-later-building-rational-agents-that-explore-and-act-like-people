@@ -34,3 +34,8 @@
 - Bayes-QMD reproduced the main effect at larger scale: F1 0.966, 18.2 moves, EIG 0.529, and 83.3% pairwise win rate.
 - Promoted SpotterQA to an active scored secondary target so the code-execution answerer is evaluated through `scripts/evaluate.sh`.
 - Combined CaptainQA + SpotterQA `scores.json` validates with `python3 validate.py --compare`.
+
+### [2026-04-15 10:27] - secondary_claims
+- Full revised standard pipeline job `8fc954ee-8d4` completed successfully inside the container.
+- The job reran paper-scale CaptainQA, reran SpotterQA, wrote combined `scoring/scores.json`, and passed `python3 validate.py --compare`.
+- Stopped at `secondary_claims` because Guess Who? remains unreproduced and the local-LLM path is still documented as a deviation.
