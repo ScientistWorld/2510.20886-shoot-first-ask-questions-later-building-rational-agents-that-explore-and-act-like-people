@@ -1,4 +1,5 @@
-action: done
+action: submit
 gpus: 0
-test: false
-notes: "Odd/even CaptainQA board split with aggregate SpotterQA carried through; Bayes-QMD F1 train/test 0.981/0.951."
+test: true
+milestone: secondary_claims
+notes: "CPU validation job for the expanded standard pipeline: rerun CaptainQA, SpotterQA, Guess Who?, aggregate scores.json, and validate comparison."
