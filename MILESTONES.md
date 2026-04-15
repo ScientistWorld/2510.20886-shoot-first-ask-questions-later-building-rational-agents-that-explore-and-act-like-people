@@ -49,3 +49,9 @@
 - Completed final verification of the reproduced gym.
 - Removed method leakage from method-agnostic problem, evaluation, and experiment documentation.
 - Re-ran `scripts/evaluate.sh` and `python3 validate.py --compare`; both passed with CaptainQA, SpotterQA, and Guess Who? scores present.
+
+### [2026-04-15 13:25] - secondary_claims
+- Audited the existing `secondary_claims` reproduction against the paper and current scripts using parallel subagents.
+- Fixed documentation drift: corrected Bayes-QM vs. Bayes-QMD paper numbers, clarified local SMC resampling, and removed a stale eval comment pointing to `method/`.
+- Rewired `scripts/method.sh` and `scripts/baseline.sh` so their default paths use the reliable offline runner and score through `scripts/evaluate.sh`.
+- Re-ran scorer-only validation and Python/shell syntax checks successfully; submitting a CPU validation job to exercise the standard job script after these script updates.

@@ -11,7 +11,7 @@ The paper studies whether LLM agents can ask good questions and make strategic d
 
 ## Key Results
 
-- **Bayes-QM on Battleship**: Llama-4-Scout + Bayes-QM achieves F1=0.764 vs. LM-only F1=0.367 (+0.397 F1); GPT-4o + Bayes-QM achieves F1=0.782 vs. LM-only F1=0.450 (+0.332 F1)
+- **Bayes-QMD on Battleship**: Llama-4-Scout + Bayes-QMD achieves F1=0.764 vs. LM-only F1=0.367 (+0.397 F1); GPT-4o + Bayes-QMD achieves F1=0.782 vs. LM-only F1=0.450 (+0.332 F1). The Bayes-QM ablation reaches 0.741 for Llama-4-Scout.
 - **Code generation for Spotter**: +14.7pp accuracy over base LM across 15 models (GPT-4.1: 75.2%→90.9%; Claude 4 Opus: 86.8%→94.4%)
 - **Generalization to Guess Who?**: Llama-4-Scout success rate 0.300→0.724 (+42.4pp); GPT-4o 0.617→0.900 (+28.3pp)
 - **Inference scaling**: EIG improves with more question samples; up to 94.2% of the info-theoretic ceiling achieved

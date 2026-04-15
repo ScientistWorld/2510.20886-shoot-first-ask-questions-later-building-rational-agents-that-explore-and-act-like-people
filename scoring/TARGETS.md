@@ -4,9 +4,9 @@
 
 CaptainQA is the main target. Improve final ship-tile identification while preserving the same game rules, hidden-information boundary, fixed spotter, and budgets.
 
-- Benefit metrics: `f1`, `precision`, `recall`, `eig`, `win_rate`
+- Benefit metrics: `f1`, `precision`, `recall`, `eig`, plus the reproduced derived `win_rate`
 - Constraint metrics: `moves`, `questions`, `redundant_qs`
-- Primary optimization target: raise `f1` without increasing redundant questions or relying on substantially more actions.
+- Primary optimization target: raise `f1` without increasing redundant questions or relying on substantially more actions. The `win_rate` field in reproduced scores is a board-matched derived comparison among the active local methods; the paper reports selected pairwise win rates separately rather than tabulating this exact aggregate for every row.
 - Current best reproduced score: `bayes_qmd` with `f1 = 0.966`, `moves = 18.222`, and `redundant_qs = 0.0`.
 
 ## Secondary: spotterqa_accuracy

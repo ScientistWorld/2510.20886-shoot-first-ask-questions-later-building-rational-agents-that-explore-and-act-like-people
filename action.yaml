@@ -1,3 +1,5 @@
-action: done
+action: submit
+gpus: 0
+test: true
 milestone: secondary_claims
-notes: "Verified the gym, fixed method-agnostic documentation leaks, and confirmed evaluation plus validation pass."
+notes: "CPU validation job after documentation and script wiring fixes; runs scripts/run.sh to rerun CaptainQA, SpotterQA, Guess Who, scoring, and validate.py --compare."

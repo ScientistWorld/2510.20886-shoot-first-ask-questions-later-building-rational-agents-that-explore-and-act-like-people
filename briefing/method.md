@@ -6,7 +6,7 @@ The paper introduces **Bayesian Experimental Design (BED) strategies** that enha
 ## Approach
 
 ### Sequential Monte Carlo (SMC) Particle Filter
-The belief state π_t(s) = Pr(S=s | x, H_{1:t}) over possible Battleship boards is approximated by a weighted particle set. Each particle is a valid board configuration consistent with revealed information. After each observation, particles are reweighted via the BSC(ε) noise model and resampled if ESS drops below N/2.
+The belief state π_t(s) = Pr(S=s | x, H_{1:t}) over possible Battleship boards is approximated by a weighted particle set. Each particle is a valid board configuration consistent with revealed information. After each observation, particles are reweighted via the BSC(ε) noise model and resampled to keep the particle approximation usable over turns. The local implementation uses an effective-sample-size trigger for resampling.
 
 ### Bayes-Q (Question Selection)
 Candidate questions Q are generated (from an LM or templates). Each question q is mapped to a function f_q(s) that evaluates to 1 ("yes") or 0 ("no") on board s. EIG_ε(q | x, H) = I(S; Ã | x, H) = H_b(ε + (1-2ε)p̂) - H_b(ε), where p̂ is the weighted fraction of particles where f_q(s)=1. The question with maximum EIG is selected.

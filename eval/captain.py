@@ -2,7 +2,8 @@
 Base Captain Agent class for Collaborative Battleship.
 
 This module provides the abstract base class and utilities for Captain agents.
-Concrete implementations (Random, Greedy, Bayes-M, Bayes-QM, etc.) live in method/captain.py.
+Concrete evaluator implementations (Random, Greedy, Bayes-M, Bayes-QM, etc.)
+live in eval/captains.py so evaluation remains independent of method/.
 """
 
 from __future__ import annotations

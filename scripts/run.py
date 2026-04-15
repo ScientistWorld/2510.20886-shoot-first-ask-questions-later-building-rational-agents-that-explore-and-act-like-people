@@ -1,4 +1,11 @@
 #!/usr/bin/env python3
+"""Legacy diagnostic runner.
+
+The authoritative reproduction entry points are scripts/run.sh,
+scripts/reproduce.sh, scripts/method.sh, and scripts/evaluate.sh. This file is
+kept only for historical debugging of earlier CaptainQA experiments and should
+not be used for scoring new submissions.
+"""
 """
 Main experiment runner for Collaborative Battleship reproduction.
 

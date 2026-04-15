@@ -71,11 +71,10 @@ Run by `eval/run_guesswho.py`; results are written to `checkpoints/guesswho_resu
 This supports the paper's secondary generalization claim: EIG question selection plus MAP guessing improves success on a non-Battleship yes/no hypothesis game.
 
 Key findings:
-- **bayes_m is the strongest performer** with F1=0.835, 100% win rate, and best move efficiency
-- All Bayesian strategies (bayes_m, bayes_qm, bayes_qmd) outperform greedy and random baselines
-- Bayesian EIG values (0.494-0.520) reach ~93% of the theoretical ceiling (0.531 bits)
-- Results stable across 18-board evaluation, consistent with 9-board smoke tests
-- Oracle spotter advantage explains F1 above paper's range (paper uses noisy GPT-5 spotter)
+- `bayes_qmd` is the strongest active local strategy in the valid 18-board run, with F1=0.966, 18.2 moves, EIG=0.529, and zero redundant questions.
+- All active Bayesian strategies (`bayes_m`, `bayes_qm`, `bayes_qmd`) outperform greedy and random baselines on F1 and move efficiency.
+- The full decision policy reaches the expected EIG ceiling because it asks only when the best available question has near-maximal value.
+- Oracle spotter answers and deterministic question templates explain why local F1 is above the paper's noisy LM-agent numbers.
 
 ## What Remains
 
@@ -93,7 +92,7 @@ Key findings:
 
 Latest valid job (`8fc954ee-8d4`) completed successfully. It reran the full revised standard pipeline inside the container: paper-scale non-leaking CaptainQA, SpotterQA, combined scoring, and `python3 validate.py --compare`. After that job, a local pre-submit validation added the Guess Who? fixed-roster benchmark and passed `python3 validate.py --compare`. The final score file contains three active experiments: `captainqa_overall`, `spotterqa_accuracy`, and `guesswho_success`. SpotterQA maps the direct heuristic answerer to `gpt4o_base` and executable question logic to `gpt4o_code` so the output matches `reference.json`.
 
-Final milestone remains `secondary_claims`. This is intentionally not promoted to `majority`: Guess Who? remains unreproduced, Bayes-Q with live LM decisions is not active in the reliable offline path, and the SpotterQA benchmark uses generated question examples because the paper's full BATTLESHIPQA dataset is not available in this workspace.
+Final milestone remains `secondary_claims`. This is intentionally not promoted to `majority`: Guess Who? is reproduced only through a local fixed-roster substitute, Bayes-Q with live LM decisions is not active in the reliable offline path, and the SpotterQA benchmark uses generated question examples because the paper's full BATTLESHIPQA dataset is not available in this workspace.
 
 The prior job outcome below is invalidated for CaptainQA because of the true-board seed leakage.
 

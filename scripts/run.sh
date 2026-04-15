@@ -1,12 +1,12 @@
 #!/bin/bash
-# Paper-scale standalone CaptainQA SMC evaluation after evaluator integrity fixes.
+# Paper-scale offline reproduction: CaptainQA, SpotterQA, Guess Who?, scoring, validation.
 set -euo pipefail
 cd /home/user
 
 export PYTHONPATH=/opt/paper_python:/home/user${PYTHONPATH:+:$PYTHONPATH}
 export MPLBACKEND=Agg
 
-echo "===== Standalone CaptainQA SMC Evaluation ====="
+echo "===== Offline Reproduction Evaluation ====="
 echo "Started at: $(date)"
 echo ""
 
