@@ -2,29 +2,30 @@
 
 ## Initial Assessment
 
-The workspace started at `secondary_claims` with validated reproduced scores for CaptainQA, SpotterQA, and a local Guess Who? transfer benchmark. The claimed milestone is justified: the core CaptainQA method runs at the paper-scale board/seed count, and two secondary claims are represented in `scoring/scores.json`.
+The workspace started at `secondary_claims` with working reproduced scores for CaptainQA, SpotterQA, and a local Guess Who? transfer benchmark. The claimed milestone remains justified: the core Battleship information-seeking method runs at the paper-scale local board/seed count, and the active score file includes two secondary experiments.
+
+I checked problem/solution separation, scoring weights and coefficients, train/test scoring artifacts, reusable evaluation scripts, download portability, and the final validation path. The evaluation code remains independent of `method/`, and the method-agnostic briefing/scoring files describe tasks and metrics rather than the paper's algorithm.
 
 ## Issues Found
 
-- Critical: `briefing/problem.md`, `briefing/evaluation.md`, and `scoring/EXPERIMENTS.md` leaked the paper's specific method. This would compromise from-scratch use of the gym.
-- Minor: `scoring/TARGETS.md`, `scoring/CONSTRAINTS.md`, and `scoring/DIRECTION.md` were too implementation-specific for high-level scientist guidance.
-- Minor: `scoring/EXPERIMENTS.md` described only the CaptainQA experiment even though `scores.json` contains CaptainQA, SpotterQA, and Guess Who?.
-- Cosmetic: `data/downloads/` was absent from the checkout despite being the expected destination for fetched models.
+- Minor: `scoring/TARGETS.md` still named specific reproduced methods in a high-level guidance file. This was not a scoring error, but it was unnecessary method leakage for from-scratch agents.
+- Minor: `scripts/download.sh` was portable and its Hugging Face endpoints resolved, but its header did not state estimated download/disk usage.
+- Cosmetic: an unused duplicate vendored upstream repository copy remained in `method/battleship_repo/`; the retained `method/official_repo/` is the referenced optional upstream-code copy.
+- Infrastructure caveat: tracked root metadata files and trajectory logs are dirty because the environment has mounted some paths as busy character devices or read-only artifacts. A restore attempt failed for those system paths. They are unrelated to the reproduction code and were not staged or committed.
 
 ## Fixes Applied
 
-- Rewrote the method-agnostic problem, evaluation, and experiment documents so they describe tasks, metrics, and fixed rules without exposing the solution algorithm.
-- Rewrote the target, constraint, and direction documents to guide future scientists at the problem level while preserving the benchmark's rules and hidden-information boundary.
-- Updated `scoring/reference.json` descriptions to remove unnecessary method details while preserving all reported numbers, weights, coefficients, experiment names, and method keys.
-- Added `data/downloads/.gitkeep` so the download target exists in a fresh checkout.
-- Verified all download URLs used by `scripts/download.sh` and `environment/container.def` returned HTTP 200.
-- Ran `bash scripts/evaluate.sh` and `python3 validate.py --compare`; both completed successfully.
+- Removed method names from the high-level target guidance while preserving metric names, target values, and scoring intent.
+- Added an estimated 7-10 GB download/disk-use note to `scripts/download.sh` and clarified that the model downloads are for optional local-LM paths, not the default offline reproduction.
+- Removed the unused duplicate `method/battleship_repo/` tree; no scripts or docs referenced it, and validation still passes with the retained official upstream copy.
+- Verified URL availability with `curl -I -L --max-time 15`: both Hugging Face model API endpoints returned HTTP 200, and the Ubuntu base tarball URL in `environment/container.def` returned HTTP 200.
+- Re-ran lightweight checks: shell syntax for all scripts, `scripts/evaluate.sh`, `scripts/evaluate_train.sh`, `scripts/evaluate_test.sh`, and `python3 validate.py --compare`. All passed.
 
 ## Final Judgment
 
-The workspace is ready to serve as a research gym with one important limitation: the active reproduction uses offline deterministic substitutes for some API/model-dependent pieces, and the local Guess Who? benchmark is a fixed-roster substitute rather than the paper's full external environment. The scoring captures benefit and constraint metrics for all active experiments, and the public-facing problem/scoring docs are now suitable for from-scratch agents.
+The workspace is ready to serve as a research gym. Improve-mode agents can use the reproduced method and scores, while from-scratch agents can use the method-agnostic problem definition, data, eval scripts, constraints, direction, and experiment docs without being told the solution algorithm. The scoring weights renormalize cleanly across the three active experiments: CaptainQA 0.5, SpotterQA 0.3, and Guess Who? 0.2. Coefficients reward primary task performance while retaining constraints on efficiency and redundant information gathering.
 
 - Milestone: secondary_claims
 - Ready for gym use: yes
 - Confidence: medium
-- Key limitation: offline substitutes for API-dependent model behavior and external Guess Who? resources
+- Key limitation: some API/model-dependent pieces are represented by offline deterministic substitutes, and Guess Who? uses a fixed local roster rather than the paper's full external environment.

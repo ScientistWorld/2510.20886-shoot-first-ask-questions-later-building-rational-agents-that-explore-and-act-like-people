@@ -55,3 +55,8 @@
 - Fixed documentation drift: corrected Bayes-QM vs. Bayes-QMD paper numbers, clarified local SMC resampling, and removed a stale eval comment pointing to `method/`.
 - Rewired `scripts/method.sh` and `scripts/baseline.sh` so their default paths use the reliable offline runner and score through `scripts/evaluate.sh`.
 - Re-ran scorer-only validation and Python/shell syntax checks successfully; submitting a CPU validation job to exercise the standard job script after these script updates.
+
+### [2026-04-15 13:31] - secondary_claims
+- Completed final gym verification without changing the claimed milestone.
+- Tightened method-safe target documentation, added download size guidance, and removed an unused duplicate vendored repository copy.
+- Re-ran standalone scoring, train/test scoring, shell syntax checks, URL checks, and `python3 validate.py --compare`; all reproduction checks passed.

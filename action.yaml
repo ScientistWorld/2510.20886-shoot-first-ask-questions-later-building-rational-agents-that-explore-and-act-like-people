@@ -1,5 +1,3 @@
-action: submit
-gpus: 0
-test: true
+action: done
 milestone: secondary_claims
-notes: "CPU validation job after documentation and script wiring fixes; runs scripts/run.sh to rerun CaptainQA, SpotterQA, Guess Who, scoring, and validate.py --compare."
+notes: "Final verification passed; gym is ready at secondary_claims with documented offline-substitute limitations."

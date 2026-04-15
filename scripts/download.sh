@@ -1,8 +1,12 @@
 #!/bin/bash
-# Download all public data and models needed for this environment.
+# Download all public data and models needed for optional local-LM paths.
 #
 # Run on a node with internet access BEFORE submitting jobs. Compute nodes run
 # with Hugging Face offline mode enabled, so model snapshots must exist locally.
+#
+# Estimated download/disk use: about 7-10 GB total for the two Hugging Face
+# model snapshots below. The default offline reproduction does not require
+# these snapshots, but optional local-LLM experiments do.
 
 set -euo pipefail
 
