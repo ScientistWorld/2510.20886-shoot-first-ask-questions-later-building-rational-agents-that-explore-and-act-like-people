@@ -2,13 +2,13 @@
 
 ## Current Status
 
-Current milestone: `method_runs`.
+Current milestone: `core_claim_plus`.
 
-The continued workspace started from a reset `core_claim_plus` claim, but the higher milestone is not restored yet because no fresh non-leaking `scoring/scores.json` exists. The custom CaptainQA evaluator previously seeded the particle filter around the hidden true board, which made the Bayesian captain scores unusable as evidence for the core claim. That leakage path has been removed. A follow-up audit found the official local-LLM smoke path is still too fragile for a milestone run because the small local model can fail to emit parseable questions/code, so the next job uses the standalone SMC implementation with the same Bayesian posterior, EIG question ranking, MAP move policy, and one-step lookahead decision logic.
+The continued workspace started from a reset `core_claim_plus` claim. A fresh non-leaking CaptainQA SMC run now supports restoring that milestone: Bayesian captains beat both random and greedy baselines on multiple boards/seeds using the paper's posterior inference, EIG question ranking, MAP move selection, and one-step lookahead decision logic. The official local-LLM smoke path remains too fragile for a milestone run because the small local model can fail to emit parseable questions/code, so the active reproducible path uses deterministic template questions with oracle answers from the fixed Spotter setup.
 
 ## What Works
 
-1. **CaptainQA Bayesian strategies**: the method code and standalone evaluation pipeline are present, and the Bayesian particle filter now samples from the prior conditioned only on public evidence instead of the hidden board seed.
+1. **CaptainQA Bayesian strategies**: the method code and standalone evaluation pipeline are present, and the Bayesian particle filter samples from the prior conditioned only on public evidence instead of the hidden board seed. The fresh 9-board x 2-seed run validates the core claim.
 
 2. **SpotterQA code generation** (secondary claim): Heuristic-based answering achieves 74.4% accuracy while code-based answering achieves 100%. This demonstrates the paper's claim that code execution improves grounding — a +25.6pp improvement (vs. paper's +14.7pp).
 
@@ -18,7 +18,18 @@ The continued workspace started from a reset `core_claim_plus` claim, but the hi
 
 ## Results Achieved
 
-The table below is retained only as an invalidated diagnostic from the previous custom evaluator. These numbers should not be used for milestone claims until rerun after the particle-filter fix.
+**Fresh non-leaking CaptainQA run (9 boards x 2 seeds = 90 games total):**
+| Strategy | F1 | Precision | Recall | Moves | Questions | EIG | Win Rate |
+|----------|-----|-----------|--------|-------|-----------|-----|----------|
+| random | 0.366 | 0.261 | 0.614 | 40.0 | 0.0 | 0.000 | 0.0% |
+| greedy | 0.697 | 0.539 | 1.000 | 32.2 | 0.0 | 0.000 | 25.0% |
+| bayes_m | 0.948 | 0.903 | 1.000 | 18.9 | 6.3 | 0.089 | 80.6% |
+| bayes_qm | 0.912 | 0.840 | 1.000 | 20.3 | 7.3 | 0.111 | 59.7% |
+| bayes_qmd | **0.958** | **0.921** | **1.000** | **18.6** | 3.4 | **0.530** | **84.7%** |
+
+This supports the paper's core claim that Bayesian experimental design improves CaptainQA play: the full Bayes-QMD strategy beats the random and greedy baselines on F1, move efficiency, information gain, redundant questions, and pairwise win rate.
+
+The table below is retained only as an invalidated diagnostic from the previous custom evaluator. These numbers should not be used for milestone claims because that run seeded the particle filter around the hidden true board.
 
 **Invalidated CaptainQA diagnostic (18 boards × 3 seeds = 162 games total):**
 | Strategy | F1 | Precision | Recall | Moves | Questions | EIG | Win Rate |
@@ -45,10 +56,9 @@ Key findings:
 
 ## What Remains
 
-1. Run the deterministic standalone SMC CaptainQA job on 9 boards x 2 seeds to re-establish whether the Bayesian method beats random/greedy after removing the hidden-board seed leakage.
-2. Recompute `scoring/scores.json` from fresh, non-leaking results via `scripts/evaluate.sh`.
-3. If the standalone run succeeds, scale CaptainQA to more boards/seeds and revisit the official local-LLM path if budget allows.
-4. Guess Who? is not yet reproduced.
+1. Scale the deterministic standalone SMC CaptainQA job to the paper-scale 18 boards x 3 seeds used by `reference.json`.
+2. Revisit the official local-LLM path if budget allows, mainly to reduce the template-question deviation.
+3. Guess Who? is not yet reproduced.
 
 ## Deviations From Paper
 
@@ -59,7 +69,7 @@ Key findings:
 
 ## Latest Job Outcome
 
-Latest valid action: evaluator integrity fix and standalone SMC evaluation preparation. Two resubmission attempts did not reach the job because environment setup timed out after 20 minutes. The first timeout plausibly came from the full Torch/Transformers stack; the second repeated even after slimming pip dependencies. I moved the standalone reproduction dependency (`numpy`) to `container.def` via Ubuntu's `python3-numpy` package and reduced `setup.sh` to a fast import check. Before resubmitting, I narrowed `TARGETS.md` to the CaptainQA experiment actually written by `scripts/evaluate.sh`, added `win_rate` to the CaptainQA reference metric schema, removed stale scratch files with broken imports, and fixed an incomplete Bayesian helper (`get_ship_lengths_remaining`) so it derives remaining ships from public revealed state. `python3 -m py_compile eval/bayesian.py eval/captains.py eval/run_captainqa.py eval/score_captainqa.py` and `python3 validate.py --reference-only` both pass locally.
+Latest valid job (`c4adf9c5-c91`) completed successfully. It ran the fresh non-leaking standalone CaptainQA SMC evaluation on 9 boards x 2 seeds, wrote `checkpoints/captainqa_results.json` and `scoring/scores.json`, and `python3 validate.py --compare` passed. The next job scales this same setup to 18 boards x 3 seeds to match the CaptainQA reference setting more closely.
 
 The prior job outcome below is invalidated for CaptainQA because of the true-board seed leakage.
 

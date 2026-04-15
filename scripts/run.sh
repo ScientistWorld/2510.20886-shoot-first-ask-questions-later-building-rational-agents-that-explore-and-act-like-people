@@ -1,5 +1,5 @@
 #!/bin/bash
-# Standalone CaptainQA SMC evaluation after evaluator integrity fixes.
+# Paper-scale standalone CaptainQA SMC evaluation after evaluator integrity fixes.
 set -euo pipefail
 cd /home/user
 
@@ -13,8 +13,8 @@ echo ""
 echo "=== CaptainQA: random, greedy, Bayes-M, Bayes-QM, and Bayes-QMD ==="
 python3 eval/run_captainqa.py \
   --captains random greedy bayes_m bayes_qm bayes_qmd \
-  --boards B01 B02 B03 B04 B05 B06 B07 B08 B09 \
-  --seeds 0 1 \
+  --boards B01 B02 B03 B04 B05 B06 B07 B08 B09 B10 B11 B12 B13 B14 B15 B16 B17 B18 \
+  --seeds 0 1 2 \
   --output /home/user/checkpoints/captainqa_results.json
 
 echo ""

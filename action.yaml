@@ -1,5 +1,5 @@
 action: submit
 gpus: 0
 test: false
-milestone: method_runs
-notes: "Audit follow-up: run fresh non-leaking standalone CaptainQA SMC evaluation after fixing the Bayesian remaining-ships helper; score captainqa_overall and validate."
+milestone: core_claim_plus
+notes: "Scale the validated non-leaking CaptainQA SMC reproduction to the paper reference setting: 18 boards x 3 seeds with random, greedy, Bayes-M, Bayes-QM, and Bayes-QMD; rescore and validate."

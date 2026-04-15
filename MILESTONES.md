@@ -1,6 +1,6 @@
 # Reproduction Milestones
 
-**Current: method_runs**
+**Current: core_claim_plus**
 
 ## Progress Log
 
@@ -23,3 +23,8 @@
 - Continued the audit from the reset `core_claim_plus` state and did not restore the higher milestone because no fresh non-leaking `scores.json` exists yet.
 - Fixed an incomplete Bayesian particle-filter helper so remaining-ship computation uses only the public revealed board.
 - Verified Python syntax for the CaptainQA runner/scorer modules and validated `reference.json` plus import-separation checks.
+
+### [2026-04-15 09:45] - core_claim_plus
+- Fresh non-leaking CaptainQA SMC run completed successfully on 9 boards x 2 seeds.
+- Bayesian captains beat random and greedy baselines: Bayes-QMD reached F1 0.958, 18.6 moves, EIG 0.530, and 84.7% pairwise win rate.
+- `python3 validate.py --compare` passed with the reproduced CaptainQA scores.
