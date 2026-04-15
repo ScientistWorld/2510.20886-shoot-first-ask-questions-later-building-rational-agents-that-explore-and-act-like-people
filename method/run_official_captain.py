@@ -11,6 +11,7 @@ from typing import Dict, List
 
 
 PROJECT_ROOT = Path("/home/user")
+LOCAL_MODEL_ROOT = PROJECT_ROOT / "data" / "downloads" / "models"
 OFFICIAL_REPO_ROOT = PROJECT_ROOT / "method" / "official_repo"
 if str(OFFICIAL_REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(OFFICIAL_REPO_ROOT))
@@ -36,13 +37,13 @@ CAPTAIN_TYPES = {
 
 def default_local_model() -> str:
     candidates = (
-        "/home/user/shared/models/Qwen2.5-1.5B-Instruct",
-        "/home/user/shared/models/Qwen3-1.7B",
+        LOCAL_MODEL_ROOT / "Qwen2.5-1.5B-Instruct",
+        LOCAL_MODEL_ROOT / "Qwen3-1.7B",
     )
     for candidate in candidates:
         if Path(candidate).exists():
-            return candidate
-    return candidates[-1]
+            return str(candidate)
+    return str(candidates[-1])
 
 
 def parse_args() -> argparse.Namespace:

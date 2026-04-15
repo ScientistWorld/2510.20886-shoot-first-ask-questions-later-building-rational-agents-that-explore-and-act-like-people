@@ -2,7 +2,7 @@
 Model loading and inference utilities.
 
 Supports both local HuggingFace models and OpenRouter API.
-Uses local models when available (Qwen2.5-1.5B-Instruct, etc.)
+Uses local downloaded models when available (Qwen2.5-1.5B-Instruct, etc.)
 """
 
 from __future__ import annotations
@@ -27,9 +27,9 @@ try:
 except ImportError:
     TRANSFORMERS_AVAILABLE = False
 
-# Shared model paths
-SHARED_MODELS = Path("/home/user/shared/models")
-HF_CACHE = SHARED_MODELS / "hf"
+# Local model paths populated by scripts/download.sh
+PROJECT_ROOT = Path(__file__).resolve().parents[1]
+LOCAL_MODELS = PROJECT_ROOT / "data" / "downloads" / "models"
 
 
 if TORCH_AVAILABLE and TRANSFORMERS_AVAILABLE:
@@ -55,12 +55,9 @@ if TORCH_AVAILABLE and TRANSFORMERS_AVAILABLE:
 
             # Find the model
             if model_path is None:
-                # Check shared models first
                 candidates = [
-                    SHARED_MODELS / model_name,
-                    HF_CACHE / model_name,
-                    str(SHARED_MODELS / model_name),
-                    str(HF_CACHE / model_name),
+                    LOCAL_MODELS / model_name,
+                    str(LOCAL_MODELS / model_name),
                 ]
                 for cand in candidates:
                     if cand.exists():
@@ -68,7 +65,7 @@ if TORCH_AVAILABLE and TRANSFORMERS_AVAILABLE:
                         break
 
             if model_path is None:
-                raise FileNotFoundError(f"Model {model_name} not found in {SHARED_MODELS} or {HF_CACHE}")
+                raise FileNotFoundError(f"Model {model_name} not found in {LOCAL_MODELS}. Run scripts/download.sh first.")
 
             print(f"Loading model from {model_path}")
             self.tokenizer = AutoTokenizer.from_pretrained(
@@ -202,7 +199,7 @@ def load_model(
     Load a model by name.
 
     Priority:
-    1. Local model from shared directory
+    1. Local model from data/downloads/models
     2. OpenRouter API (if use_api=True and API key available)
     3. HuggingFace hub (if local not found)
     """

@@ -2,4 +2,4 @@ action: done
 gpus: 0
 test: false
 milestone: secondary_claims
-notes: "Reproduced the core CaptainQA claim at paper scale and a SpotterQA secondary claim; full standard pipeline verified in job 8fc954ee-8d4 with validate.py --compare passing."
+notes: "Replaced shared-model assumptions with public Hugging Face downloads into data/downloads/models and aligned local model paths."

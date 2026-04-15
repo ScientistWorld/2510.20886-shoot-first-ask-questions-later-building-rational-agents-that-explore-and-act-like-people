@@ -9,6 +9,8 @@ from typing import Dict, List, Optional
 
 _BACKEND_CACHE: Dict[str, "LocalHFBackend"] = {}
 LOGGER = logging.getLogger(__name__)
+PROJECT_ROOT = Path(__file__).resolve().parents[1]
+LOCAL_MODEL_ROOT = PROJECT_ROOT / "data" / "downloads" / "models"
 
 
 def resolve_model_path(model_name: str) -> str:
@@ -17,8 +19,7 @@ def resolve_model_path(model_name: str) -> str:
         return str(candidate)
 
     alias_roots = [
-        Path("/home/user/shared/models"),
-        Path("/home/user/shared/hf_cache"),
+        LOCAL_MODEL_ROOT,
     ]
     for root in alias_roots:
         maybe = root / model_name
@@ -26,8 +27,8 @@ def resolve_model_path(model_name: str) -> str:
             return str(maybe)
 
     aliases = {
-        "qwen2.5-1.5b-instruct": "/home/user/shared/models/Qwen2.5-1.5B-Instruct",
-        "qwen3-1.7b": "/home/user/shared/models/Qwen3-1.7B",
+        "qwen2.5-1.5b-instruct": str(LOCAL_MODEL_ROOT / "Qwen2.5-1.5B-Instruct"),
+        "qwen3-1.7b": str(LOCAL_MODEL_ROOT / "Qwen3-1.7B"),
     }
     key = model_name.lower()
     if key in aliases:
@@ -35,7 +36,7 @@ def resolve_model_path(model_name: str) -> str:
 
     raise FileNotFoundError(
         f"Could not resolve local model path for '{model_name}'. "
-        "Pass an absolute path or use a known shared model alias."
+        "Pass an absolute path or run scripts/download.sh to fetch a known model alias."
     )
 
 
