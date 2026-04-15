@@ -9,7 +9,7 @@ set -e
 cd /home/user
 
 export BATTLESHIP_LLM_BACKEND=${BATTLESHIP_LLM_BACKEND:-local}
-export PYTHONPATH=/opt/paper_python${PYTHONPATH:+:$PYTHONPATH}
+export PYTHONPATH=/opt/paper_python:/home/user${PYTHONPATH:+:$PYTHONPATH}
 export TRANSFORMERS_OFFLINE=1
 export HF_HUB_OFFLINE=1
 export MPLBACKEND=Agg

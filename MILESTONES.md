@@ -13,3 +13,8 @@
 - Audited the continued workspace and kept the milestone at `method_runs`; no fresh non-leaking CaptainQA scores exist yet.
 - Found that the official local-LLM smoke path remains fragile because the small local model can fail to emit parseable questions/code.
 - Prepared a deterministic standalone SMC CaptainQA job covering random, greedy, Bayes-M, Bayes-QM, and Bayes-QMD on 9 boards x 2 seeds.
+
+### [2026-04-15 00:00] - method_runs
+- Kept the milestone at `method_runs` while preparing a fresh non-leaking CaptainQA run.
+- Restricted active scoring targets to `captainqa_overall`, the only experiment the current evaluator writes.
+- Fixed validation blockers before submission: declared `win_rate` in the CaptainQA reference schema and removed obsolete scratch files with broken imports.

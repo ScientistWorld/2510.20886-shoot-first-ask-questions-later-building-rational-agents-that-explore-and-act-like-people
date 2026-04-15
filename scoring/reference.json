@@ -11,7 +11,8 @@
         "moves": {"higher_is_better": false, "coefficient": -0.1},
         "questions": {"higher_is_better": false, "coefficient": -0.05},
         "eig": {"higher_is_better": true, "coefficient": 0.5},
-        "redundant_qs": {"higher_is_better": false, "coefficient": -0.5}
+        "redundant_qs": {"higher_is_better": false, "coefficient": -0.5},
+        "win_rate": {"higher_is_better": true, "coefficient": 0.3}
       },
       "results": {
         "human": {

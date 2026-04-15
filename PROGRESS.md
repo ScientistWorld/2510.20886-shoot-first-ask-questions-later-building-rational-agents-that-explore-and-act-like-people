@@ -59,7 +59,9 @@ Key findings:
 
 ## Latest Job Outcome
 
-Latest valid action: evaluator integrity fix and standalone SMC evaluation preparation. Two resubmission attempts did not reach the job because environment setup timed out after 20 minutes. The first timeout plausibly came from the full Torch/Transformers stack; the second repeated even after slimming pip dependencies. I moved the standalone reproduction dependency (`numpy`) to `container.def` via Ubuntu's `python3-numpy` package and reduced `setup.sh` to a fast import check. The prior job outcome below is invalidated for CaptainQA because of the true-board seed leakage.
+Latest valid action: evaluator integrity fix and standalone SMC evaluation preparation. Two resubmission attempts did not reach the job because environment setup timed out after 20 minutes. The first timeout plausibly came from the full Torch/Transformers stack; the second repeated even after slimming pip dependencies. I moved the standalone reproduction dependency (`numpy`) to `container.def` via Ubuntu's `python3-numpy` package and reduced `setup.sh` to a fast import check. Before resubmitting, I narrowed `TARGETS.md` to the CaptainQA experiment actually written by `scripts/evaluate.sh`, added `win_rate` to the CaptainQA reference metric schema, and removed stale scratch files with broken imports so `python3 validate.py --reference-only` passes.
+
+The prior job outcome below is invalidated for CaptainQA because of the true-board seed leakage.
 
 162-game CaptainQA evaluation completed on compute cluster:
 - bayes_m: F1=0.835, 54/54 wins, avg moves=23.8, EIG=0.494
