@@ -21,24 +21,37 @@ The paper studies whether LLM agents can ask good questions and make strategic d
 # Problem Definition
 
 ## Research Question
-How well can language model (LM) agents ask informative questions and make strategic decisions in a dynamic information-seeking game? Specifically, can we evaluate and improve an LM's ability to: (1) ask yes/no questions that reduce uncertainty about hidden state, (2) provide accurate grounded answers to questions, and (3) balance exploration (asking questions) with exploitation (taking actions)?
 
-## Why It Matters
-Many real-world AI applications — scientific discovery, medical diagnosis, autonomous exploration — require agents to seek information strategically in vast hypothesis spaces. Traditional accounts of information-seeking assume agents can perform probabilistic inference; this work tests whether current LMs can do so, and develops inference-time methods to enhance their information-seeking abilities.
+How well can agents gather information through yes/no questions and use the answers to make decisions under uncertainty? The environment evaluates three abilities:
+
+- ask questions that reduce uncertainty about a hidden state,
+- answer grounded yes/no questions accurately when given the hidden state,
+- balance information gathering against acting within a fixed budget.
+
+The problem is intentionally framed around game-like settings because the hidden state, legal actions, and success conditions are unambiguous.
+
+## Battleship Setting
+
+The main task is an 8 x 8 Battleship game. A hidden board contains ships of fixed lengths. A captain observes only public game history and can either ask a yes/no question to a spotter or shoot at a tile. The spotter sees the full board and answers the captain's question. The captain succeeds by identifying ship tiles efficiently before the move budget is exhausted.
+
+All captain strategies must be evaluated against the same board set, game rules, question budget, move budget, and spotter behavior. The captain must not read the hidden board except through spotter answers and shot outcomes.
+
+## Spotter Question Answering
+
+The answerer task receives a full Battleship board, the public game state, and a yes/no question. It must return the correct yes/no answer. This isolates grounded question answering from captain planning.
+
+## Guess Who? Setting
+
+The transfer task uses a fixed roster of people described by discrete attributes. An agent asks a limited number of yes/no attribute questions and then guesses the hidden person. All methods use the same roster, targets, question budget, and answer function.
 
 ## Success Criteria
 
-The problem is evaluated through a two-player Battleship game:
+The gym rewards methods that:
 
-1. **SpotterQA** (answering): An agent (Spotter) sees the full board and answers yes/no questions from the Captain. Accuracy is measured against gold annotations from human games (931 questions, 92.5% human accuracy baseline).
-
-2. **CaptainQA** (question-asking + gameplay): An agent (Captain) plays full games against a Spotter, choosing when to ask questions vs. make moves, and which questions/tiles to select. Performance is measured by:
-   - **F1 targeting score**: harmonic mean of precision and recall over ship tiles
-   - **EIG** (Expected Information Gain): how informative the Captain's questions are
-   - **Win rate**: fraction of games where all ships are sunk within the move budget
-   - **Move efficiency**: average number of moves to complete the game
-
-The core claim: **Bayesian strategies (Bayes-Q/M/D) that use SMC particle filtering significantly improve LM agents' information-seeking performance**, enabling even weak models to reach superhuman-level gameplay.
+- identify hidden targets with high final accuracy,
+- use questions that are informative rather than redundant,
+- act efficiently under fixed budgets,
+- maintain the same data, rules, and hidden-information constraints across comparisons.
 
 ---
 
@@ -73,43 +86,52 @@ The Spotter agent generates Python code that computes the answer to a question b
 
 # Evaluation
 
-## Metrics
+## Output Contract
 
-### F1 Targeting Score (CaptainQA)
-The board is treated as a binary classification problem: ship tiles are positive, water tiles are negative. Precision = hits/(hits + false_alarms), Recall = hits/(hits + misses). F1 = 2 × P × R / (P + R). Computed over the full board at game end.
+Evaluation consumes raw result files written under `checkpoints/` and writes aggregate scores to `scoring/scores.json`. A future method may use any implementation as long as it produces the same raw-result schemas expected by the scorers.
 
-### Expected Information Gain (EIG)
-For a question q evaluated against particle j, the "yes" probability is p̂ = Σ w_j × 1{f_j(board_j) = 1}. EIG = H_b(ε + (1-2ε)p̂) - H_b(ε) where H_b is binary entropy and ε=0.1 is the BSC noise parameter. Higher EIG = more informative question. Maximum possible EIG ≈ 0.531 bits.
+The standard entry point is:
 
-### Win Rate
-Pairwise board-matched comparison: the winner is the Captain that sinks all ships in fewer moves, with F1 used as a tiebreaker. This is reported in the paper, but the reusable scoring target in this workspace focuses on directly computed per-game metrics.
+```bash
+bash scripts/evaluate.sh
+```
 
-### SpotterQA Accuracy
-Fraction of questions where the Spotter's answer matches the gold annotation. 931 gold questions from human-human games.
+Optional train/test scorers use the same raw CaptainQA and SpotterQA outputs:
 
-### Guess Who? Success Rate
-Fraction of games (out of 60) where the correct character is guessed within 8 questions.
+```bash
+bash scripts/evaluate_train.sh
+bash scripts/evaluate_test.sh
+```
 
-## Baselines and Targets
+## CaptainQA Metrics
 
-| Method | F1 Score | EIG | Notes |
-|--------|-----------|-----|-------|
-| Human (avg) | 0.615 | 0.351 | N=42 participants |
-| Random | 0.317 | — | Random tile selection |
-| Greedy | 0.614 | — | Highest posterior hit prob |
-| LM-only | 0.367–0.716 | 0.242–0.470 | Varies by model |
-| Bayes-QM | 0.741–0.753 | 0.479–0.501 | Key result |
-| Bayes-QMD | 0.764–0.782 | 0.490–0.513 | Full strategy |
+CaptainQA treats final board discovery as binary classification over tiles.
 
-SpotterQA: Code generation + CoT boosts accuracy by ~14.7pp over base across 15 models.
+- `f1`: harmonic mean of ship-tile precision and recall. This is the primary metric.
+- `precision`: fraction of selected target tiles that are true ship tiles.
+- `recall`: fraction of true ship tiles selected by the captain.
+- `moves`: average shots taken. Lower is better.
+- `questions`: average questions asked. Lower is better when final performance is held fixed.
+- `eig`: average information value of asked questions under the fixed evaluator. Higher means questions split the remaining possibilities more effectively.
+- `redundant_qs`: fraction of questions whose answer does not reduce the remaining uncertainty under the evaluator. Lower is better.
+- `win_rate`: pairwise board-matched win rate against the other evaluated captain conditions, using completion and F1 as tie breakers.
 
-## Evaluation Protocol
+## SpotterQA Metric
 
-1. Generate 18 random Battleship boards (8×8, ships lengths 2/3/4/5, no adjacency)
-2. Run 3 games per board (54 total) with fixed random seed
-3. Use a fixed high-quality Spotter for all Captain strategies. In the paper this is GPT-5 `(CoT+Code)`, and the Captain-side EIG uses `ε=0.1`, calibrated from that Spotter's observed accuracy.
-4. Evaluate F1, EIG, moves, questions per game; aggregate with mean/std
-5. For SpotterQA: evaluate on gold question set or synthetic QA pairs
+`accuracy` is the fraction of yes/no board questions answered correctly. Each compared answerer receives the same boards and questions.
+
+## Guess Who? Metrics
+
+- `success_rate`: fraction of games in which the final guess matches the hidden person. This is the primary metric.
+- `eig`: average information value of the asked yes/no questions under the fixed roster and answer model.
+
+## Protocol
+
+1. CaptainQA uses fixed 8 x 8 boards, fixed ship-placement rules, fixed game budgets, and a fixed spotter for all captain conditions.
+2. SpotterQA evaluates all answerers on identical board-question pairs.
+3. Guess Who? evaluates all agents on identical target identities, roster, and question budget.
+4. The scorer aggregates means over the produced games or examples and writes only computed values to `scoring/scores.json`.
+5. Comparisons against the paper's reported values are provided by `python3 validate.py --compare`; those reference values are not used to compute reproduced scores.
 
 ---
 
@@ -452,6 +474,62 @@ SpotterQA: Code generation + CoT boosts accuracy by ~14.7pp over base across 15 
 - Full revised standard pipeline job `8fc954ee-8d4` completed successfully inside the container.
 - The job reran paper-scale CaptainQA, reran SpotterQA, wrote combined `scoring/scores.json`, and passed `python3 validate.py --compare`.
 - Stopped at `secondary_claims` because Guess Who? remains unreproduced and the local-LLM path is still documented as a deviation.
+
+</details>
+
+### Iteration 6: gpt-5.4 (verifier)
+- **Milestone**: `secondary_claims` | **Status**: done
+- **Working time**: 19m | **GPU**: 0.0h
+- **Jobs**: 13 total (7 completed, 5 failed)
+
+<details>
+<summary>Progress Log</summary>
+
+### [2026-04-14 00:00] - method_runs
+- Found that the prior custom CaptainQA scores were not valid evidence for `core_claim` because the standalone evaluator seeded particles around the hidden true board.
+- Removed the true-board seed path from the standalone particle filter and captain wrappers.
+- Downgraded the claimed milestone pending a fresh official-method run without that leakage.
+
+### [2026-04-14 04:38] - method_runs
+- Audited the continued workspace and kept the milestone at `method_runs`; no fresh non-leaking CaptainQA scores exist yet.
+- Found that the official local-LLM smoke path remains fragile because the small local model can fail to emit parseable questions/code.
+- Prepared a deterministic standalone SMC CaptainQA job covering random, greedy, Bayes-M, Bayes-QM, and Bayes-QMD on 9 boards x 2 seeds.
+
+### [2026-04-15 00:00] - method_runs
+- Kept the milestone at `method_runs` while preparing a fresh non-leaking CaptainQA run.
+- Restricted active scoring targets to `captainqa_overall`, the only experiment the current evaluator writes.
+- Fixed validation blockers before submission: declared `win_rate` in the CaptainQA reference schema and removed obsolete scratch files with broken imports.
+
+### [2026-04-15 09:28] - method_runs
+- Continued the audit from the reset `core_claim_plus` state and did not restore the higher milestone because no fresh non-leaking `scores.json` exists yet.
+- Fixed an incomplete Bayesian particle-filter helper so remaining-ship computation uses only the public revealed board.
+- Verified Python syntax for the CaptainQA runner/scorer modules and validated `reference.json` plus import-separation checks.
+
+### [2026-04-15 09:45] - core_claim_plus
+- Fresh non-leaking CaptainQA SMC run completed successfully on 9 boards x 2 seeds.
+- Bayesian captains beat random and greedy baselines: Bayes-QMD reached F1 0.958, 18.6 moves, EIG 0.530, and 84.7% pairwise win rate.
+- `python3 validate.py --compare` passed with the reproduced CaptainQA scores.
+
+### [2026-04-15 10:03] - secondary_claims
+- Paper-scale CaptainQA run completed on 18 boards x 3 seeds and validated successfully.
+- Bayes-QMD reproduced the main effect at larger scale: F1 0.966, 18.2 moves, EIG 0.529, and 83.3% pairwise win rate.
+- Promoted SpotterQA to an active scored secondary target so the code-execution answerer is evaluated through `scripts/evaluate.sh`.
+- Combined CaptainQA + SpotterQA `scores.json` validates with `python3 validate.py --compare`.
+
+### [2026-04-15 10:27] - secondary_claims
+- Full revised standard pipeline job `8fc954ee-8d4` completed successfully inside the container.
+- The job reran paper-scale CaptainQA, reran SpotterQA, wrote combined `scoring/scores.json`, and passed `python3 validate.py --compare`.
+- Stopped at `secondary_claims` because Guess Who? remains unreproduced and the local-LLM path is still documented as a deviation.
+
+### [2026-04-15 11:15] - secondary_claims
+- Added a local fixed-roster Guess Who? benchmark to reproduce the paper's generalization claim without requiring online APIs or external TextArena assets.
+- The benchmark implements EIG question selection, BSC Bayesian belief updates, and MAP guessing over candidate people.
+- Prepared the standard pipeline to score CaptainQA, SpotterQA, and Guess Who? together in the next CPU job.
+
+### [2026-04-15 11:58] - secondary_claims
+- Completed final verification of the reproduced gym.
+- Removed method leakage from method-agnostic problem, evaluation, and experiment documentation.
+- Re-ran `scripts/evaluate.sh` and `python3 validate.py --compare`; both passed with CaptainQA, SpotterQA, and Guess Who? scores present.
 
 </details>
 
