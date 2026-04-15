@@ -18,3 +18,8 @@
 - Kept the milestone at `method_runs` while preparing a fresh non-leaking CaptainQA run.
 - Restricted active scoring targets to `captainqa_overall`, the only experiment the current evaluator writes.
 - Fixed validation blockers before submission: declared `win_rate` in the CaptainQA reference schema and removed obsolete scratch files with broken imports.
+
+### [2026-04-15 09:28] - method_runs
+- Continued the audit from the reset `core_claim_plus` state and did not restore the higher milestone because no fresh non-leaking `scores.json` exists yet.
+- Fixed an incomplete Bayesian particle-filter helper so remaining-ship computation uses only the public revealed board.
+- Verified Python syntax for the CaptainQA runner/scorer modules and validated `reference.json` plus import-separation checks.

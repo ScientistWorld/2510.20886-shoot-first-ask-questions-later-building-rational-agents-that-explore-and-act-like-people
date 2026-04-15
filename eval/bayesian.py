@@ -212,18 +212,18 @@ class ParticleFilter:
         return best_move
 
     def get_ship_lengths_remaining(self, revealed_board: np.ndarray) -> List[int]:
-        """Get list of ship lengths that are not yet sunk."""
+        """Get ship lengths that are not fully revealed on the public board.
+
+        The paper's captain policies condition only on public state plus
+        question-answer history. This helper therefore uses the revealed board,
+        not any hidden particle board, to decide which ships remain unsunk.
+        """
         remaining = []
         ship_lengths = {1: 2, 2: 3, 3: 4, 4: 5}
         for ship_code, length in ship_lengths.items():
-            # Count revealed tiles for this ship
-            revealed_count = 0
-            total_count = 0
-            for p in self.particles:
-                fb = p.full_board
-                # Check the first particle's board to get ship cells
-                # This is approximate since ships can vary
-                pass
+            revealed_count = int(np.sum(revealed_board == ship_code))
+            if revealed_count < length:
+                remaining.append(length)
         return remaining
 
 

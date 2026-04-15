@@ -4,7 +4,7 @@
 
 Current milestone: `method_runs`.
 
-The earlier `core_claim_plus` claim is withdrawn. The custom CaptainQA evaluator seeded the particle filter around the hidden true board, which made the Bayesian captain scores unusable as evidence for the core claim. I removed that leakage path. A follow-up audit found the official local-LLM smoke path is still too fragile for a milestone run because the small local model can fail to emit parseable questions/code, so the next job uses the standalone SMC implementation with the same Bayesian posterior, EIG question ranking, MAP move policy, and one-step lookahead decision logic.
+The continued workspace started from a reset `core_claim_plus` claim, but the higher milestone is not restored yet because no fresh non-leaking `scoring/scores.json` exists. The custom CaptainQA evaluator previously seeded the particle filter around the hidden true board, which made the Bayesian captain scores unusable as evidence for the core claim. That leakage path has been removed. A follow-up audit found the official local-LLM smoke path is still too fragile for a milestone run because the small local model can fail to emit parseable questions/code, so the next job uses the standalone SMC implementation with the same Bayesian posterior, EIG question ranking, MAP move policy, and one-step lookahead decision logic.
 
 ## What Works
 
@@ -59,7 +59,7 @@ Key findings:
 
 ## Latest Job Outcome
 
-Latest valid action: evaluator integrity fix and standalone SMC evaluation preparation. Two resubmission attempts did not reach the job because environment setup timed out after 20 minutes. The first timeout plausibly came from the full Torch/Transformers stack; the second repeated even after slimming pip dependencies. I moved the standalone reproduction dependency (`numpy`) to `container.def` via Ubuntu's `python3-numpy` package and reduced `setup.sh` to a fast import check. Before resubmitting, I narrowed `TARGETS.md` to the CaptainQA experiment actually written by `scripts/evaluate.sh`, added `win_rate` to the CaptainQA reference metric schema, and removed stale scratch files with broken imports so `python3 validate.py --reference-only` passes.
+Latest valid action: evaluator integrity fix and standalone SMC evaluation preparation. Two resubmission attempts did not reach the job because environment setup timed out after 20 minutes. The first timeout plausibly came from the full Torch/Transformers stack; the second repeated even after slimming pip dependencies. I moved the standalone reproduction dependency (`numpy`) to `container.def` via Ubuntu's `python3-numpy` package and reduced `setup.sh` to a fast import check. Before resubmitting, I narrowed `TARGETS.md` to the CaptainQA experiment actually written by `scripts/evaluate.sh`, added `win_rate` to the CaptainQA reference metric schema, removed stale scratch files with broken imports, and fixed an incomplete Bayesian helper (`get_ship_lengths_remaining`) so it derives remaining ships from public revealed state. `python3 -m py_compile eval/bayesian.py eval/captains.py eval/run_captainqa.py eval/score_captainqa.py` and `python3 validate.py --reference-only` both pass locally.
 
 The prior job outcome below is invalidated for CaptainQA because of the true-board seed leakage.
 
