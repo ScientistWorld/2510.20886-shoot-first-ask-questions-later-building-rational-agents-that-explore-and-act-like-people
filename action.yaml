@@ -1,5 +1,4 @@
 action: done
 gpus: 0
 test: false
-milestone: secondary_claims
-notes: "Replaced shared-model assumptions with public Hugging Face downloads into data/downloads/models and aligned local model paths."
+notes: "Odd/even CaptainQA board split with aggregate SpotterQA carried through; Bayes-QMD F1 train/test 0.981/0.951."
