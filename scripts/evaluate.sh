@@ -12,6 +12,7 @@ export MPLBACKEND=Agg
 
 RAW_RESULTS=${1:-/home/user/checkpoints/captainqa_results.json}
 SPOTTER_RESULTS=/home/user/checkpoints/spotterqa_results.json
+GUESSWHO_RESULTS=/home/user/checkpoints/guesswho_results.json
 SCORES_PATH=/home/user/scoring/scores.json
 
 echo "Scoring CaptainQA raw results from: $RAW_RESULTS"
@@ -25,6 +26,15 @@ if [ -e "$SPOTTER_RESULTS" ]; then
 else
   echo ""
   echo "SpotterQA raw results not found at $SPOTTER_RESULTS; skipping spotterqa_accuracy."
+fi
+
+if [ -e "$GUESSWHO_RESULTS" ]; then
+  echo ""
+  echo "Scoring Guess Who? raw results from: $GUESSWHO_RESULTS"
+  python3 eval/score_guesswho.py --input "$GUESSWHO_RESULTS" --output "$SCORES_PATH"
+else
+  echo ""
+  echo "Guess Who? raw results not found at $GUESSWHO_RESULTS; skipping guesswho_success."
 fi
 
 echo ""

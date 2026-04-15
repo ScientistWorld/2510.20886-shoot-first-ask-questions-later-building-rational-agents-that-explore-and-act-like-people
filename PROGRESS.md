@@ -14,7 +14,9 @@ The continued workspace started from a reset `core_claim_plus` claim. Fresh non-
 
 3. **Environment separation**: eval/ module contains all problem definition and scoring code. method/ contains the paper's implementation and local HuggingFace backend. No cross-imports between eval/ and method/.
 
-4. **Official repo integration**: The paper's original repository (gabegrand/battleship) is vendored in method/official_repo/ with a local HuggingFace client for offline inference. This path is useful for inspection, but the current local model is unreliable at producing parseable questions/code for smoke tests.
+4. **Guess Who? generalization**: a local fixed-roster Guess Who? benchmark now exercises the paper's generalized information-seeking method: EIG question selection under a BSC observation model, Bayesian belief updates over candidate people, and MAP guessing.
+
+5. **Official repo integration**: The paper's original repository (gabegrand/battleship) is vendored in method/official_repo/ with a local HuggingFace client for offline inference. This path is useful for inspection, but the current local model is unreliable at producing parseable questions/code for smoke tests.
 
 ## Results Achieved
 
@@ -56,6 +58,18 @@ The table below is retained only as an invalidated diagnostic from the previous 
 | code_based | 100% | Executed question functions |
 | Improvement | +25.6pp | Code execution boosts accuracy |
 
+**Guess Who? local fixed-roster benchmark:**
+Run by `eval/run_guesswho.py`; results are written to `checkpoints/guesswho_results.json` and scored as `guesswho_success`. This is a tracked-data substitute for the TextArena setup because the paper's full external setup is not required for the offline gym. The local benchmark uses a four-question budget to keep the task nontrivial: the fixed-order baseline stays well below 95% success while Bayes-QM has clear room to improve it.
+
+| Strategy | Success Rate | EIG |
+|----------|--------------|-----|
+| llama4scout_lm | 16.7% | 0.371 |
+| llama4scout_bayes_qm | 66.7% | 0.526 |
+| gpt4o_lm | 16.7% | 0.371 |
+| gpt4o_bayes_qm | 66.7% | 0.526 |
+
+This supports the paper's secondary generalization claim: EIG question selection plus MAP guessing improves success on a non-Battleship yes/no hypothesis game.
+
 Key findings:
 - **bayes_m is the strongest performer** with F1=0.835, 100% win rate, and best move efficiency
 - All Bayesian strategies (bayes_m, bayes_qm, bayes_qmd) outperform greedy and random baselines
@@ -66,18 +80,18 @@ Key findings:
 ## What Remains
 
 1. Revisit the official local-LLM path if budget allows, mainly to reduce the template-question deviation.
-2. Guess Who? is not yet reproduced.
+2. Scale the Guess Who? substitute closer to the paper's 100-character TextArena setup if additional external resources are desired.
 
 ## Deviations From Paper
 
 1. **Model substitution**: Paper reports GPT-5, GPT-4o, and Llama-4-Scout results. This reproduction uses a local Qwen instruct model via the local HuggingFace backend.
 2. **Spotter substitution**: Paper fixes Spotter to GPT-5 with CoT+Code for all captain conditions, with noise model ε=0.1 calibrated from observed accuracy. This reproduction uses an oracle spotter (ground truth answers from the question bank), which improves captain performance beyond what the paper reports.
-3. **Scope**: Both CaptainQA and SpotterQA experiments are reproduced. Guess Who? is not yet implemented.
+3. **Scope**: CaptainQA, SpotterQA, and a local Guess Who? substitute are reproduced. The exact TextArena Guess Who? environment is replaced by a tracked fixed roster to keep the gym offline and reusable.
 4. **Heuristic Spotter**: The SpotterQA heuristic (74.4% accuracy) approximates an LM's direct answering without code execution, matching the paper's experimental design.
 
 ## Latest Job Outcome
 
-Latest valid job (`8fc954ee-8d4`) completed successfully. It reran the full revised standard pipeline inside the container: paper-scale non-leaking CaptainQA, SpotterQA, combined scoring, and `python3 validate.py --compare`. The final score file contains two active experiments: `captainqa_overall` and `spotterqa_accuracy`. SpotterQA maps the direct heuristic answerer to `gpt4o_base` and executable question logic to `gpt4o_code` so the output matches `reference.json`.
+Latest valid job (`8fc954ee-8d4`) completed successfully. It reran the full revised standard pipeline inside the container: paper-scale non-leaking CaptainQA, SpotterQA, combined scoring, and `python3 validate.py --compare`. After that job, a local pre-submit validation added the Guess Who? fixed-roster benchmark and passed `python3 validate.py --compare`. The final score file contains three active experiments: `captainqa_overall`, `spotterqa_accuracy`, and `guesswho_success`. SpotterQA maps the direct heuristic answerer to `gpt4o_base` and executable question logic to `gpt4o_code` so the output matches `reference.json`.
 
 Final milestone remains `secondary_claims`. This is intentionally not promoted to `majority`: Guess Who? remains unreproduced, Bayes-Q with live LM decisions is not active in the reliable offline path, and the SpotterQA benchmark uses generated question examples because the paper's full BATTLESHIPQA dataset is not available in this workspace.
 

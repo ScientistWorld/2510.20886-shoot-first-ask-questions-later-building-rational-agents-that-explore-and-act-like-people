@@ -39,3 +39,8 @@
 - Full revised standard pipeline job `8fc954ee-8d4` completed successfully inside the container.
 - The job reran paper-scale CaptainQA, reran SpotterQA, wrote combined `scoring/scores.json`, and passed `python3 validate.py --compare`.
 - Stopped at `secondary_claims` because Guess Who? remains unreproduced and the local-LLM path is still documented as a deviation.
+
+### [2026-04-15 11:15] - secondary_claims
+- Added a local fixed-roster Guess Who? benchmark to reproduce the paper's generalization claim without requiring online APIs or external TextArena assets.
+- The benchmark implements EIG question selection, BSC Bayesian belief updates, and MAP guessing over candidate people.
+- Prepared the standard pipeline to score CaptainQA, SpotterQA, and Guess Who? together in the next CPU job.

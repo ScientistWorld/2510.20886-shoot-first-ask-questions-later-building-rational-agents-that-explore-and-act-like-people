@@ -18,4 +18,11 @@
 
 `scripts/evaluate.sh` writes this experiment to `scoring/scores.json` when `checkpoints/spotterqa_results.json` exists.
 
-Guess Who? remains in `scoring/reference.json` as a paper-reported secondary result, but it is not an active target for the current reproduction. Future agents should add it back here only when `scripts/evaluate.sh` also writes a corresponding `scores.json` entry.
+## Secondary: guesswho_success
+**Guess Who? success** measures whether the same Bayesian information-seeking method transfers to a non-Battleship hypothesis space.
+- **Benefit metrics**: `success_rate`, `eig`
+- **Constraint metrics**: fixed roster, fixed four-question budget, identical targets and seeds for LM-order and Bayes-QM strategies
+- **Paper targets**: Llama-4-Scout LM 0.300 success, Llama-4-Scout Bayes-QM 0.724 success, GPT-4o LM 0.617 success, GPT-4o Bayes-QM 0.900 success
+- **What it tests**: whether EIG question selection plus MAP guessing improves a generalized yes/no information-seeking game
+
+`scripts/evaluate.sh` writes this experiment to `scoring/scores.json` when `checkpoints/guesswho_results.json` exists.

@@ -22,6 +22,8 @@ For CaptainQA: Use the 18 pre-defined boards from the BATTLESHIPQA dataset (or g
 
 For SpotterQA: Use the gold-annotated BATTLESHIPQA questions (931 questions). If unavailable, generate synthetic QA pairs using the same board generation rules.
 
+For Guess Who?: Use a fixed roster and identical target/seed split across all strategies. The local reproduction uses `data/guesswho_entities.json` as a tracked substitute for TextArena characters so future agents can run the same benchmark offline.
+
 ## Model
 The scientist may use any language model for the LM-based strategies (LM, Bayes-Q). For fair comparison with the paper's results, models should be evaluated independently — do not average across models to inflate scores.
 

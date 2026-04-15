@@ -22,7 +22,11 @@ echo "=== SpotterQA: code execution vs direct heuristic answering ==="
 python3 eval/run_spotterqa.py
 
 echo ""
-echo "=== Scoring CaptainQA and SpotterQA results ==="
+echo "=== Guess Who?: LM-order questions vs Bayes-QM question selection and MAP guessing ==="
+python3 eval/run_guesswho.py
+
+echo ""
+echo "=== Scoring CaptainQA, SpotterQA, and Guess Who? results ==="
 bash scripts/evaluate.sh /home/user/checkpoints/captainqa_results.json
 
 echo ""
