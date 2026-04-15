@@ -363,6 +363,52 @@ SpotterQA: Code generation + CoT boosts accuracy by ~14.7pp over base across 15 
 
 </details>
 
+### Iteration 4: gpt-5.4 (packager)
+- **Milestone**: `secondary_claims` | **Status**: done
+- **Working time**: 7m | **GPU**: 0.0h
+- **Jobs**: 13 total (7 completed, 5 failed)
+
+<details>
+<summary>Progress Log</summary>
+
+### [2026-04-14 00:00] - method_runs
+- Found that the prior custom CaptainQA scores were not valid evidence for `core_claim` because the standalone evaluator seeded particles around the hidden true board.
+- Removed the true-board seed path from the standalone particle filter and captain wrappers.
+- Downgraded the claimed milestone pending a fresh official-method run without that leakage.
+
+### [2026-04-14 04:38] - method_runs
+- Audited the continued workspace and kept the milestone at `method_runs`; no fresh non-leaking CaptainQA scores exist yet.
+- Found that the official local-LLM smoke path remains fragile because the small local model can fail to emit parseable questions/code.
+- Prepared a deterministic standalone SMC CaptainQA job covering random, greedy, Bayes-M, Bayes-QM, and Bayes-QMD on 9 boards x 2 seeds.
+
+### [2026-04-15 00:00] - method_runs
+- Kept the milestone at `method_runs` while preparing a fresh non-leaking CaptainQA run.
+- Restricted active scoring targets to `captainqa_overall`, the only experiment the current evaluator writes.
+- Fixed validation blockers before submission: declared `win_rate` in the CaptainQA reference schema and removed obsolete scratch files with broken imports.
+
+### [2026-04-15 09:28] - method_runs
+- Continued the audit from the reset `core_claim_plus` state and did not restore the higher milestone because no fresh non-leaking `scores.json` exists yet.
+- Fixed an incomplete Bayesian particle-filter helper so remaining-ship computation uses only the public revealed board.
+- Verified Python syntax for the CaptainQA runner/scorer modules and validated `reference.json` plus import-separation checks.
+
+### [2026-04-15 09:45] - core_claim_plus
+- Fresh non-leaking CaptainQA SMC run completed successfully on 9 boards x 2 seeds.
+- Bayesian captains beat random and greedy baselines: Bayes-QMD reached F1 0.958, 18.6 moves, EIG 0.530, and 84.7% pairwise win rate.
+- `python3 validate.py --compare` passed with the reproduced CaptainQA scores.
+
+### [2026-04-15 10:03] - secondary_claims
+- Paper-scale CaptainQA run completed on 18 boards x 3 seeds and validated successfully.
+- Bayes-QMD reproduced the main effect at larger scale: F1 0.966, 18.2 moves, EIG 0.529, and 83.3% pairwise win rate.
+- Promoted SpotterQA to an active scored secondary target so the code-execution answerer is evaluated through `scripts/evaluate.sh`.
+- Combined CaptainQA + SpotterQA `scores.json` validates with `python3 validate.py --compare`.
+
+### [2026-04-15 10:27] - secondary_claims
+- Full revised standard pipeline job `8fc954ee-8d4` completed successfully inside the container.
+- The job reran paper-scale CaptainQA, reran SpotterQA, wrote combined `scoring/scores.json`, and passed `python3 validate.py --compare`.
+- Stopped at `secondary_claims` because Guess Who? remains unreproduced and the local-LLM path is still documented as a deviation.
+
+</details>
+
 
 ---
 
