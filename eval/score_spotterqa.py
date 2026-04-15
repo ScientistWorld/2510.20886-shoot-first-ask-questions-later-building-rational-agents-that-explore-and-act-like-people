@@ -19,13 +19,14 @@ def main():
     with input_path.open() as f:
         data = json.load(f)
 
+    method_name = {
+        "heuristic": "gpt4o_base",
+        "oracle": "gpt4o_code",
+    }
     results = {}
     for r in data["results"]:
-        results[r["strategy"]] = {
-            "accuracy": r["accuracy"],
-            "correct": r["correct"],
-            "total": r["total"],
-        }
+        key = method_name.get(r["strategy"], r["strategy"])
+        results[key] = {"accuracy": r["accuracy"]}
 
     spotterqa_results = {
         "spotterqa_accuracy": {

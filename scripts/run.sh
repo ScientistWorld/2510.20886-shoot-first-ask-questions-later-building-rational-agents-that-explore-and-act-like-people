@@ -18,7 +18,11 @@ python3 eval/run_captainqa.py \
   --output /home/user/checkpoints/captainqa_results.json
 
 echo ""
-echo "=== Scoring CaptainQA results ==="
+echo "=== SpotterQA: code execution vs direct heuristic answering ==="
+python3 eval/run_spotterqa.py
+
+echo ""
+echo "=== Scoring CaptainQA and SpotterQA results ==="
 bash scripts/evaluate.sh /home/user/checkpoints/captainqa_results.json
 
 echo ""

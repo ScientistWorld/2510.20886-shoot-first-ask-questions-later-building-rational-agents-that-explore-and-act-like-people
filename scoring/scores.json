@@ -53,6 +53,16 @@
           "win_rate": 0.8333333333333334
         }
       }
+    },
+    "spotterqa_accuracy": {
+      "results": {
+        "gpt4o_code": {
+          "accuracy": 1.0
+        },
+        "gpt4o_base": {
+          "accuracy": 0.7444
+        }
+      }
     }
   }
 }

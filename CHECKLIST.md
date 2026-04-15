@@ -12,6 +12,7 @@
 - [x] `scoring/CONSTRAINTS.md`
 - [x] `scoring/DIRECTION.md`
 - [x] `scoring/scores.json` recomputed from non-leaking standalone SMC results
+- [x] `scoring/scores.json` includes active SpotterQA secondary target
 
 ## Code
 - [x] Official repository available in `method/official_repo/`
@@ -20,7 +21,7 @@
 - [x] Eval code aggregates raw results without importing `method/`
 - [x] Runner supports fixed-Spotter evaluation setup
 - [x] CaptainQA standalone SMC pipeline revalidated on compute after particle-filter fix
-- [ ] Larger CaptainQA run rerun after particle-filter fix
+- [x] Larger CaptainQA run rerun after particle-filter fix
 
 ## Scripts
 - [x] `scripts/download.sh`
@@ -38,3 +39,4 @@
 - [x] `method_runs`
 - [x] `core_claim`
 - [x] `core_claim_plus`
+- [x] `secondary_claims`

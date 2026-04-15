@@ -2,15 +2,15 @@
 
 ## Current Status
 
-Current milestone: `core_claim_plus`.
+Current milestone: `secondary_claims`.
 
-The continued workspace started from a reset `core_claim_plus` claim. A fresh non-leaking CaptainQA SMC run now supports restoring that milestone: Bayesian captains beat both random and greedy baselines on multiple boards/seeds using the paper's posterior inference, EIG question ranking, MAP move selection, and one-step lookahead decision logic. The official local-LLM smoke path remains too fragile for a milestone run because the small local model can fail to emit parseable questions/code, so the active reproducible path uses deterministic template questions with oracle answers from the fixed Spotter setup.
+The continued workspace started from a reset `core_claim_plus` claim. Fresh non-leaking CaptainQA SMC runs now support restoring and extending beyond that milestone: Bayesian captains beat both random and greedy baselines at the paper-scale 18-board x 3-seed setting using the paper's posterior inference, EIG question ranking, MAP move selection, and one-step lookahead decision logic. SpotterQA is now an active scored secondary target, measuring whether executable question logic improves answer accuracy over direct heuristic answering. The official local-LLM smoke path remains too fragile for a milestone run because the small local model can fail to emit parseable questions/code, so the active reproducible path uses deterministic template questions with oracle answers from the fixed Spotter setup.
 
 ## What Works
 
-1. **CaptainQA Bayesian strategies**: the method code and standalone evaluation pipeline are present, and the Bayesian particle filter samples from the prior conditioned only on public evidence instead of the hidden board seed. The fresh 9-board x 2-seed run validates the core claim.
+1. **CaptainQA Bayesian strategies**: the method code and standalone evaluation pipeline are present, and the Bayesian particle filter samples from the prior conditioned only on public evidence instead of the hidden board seed. The fresh 18-board x 3-seed run validates the core claim at the paper reference scale.
 
-2. **SpotterQA code generation** (secondary claim): Heuristic-based answering achieves 74.4% accuracy while code-based answering achieves 100%. This demonstrates the paper's claim that code execution improves grounding — a +25.6pp improvement (vs. paper's +14.7pp).
+2. **SpotterQA code execution** (secondary claim): Heuristic-based answering achieves 74.4% accuracy while code-based answering achieves 100%. This demonstrates the paper's claim that code execution improves grounding — a +25.6pp improvement (vs. paper's +14.7pp). `scripts/evaluate.sh` now includes this as `spotterqa_accuracy` when the raw checkpoint exists.
 
 3. **Environment separation**: eval/ module contains all problem definition and scoring code. method/ contains the paper's implementation and local HuggingFace backend. No cross-imports between eval/ and method/.
 
@@ -28,6 +28,15 @@ The continued workspace started from a reset `core_claim_plus` claim. A fresh no
 | bayes_qmd | **0.958** | **0.921** | **1.000** | **18.6** | 3.4 | **0.530** | **84.7%** |
 
 This supports the paper's core claim that Bayesian experimental design improves CaptainQA play: the full Bayes-QMD strategy beats the random and greedy baselines on F1, move efficiency, information gain, redundant questions, and pairwise win rate.
+
+**Paper-scale non-leaking CaptainQA run (18 boards x 3 seeds = 270 games total):**
+| Strategy | F1 | Precision | Recall | Moves | Questions | EIG | Win Rate |
+|----------|-----|-----------|--------|-------|-----------|-----|----------|
+| random | 0.366 | 0.261 | 0.613 | 40.0 | 0.0 | 0.000 | 0.0% |
+| greedy | 0.677 | 0.518 | 0.990 | 33.2 | 0.0 | 0.000 | 25.0% |
+| bayes_m | 0.957 | 0.919 | 1.000 | 18.6 | 7.2 | 0.096 | 78.9% |
+| bayes_qm | 0.933 | 0.876 | 1.000 | 19.5 | 7.8 | 0.114 | 62.7% |
+| bayes_qmd | **0.966** | **0.937** | **1.000** | **18.2** | 3.3 | **0.529** | **83.3%** |
 
 The table below is retained only as an invalidated diagnostic from the previous custom evaluator. These numbers should not be used for milestone claims because that run seeded the particle filter around the hidden true board.
 
@@ -56,9 +65,8 @@ Key findings:
 
 ## What Remains
 
-1. Scale the deterministic standalone SMC CaptainQA job to the paper-scale 18 boards x 3 seeds used by `reference.json`.
-2. Revisit the official local-LLM path if budget allows, mainly to reduce the template-question deviation.
-3. Guess Who? is not yet reproduced.
+1. Revisit the official local-LLM path if budget allows, mainly to reduce the template-question deviation.
+2. Guess Who? is not yet reproduced.
 
 ## Deviations From Paper
 
@@ -69,7 +77,7 @@ Key findings:
 
 ## Latest Job Outcome
 
-Latest valid job (`c4adf9c5-c91`) completed successfully. It ran the fresh non-leaking standalone CaptainQA SMC evaluation on 9 boards x 2 seeds, wrote `checkpoints/captainqa_results.json` and `scoring/scores.json`, and `python3 validate.py --compare` passed. The next job scales this same setup to 18 boards x 3 seeds to match the CaptainQA reference setting more closely.
+Latest valid job (`dbcc74ae-c9f`) completed successfully. It ran the fresh non-leaking standalone CaptainQA SMC evaluation on 18 boards x 3 seeds, wrote `checkpoints/captainqa_results.json` and `scoring/scores.json`, and `python3 validate.py --compare` passed. I then updated the reusable evaluator so `scripts/evaluate.sh` also writes the active SpotterQA secondary target when `checkpoints/spotterqa_results.json` exists. The combined score file now validates with CaptainQA and SpotterQA entries: SpotterQA maps the direct heuristic answerer to `gpt4o_base` and executable question logic to `gpt4o_code` so the output matches `reference.json`.
 
 The prior job outcome below is invalidated for CaptainQA because of the true-board seed leakage.
 

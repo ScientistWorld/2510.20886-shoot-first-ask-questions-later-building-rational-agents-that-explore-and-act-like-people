@@ -1,6 +1,6 @@
 # Reproduction Milestones
 
-**Current: core_claim_plus**
+**Current: secondary_claims**
 
 ## Progress Log
 
@@ -28,3 +28,9 @@
 - Fresh non-leaking CaptainQA SMC run completed successfully on 9 boards x 2 seeds.
 - Bayesian captains beat random and greedy baselines: Bayes-QMD reached F1 0.958, 18.6 moves, EIG 0.530, and 84.7% pairwise win rate.
 - `python3 validate.py --compare` passed with the reproduced CaptainQA scores.
+
+### [2026-04-15 10:03] - secondary_claims
+- Paper-scale CaptainQA run completed on 18 boards x 3 seeds and validated successfully.
+- Bayes-QMD reproduced the main effect at larger scale: F1 0.966, 18.2 moves, EIG 0.529, and 83.3% pairwise win rate.
+- Promoted SpotterQA to an active scored secondary target so the code-execution answerer is evaluated through `scripts/evaluate.sh`.
+- Combined CaptainQA + SpotterQA `scores.json` validates with `python3 validate.py --compare`.

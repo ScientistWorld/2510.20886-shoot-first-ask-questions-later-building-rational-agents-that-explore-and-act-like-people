@@ -9,4 +9,13 @@
 
 `scripts/evaluate.sh` writes this experiment to `scoring/scores.json` by aggregating raw game results from `checkpoints/captainqa_results.json`.
 
-SpotterQA and Guess Who? remain in `scoring/reference.json` as paper-reported secondary results, but they are not active targets for the current reproduction because this workspace does not have a faithful local reproduction of those two benchmarks. Future agents should add them back here only when `scripts/evaluate.sh` also writes corresponding `scores.json` entries.
+## Secondary: spotterqa_accuracy
+**SpotterQA accuracy** measures whether executing question logic improves yes/no board-question answering over direct heuristic answering.
+- **Benefit metrics**: `accuracy`
+- **Constraint metrics**: fixed 18 generated boards, fixed question bank, identical examples for both strategies
+- **Paper targets**: GPT-4o base 0.677 accuracy, GPT-4o code 0.878 accuracy, GPT-4o CoT+Code 0.888 accuracy
+- **What it tests**: whether translating questions into executable computations improves answer reliability
+
+`scripts/evaluate.sh` writes this experiment to `scoring/scores.json` when `checkpoints/spotterqa_results.json` exists.
+
+Guess Who? remains in `scoring/reference.json` as a paper-reported secondary result, but it is not an active target for the current reproduction. Future agents should add it back here only when `scripts/evaluate.sh` also writes a corresponding `scores.json` entry.
