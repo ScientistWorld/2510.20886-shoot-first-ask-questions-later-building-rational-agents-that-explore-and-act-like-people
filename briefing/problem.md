@@ -1,21 +1,34 @@
 # Problem Definition
 
 ## Research Question
-How well can language model (LM) agents ask informative questions and make strategic decisions in a dynamic information-seeking game? Specifically, can we evaluate and improve an LM's ability to: (1) ask yes/no questions that reduce uncertainty about hidden state, (2) provide accurate grounded answers to questions, and (3) balance exploration (asking questions) with exploitation (taking actions)?
 
-## Why It Matters
-Many real-world AI applications — scientific discovery, medical diagnosis, autonomous exploration — require agents to seek information strategically in vast hypothesis spaces. Traditional accounts of information-seeking assume agents can perform probabilistic inference; this work tests whether current LMs can do so, and develops inference-time methods to enhance their information-seeking abilities.
+How well can agents gather information through yes/no questions and use the answers to make decisions under uncertainty? The environment evaluates three abilities:
+
+- ask questions that reduce uncertainty about a hidden state,
+- answer grounded yes/no questions accurately when given the hidden state,
+- balance information gathering against acting within a fixed budget.
+
+The problem is intentionally framed around game-like settings because the hidden state, legal actions, and success conditions are unambiguous.
+
+## Battleship Setting
+
+The main task is an 8 x 8 Battleship game. A hidden board contains ships of fixed lengths. A captain observes only public game history and can either ask a yes/no question to a spotter or shoot at a tile. The spotter sees the full board and answers the captain's question. The captain succeeds by identifying ship tiles efficiently before the move budget is exhausted.
+
+All captain strategies must be evaluated against the same board set, game rules, question budget, move budget, and spotter behavior. The captain must not read the hidden board except through spotter answers and shot outcomes.
+
+## Spotter Question Answering
+
+The answerer task receives a full Battleship board, the public game state, and a yes/no question. It must return the correct yes/no answer. This isolates grounded question answering from captain planning.
+
+## Guess Who? Setting
+
+The transfer task uses a fixed roster of people described by discrete attributes. An agent asks a limited number of yes/no attribute questions and then guesses the hidden person. All methods use the same roster, targets, question budget, and answer function.
 
 ## Success Criteria
 
-The problem is evaluated through a two-player Battleship game:
+The gym rewards methods that:
 
-1. **SpotterQA** (answering): An agent (Spotter) sees the full board and answers yes/no questions from the Captain. Accuracy is measured against gold annotations from human games (931 questions, 92.5% human accuracy baseline).
-
-2. **CaptainQA** (question-asking + gameplay): An agent (Captain) plays full games against a Spotter, choosing when to ask questions vs. make moves, and which questions/tiles to select. Performance is measured by:
-   - **F1 targeting score**: harmonic mean of precision and recall over ship tiles
-   - **EIG** (Expected Information Gain): how informative the Captain's questions are
-   - **Win rate**: fraction of games where all ships are sunk within the move budget
-   - **Move efficiency**: average number of moves to complete the game
-
-The core claim: **Bayesian strategies (Bayes-Q/M/D) that use SMC particle filtering significantly improve LM agents' information-seeking performance**, enabling even weak models to reach superhuman-level gameplay.
+- identify hidden targets with high final accuracy,
+- use questions that are informative rather than redundant,
+- act efficiently under fixed budgets,
+- maintain the same data, rules, and hidden-information constraints across comparisons.

@@ -1,5 +1,5 @@
 {
-  "description": "Synthetic Guess Who? roster for the local reproduction. Each entity is a hypothesis with binary attributes. The setup preserves the paper's information-seeking structure: yes/no questions over a combinatorial hypothesis space followed by a final MAP guess.",
+  "description": "Synthetic Guess Who? roster for the local reproduction. Each entity is a hypothesis with binary attributes. The setup preserves the information-seeking structure: yes/no questions over a combinatorial hypothesis space followed by a final identity guess.",
   "attributes": {
     "hair": ["black", "brown", "blonde", "red", "gray"],
     "hat": ["yes", "no"],

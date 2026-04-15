@@ -1,7 +1,7 @@
 {
   "experiments": {
     "captainqa_overall": {
-      "description": "CaptainQA: Full-game Battleship performance over 54 games (18 boards x 3 seeds) with a fixed CoT+Code Spotter. Bayes strategies use SMC particles to rank questions by EIG (Bayes-Q), choose MAP moves (Bayes-M), and apply one-step lookahead (Bayes-D).",
+      "description": "CaptainQA: full-game Battleship performance over 54 games (18 boards x 3 seeds) with a fixed high-quality spotter. The table compares question-asking and action-selection strategies under the same rules and budgets.",
       "weight": 0.5,
       "primary_metric": "f1",
       "metrics": {
@@ -98,7 +98,7 @@
       }
     },
     "spotterqa_accuracy": {
-      "description": "SpotterQA: Question-answering accuracy on BATTLESHIPQA questions. Code generation boosts accuracy over direct answering by ~14.7pp. Numbers from Table 3 of the paper.",
+      "description": "SpotterQA: yes/no question-answering accuracy on BATTLESHIPQA board questions. Numbers come from Table 3 of the paper.",
       "weight": 0.3,
       "primary_metric": "accuracy",
       "metrics": {
@@ -136,7 +136,7 @@
       }
     },
     "guesswho_success": {
-      "description": "Guess Who?: Bayesian strategies generalize to another information-seeking game. Numbers from Table 9.",
+      "description": "Guess Who?: final hidden-person identification success in another yes/no information-seeking game. Numbers come from Table 9 of the paper.",
       "weight": 0.2,
       "primary_metric": "success_rate",
       "metrics": {

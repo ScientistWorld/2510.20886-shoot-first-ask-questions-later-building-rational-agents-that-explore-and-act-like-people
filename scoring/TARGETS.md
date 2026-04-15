@@ -1,28 +1,30 @@
 # Evaluation Targets
 
 ## Primary: captainqa_overall
-**CaptainQA overall** measures whether a captain improves full-game Battleship play under the fixed game rules and a fixed spotter.
-- **Benefit metrics**: `f1`, `precision`, `recall`, `eig`, `win_rate`
-- **Constraint metrics**: `moves`, `questions`, `redundant_qs`
-- **Paper targets**: `lm` 0.367 F1, `bayes_qm` 0.741 F1, `bayes_qmd` 0.764 F1
-- **What it tests**: whether the captain obtains more hidden ship information and wins efficiently without relying on excess questions or redundant questions
 
-`scripts/evaluate.sh` writes this experiment to `scoring/scores.json` by aggregating raw game results from `checkpoints/captainqa_results.json`.
+CaptainQA is the main target. Improve final ship-tile identification while preserving the same game rules, hidden-information boundary, fixed spotter, and budgets.
+
+- Benefit metrics: `f1`, `precision`, `recall`, `eig`, `win_rate`
+- Constraint metrics: `moves`, `questions`, `redundant_qs`
+- Primary optimization target: raise `f1` without increasing redundant questions or relying on substantially more actions.
+- Current best reproduced score: `bayes_qmd` with `f1 = 0.966`, `moves = 18.222`, and `redundant_qs = 0.0`.
 
 ## Secondary: spotterqa_accuracy
-**SpotterQA accuracy** measures whether executing question logic improves yes/no board-question answering over direct heuristic answering.
-- **Benefit metrics**: `accuracy`
-- **Constraint metrics**: fixed 18 generated boards, fixed question bank, identical examples for both strategies
-- **Paper targets**: GPT-4o base 0.677 accuracy, GPT-4o code 0.878 accuracy, GPT-4o CoT+Code 0.888 accuracy
-- **What it tests**: whether translating questions into executable computations improves answer reliability
 
-`scripts/evaluate.sh` writes this experiment to `scoring/scores.json` when `checkpoints/spotterqa_results.json` exists.
+SpotterQA measures grounded yes/no answer quality on board-question pairs.
+
+- Benefit metric: `accuracy`
+- Constraint: all compared answerers must use the same boards and questions.
+- Current reproduced comparison: `gpt4o_code` reaches `accuracy = 1.0`; `gpt4o_base` reaches `accuracy = 0.7444`.
 
 ## Secondary: guesswho_success
-**Guess Who? success** measures whether the same Bayesian information-seeking method transfers to a non-Battleship hypothesis space.
-- **Benefit metrics**: `success_rate`, `eig`
-- **Constraint metrics**: fixed roster, fixed four-question budget, identical targets and seeds for LM-order and Bayes-QM strategies
-- **Paper targets**: Llama-4-Scout LM 0.300 success, Llama-4-Scout Bayes-QM 0.724 success, GPT-4o LM 0.617 success, GPT-4o Bayes-QM 0.900 success
-- **What it tests**: whether EIG question selection plus MAP guessing improves a generalized yes/no information-seeking game
 
-`scripts/evaluate.sh` writes this experiment to `scoring/scores.json` when `checkpoints/guesswho_results.json` exists.
+Guess Who? measures whether an agent can transfer yes/no information seeking to a fixed roster of people.
+
+- Benefit metrics: `success_rate`, `eig`
+- Constraint: fixed roster, hidden targets, answer function, and question budget.
+- Current best reproduced score: `gpt4o_bayes_qm` and `llama4scout_bayes_qm` each reach `success_rate = 0.667`.
+
+## Scoring Notes
+
+The gym compares future work only on experiments present in `scoring/scores.json`. The weights from `scoring/reference.json` are renormalized across those active experiments. All three reproduced experiments are active, so the intended relative emphasis is CaptainQA first, SpotterQA second, and Guess Who? third.

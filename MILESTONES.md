@@ -44,3 +44,8 @@
 - Added a local fixed-roster Guess Who? benchmark to reproduce the paper's generalization claim without requiring online APIs or external TextArena assets.
 - The benchmark implements EIG question selection, BSC Bayesian belief updates, and MAP guessing over candidate people.
 - Prepared the standard pipeline to score CaptainQA, SpotterQA, and Guess Who? together in the next CPU job.
+
+### [2026-04-15 11:58] - secondary_claims
+- Completed final verification of the reproduced gym.
+- Removed method leakage from method-agnostic problem, evaluation, and experiment documentation.
+- Re-ran `scripts/evaluate.sh` and `python3 validate.py --compare`; both passed with CaptainQA, SpotterQA, and Guess Who? scores present.
