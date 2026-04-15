@@ -11,7 +11,7 @@ The paper studies whether LLM agents can ask good questions and make strategic d
 
 ## Key Results
 
-- **Bayes-QM on Battleship**: Llama-4-Scout + Bayes-QM achieves F1=0.764 vs. LM-only F1=0.367 (+0.397 F1); GPT-4o + Bayes-QM achieves F1=0.782 vs. LM-only F1=0.450 (+0.332 F1)
+- **Bayes-QMD on Battleship**: Llama-4-Scout + Bayes-QMD achieves F1=0.764 vs. LM-only F1=0.367 (+0.397 F1); GPT-4o + Bayes-QMD achieves F1=0.782 vs. LM-only F1=0.450 (+0.332 F1). The Bayes-QM ablation reaches 0.741 for Llama-4-Scout.
 - **Code generation for Spotter**: +14.7pp accuracy over base LM across 15 models (GPT-4.1: 75.2%→90.9%; Claude 4 Opus: 86.8%→94.4%)
 - **Generalization to Guess Who?**: Llama-4-Scout success rate 0.300→0.724 (+42.4pp); GPT-4o 0.617→0.900 (+28.3pp)
 - **Inference scaling**: EIG improves with more question samples; up to 94.2% of the info-theoretic ceiling achieved
@@ -63,7 +63,7 @@ The paper introduces **Bayesian Experimental Design (BED) strategies** that enha
 ## Approach
 
 ### Sequential Monte Carlo (SMC) Particle Filter
-The belief state π_t(s) = Pr(S=s | x, H_{1:t}) over possible Battleship boards is approximated by a weighted particle set. Each particle is a valid board configuration consistent with revealed information. After each observation, particles are reweighted via the BSC(ε) noise model and resampled if ESS drops below N/2.
+The belief state π_t(s) = Pr(S=s | x, H_{1:t}) over possible Battleship boards is approximated by a weighted particle set. Each particle is a valid board configuration consistent with revealed information. After each observation, particles are reweighted via the BSC(ε) noise model and resampled to keep the particle approximation usable over turns. The local implementation uses an effective-sample-size trigger for resampling.
 
 ### Bayes-Q (Question Selection)
 Candidate questions Q are generated (from an LM or templates). Each question q is mapped to a function f_q(s) that evaluates to 1 ("yes") or 0 ("no") on board s. EIG_ε(q | x, H) = I(S; Ã | x, H) = H_b(ε + (1-2ε)p̂) - H_b(ε), where p̂ is the weighted fraction of particles where f_q(s)=1. The question with maximum EIG is selected.
@@ -530,6 +530,73 @@ CaptainQA treats final board discovery as binary classification over tiles.
 - Completed final verification of the reproduced gym.
 - Removed method leakage from method-agnostic problem, evaluation, and experiment documentation.
 - Re-ran `scripts/evaluate.sh` and `python3 validate.py --compare`; both passed with CaptainQA, SpotterQA, and Guess Who? scores present.
+
+</details>
+
+### Iteration 7: gpt-5.4 (verifier)
+- **Milestone**: `secondary_claims` | **Status**: done
+- **Working time**: 13m | **GPU**: 0.0h
+- **Jobs**: 13 total (7 completed, 5 failed)
+
+<details>
+<summary>Progress Log</summary>
+
+### [2026-04-14 00:00] - method_runs
+- Found that the prior custom CaptainQA scores were not valid evidence for `core_claim` because the standalone evaluator seeded particles around the hidden true board.
+- Removed the true-board seed path from the standalone particle filter and captain wrappers.
+- Downgraded the claimed milestone pending a fresh official-method run without that leakage.
+
+### [2026-04-14 04:38] - method_runs
+- Audited the continued workspace and kept the milestone at `method_runs`; no fresh non-leaking CaptainQA scores exist yet.
+- Found that the official local-LLM smoke path remains fragile because the small local model can fail to emit parseable questions/code.
+- Prepared a deterministic standalone SMC CaptainQA job covering random, greedy, Bayes-M, Bayes-QM, and Bayes-QMD on 9 boards x 2 seeds.
+
+### [2026-04-15 00:00] - method_runs
+- Kept the milestone at `method_runs` while preparing a fresh non-leaking CaptainQA run.
+- Restricted active scoring targets to `captainqa_overall`, the only experiment the current evaluator writes.
+- Fixed validation blockers before submission: declared `win_rate` in the CaptainQA reference schema and removed obsolete scratch files with broken imports.
+
+### [2026-04-15 09:28] - method_runs
+- Continued the audit from the reset `core_claim_plus` state and did not restore the higher milestone because no fresh non-leaking `scores.json` exists yet.
+- Fixed an incomplete Bayesian particle-filter helper so remaining-ship computation uses only the public revealed board.
+- Verified Python syntax for the CaptainQA runner/scorer modules and validated `reference.json` plus import-separation checks.
+
+### [2026-04-15 09:45] - core_claim_plus
+- Fresh non-leaking CaptainQA SMC run completed successfully on 9 boards x 2 seeds.
+- Bayesian captains beat random and greedy baselines: Bayes-QMD reached F1 0.958, 18.6 moves, EIG 0.530, and 84.7% pairwise win rate.
+- `python3 validate.py --compare` passed with the reproduced CaptainQA scores.
+
+### [2026-04-15 10:03] - secondary_claims
+- Paper-scale CaptainQA run completed on 18 boards x 3 seeds and validated successfully.
+- Bayes-QMD reproduced the main effect at larger scale: F1 0.966, 18.2 moves, EIG 0.529, and 83.3% pairwise win rate.
+- Promoted SpotterQA to an active scored secondary target so the code-execution answerer is evaluated through `scripts/evaluate.sh`.
+- Combined CaptainQA + SpotterQA `scores.json` validates with `python3 validate.py --compare`.
+
+### [2026-04-15 10:27] - secondary_claims
+- Full revised standard pipeline job `8fc954ee-8d4` completed successfully inside the container.
+- The job reran paper-scale CaptainQA, reran SpotterQA, wrote combined `scoring/scores.json`, and passed `python3 validate.py --compare`.
+- Stopped at `secondary_claims` because Guess Who? remains unreproduced and the local-LLM path is still documented as a deviation.
+
+### [2026-04-15 11:15] - secondary_claims
+- Added a local fixed-roster Guess Who? benchmark to reproduce the paper's generalization claim without requiring online APIs or external TextArena assets.
+- The benchmark implements EIG question selection, BSC Bayesian belief updates, and MAP guessing over candidate people.
+- Prepared the standard pipeline to score CaptainQA, SpotterQA, and Guess Who? together in the next CPU job.
+
+### [2026-04-15 11:58] - secondary_claims
+- Completed final verification of the reproduced gym.
+- Removed method leakage from method-agnostic problem, evaluation, and experiment documentation.
+- Re-ran `scripts/evaluate.sh` and `python3 validate.py --compare`; both passed with CaptainQA, SpotterQA, and Guess Who? scores present.
+
+### [2026-04-15 13:25] - secondary_claims
+- Audited the existing `secondary_claims` reproduction against the paper and current scripts using parallel subagents.
+- Fixed documentation drift: corrected Bayes-QM vs. Bayes-QMD paper numbers, clarified local SMC resampling, and removed a stale eval comment pointing to `method/`.
+- Rewired `scripts/method.sh` and `scripts/baseline.sh` so their default paths use the reliable offline runner and score through `scripts/evaluate.sh`.
+- Re-ran scorer-only validation and Python/shell syntax checks successfully; submitting a CPU validation job to exercise the standard job script after these script updates.
+
+### [2026-04-15 13:31] - secondary_claims
+- Completed final gym verification without changing the claimed milestone.
+- Tightened method-safe target documentation, added download size guidance, and removed an unused duplicate vendored repository copy.
+- Re-ran standalone scoring, train/test scoring, shell syntax checks, URL checks, and `python3 validate.py --compare`; all reproduction checks passed.
 
 </details>
 
