@@ -60,3 +60,8 @@
 - Completed final gym verification without changing the claimed milestone.
 - Tightened method-safe target documentation, added download size guidance, and removed an unused duplicate vendored repository copy.
 - Re-ran standalone scoring, train/test scoring, shell syntax checks, URL checks, and `python3 validate.py --compare`; all reproduction checks passed.
+
+### [2026-04-16 00:33] - secondary_claims
+- Re-audited the continued workspace with two sub-agents: one checked paper-method fidelity, and one checked validation/script boundaries.
+- Confirmed the active scores still validate and the core method remains Bayesian particle inference with EIG question selection, MAP moves, and one-step lookahead decisions.
+- Simplified `scripts/run.sh` to delegate to the canonical `scripts/reproduce.sh` path and prepared a CPU scheduler smoke test of the full standard entrypoint.

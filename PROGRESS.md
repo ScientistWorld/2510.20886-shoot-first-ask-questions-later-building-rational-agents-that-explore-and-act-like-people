@@ -90,6 +90,21 @@ Key findings:
 
 ## Latest Job Outcome
 
+Pre-submit audit on 2026-04-16 confirmed the existing `secondary_claims`
+workspace is still internally consistent. A paper-fidelity sub-agent verified
+that the implemented method is the paper's Bayesian information-seeking
+algorithm rather than a surrogate: particle posterior inference under a binary
+symmetric channel, EIG-ranked yes/no questions, MAP hit-probability moves, and
+one-step lookahead ask-versus-shoot decisions. A validation sub-agent reran
+`python3 validate.py --reference-only`, `python3 validate.py --compare`, and
+`bash scripts/evaluate.sh /home/user/checkpoints/captainqa_results.json`; all
+passed.
+
+The scheduler wrapper was simplified so `scripts/run.sh` now delegates to the
+canonical end-to-end `scripts/reproduce.sh` path. The next submitted job is a
+CPU test-node smoke run of that exact entrypoint to verify the container and
+path assumptions after the wrapper cleanup.
+
 Latest valid job (`8fc954ee-8d4`) completed successfully. It reran the full revised standard pipeline inside the container: paper-scale non-leaking CaptainQA, SpotterQA, combined scoring, and `python3 validate.py --compare`. After that job, a local pre-submit validation added the Guess Who? fixed-roster benchmark and passed `python3 validate.py --compare`. The final score file contains three active experiments: `captainqa_overall`, `spotterqa_accuracy`, and `guesswho_success`. SpotterQA maps the direct heuristic answerer to `gpt4o_base` and executable question logic to `gpt4o_code` so the output matches `reference.json`.
 
 Final milestone remains `secondary_claims`. This is intentionally not promoted to `majority`: Guess Who? is reproduced only through a local fixed-roster substitute, Bayes-Q with live LM decisions is not active in the reliable offline path, and the SpotterQA benchmark uses generated question examples because the paper's full BATTLESHIPQA dataset is not available in this workspace.

@@ -1,3 +1,5 @@
-action: done
+action: submit
+gpus: 0
+test: true
 milestone: secondary_claims
-notes: "Final verification passed; gym is ready at secondary_claims with documented offline-substitute limitations."
+notes: "CPU test-node smoke run of scripts/run.sh after simplifying it to delegate to scripts/reproduce.sh; expects full offline CaptainQA, SpotterQA, Guess Who?, scoring, and validate.py --compare to pass."

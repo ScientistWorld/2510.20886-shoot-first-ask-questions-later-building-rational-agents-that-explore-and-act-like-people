@@ -3,7 +3,7 @@
 # Runs both CaptainQA (Bayesian strategies) and SpotterQA (code generation)
 # using the eval/ module which separates problem definition from the method.
 
-set -e
+set -euo pipefail
 cd /home/user
 
 export BATTLESHIP_LLM_BACKEND=${BATTLESHIP_LLM_BACKEND:-local}
