@@ -65,3 +65,8 @@
 - Re-audited the continued workspace with two sub-agents: one checked paper-method fidelity, and one checked validation/script boundaries.
 - Confirmed the active scores still validate and the core method remains Bayesian particle inference with EIG question selection, MAP moves, and one-step lookahead decisions.
 - Simplified `scripts/run.sh` to delegate to the canonical `scripts/reproduce.sh` path and prepared a CPU scheduler smoke test of the full standard entrypoint.
+
+### [2026-04-16 00:39] - secondary_claims
+- Completed final verification and kept the milestone at `secondary_claims`.
+- Fixed a scorer reusability issue by moving Guess Who? aggregation into `eval/score_guesswho.py` so it no longer imports the local method-support module.
+- Re-ran standalone scoring, train/test scoring, URL checks, shell syntax checks, and `python3 validate.py --compare`; all passed.

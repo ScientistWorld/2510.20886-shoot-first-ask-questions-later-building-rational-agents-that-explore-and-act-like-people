@@ -4,8 +4,21 @@ from __future__ import annotations
 import argparse
 import json
 from pathlib import Path
+from statistics import mean
 
-from eval.guesswho import aggregate_guesswho
+
+def aggregate_guesswho(games: list[dict]) -> dict:
+    """Aggregate raw Guess Who? game records without depending on method code."""
+    grouped: dict[str, list[dict]] = {}
+    for game in games:
+        grouped.setdefault(game["strategy"], []).append(game)
+    return {
+        strategy: {
+            "success_rate": mean(float(g["success"]) for g in items),
+            "eig": mean(float(g["eig"]) for g in items),
+        }
+        for strategy, items in grouped.items()
+    }
 
 
 def main() -> None:
