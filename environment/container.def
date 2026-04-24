@@ -1,21 +1,11 @@
 # Apptainer definition file for Collaborative Battleship reproduction.
 #
-# Keep this file limited to OS-level dependencies. NumPy is installed from
-# Ubuntu packages because repeated overlay setup attempts timed out before pip
-# could finish, and the standalone SMC reproduction only requires NumPy.
+# Keep this file limited to OS-level dependencies. Python packages belong in
+# environment/setup.sh. NumPy is installed from Ubuntu packages because the
+# standalone reproduction only requires it at runtime.
 
-Bootstrap: scratch
-
-%setup
-    ROOTFS="${APPTAINER_ROOTFS:-$SINGULARITY_ROOTFS}"
-    BASE_URL="https://cdimage.ubuntu.com/ubuntu-base/releases/22.04/release/ubuntu-base-22.04.5-base-amd64.tar.gz"
-    BASE_TARBALL="${TMPDIR:-/tmp}/ubuntu-base-22.04.5-base-amd64.tar.gz"
-
-    mkdir -p "$ROOTFS"
-    if [ ! -f "$BASE_TARBALL" ]; then
-        curl -fsSL "$BASE_URL" -o "$BASE_TARBALL"
-    fi
-    tar --no-same-owner --no-same-permissions -xzf "$BASE_TARBALL" -C "$ROOTFS"
+Bootstrap: docker
+From: ubuntu:22.04
 
 %post
     export DEBIAN_FRONTEND=noninteractive
@@ -30,22 +20,6 @@ Bootstrap: scratch
     ln -sf /usr/bin/vim.tiny /usr/bin/vim
     mkdir -p /home/user/data /home/user/checkpoints
     chmod 755 /home/user
-
-
-    # --- Merged from setup.sh ---
-    pip install --break-system-packages uv 2>/dev/null || pip install uv 2>/dev/null || true
-    export UV_SYSTEM_PYTHON=1 UV_BREAK_SYSTEM_PACKAGES=1
-    # No overlay package install is required for the standalone SMC reproduction.
-    #
-    # NumPy is installed in environment/container.def via Ubuntu's python3-numpy
-    # package. Earlier pip/uv overlay installs timed out in the scheduler setup
-    # phase, so keep this script to a fast sanity check.
-    
-    set -euo pipefail
-    
-    echo "Checking Python dependencies..."
-    python3 -c "import numpy; print(f'numpy={numpy.__version__}')"
-    echo "Dependency check complete."
 
 %environment
     export HOME=/home/user
