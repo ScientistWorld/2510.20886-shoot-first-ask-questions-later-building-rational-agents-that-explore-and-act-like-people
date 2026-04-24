@@ -22,7 +22,6 @@ AGGREGATE_METRICS = (
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description="Score the visible train slice.")
     parser.add_argument("--input", default="/home/user/checkpoints/captainqa_results.json")
-    parser.add_argument("--spotter-input", default="/home/user/checkpoints/spotterqa_results.json")
     parser.add_argument("--output", default="/home/user/scoring/scores_train.json")
     return parser.parse_args()
 
@@ -142,9 +141,17 @@ def main() -> None:
         }
     }
 
-    spotter_results = aggregate_spotterqa(Path(args.spotter_input))
-    if spotter_results is not None:
-        scores["experiments"]["spotterqa_accuracy"] = {"results": spotter_results}
+    # Note: SpotterQA results are intentionally NOT included in train/test splits
+    # because they are fixed evaluations on the same questions for all conditions.
+    # They belong in the main scores.json instead.
+
+    scores = {
+        "experiments": {
+            "captainqa_overall": {
+                "results": aggregate_captainqa(Path(args.input)),
+            }
+        }
+    }
 
     output_path = Path(args.output)
     output_path.parent.mkdir(parents=True, exist_ok=True)

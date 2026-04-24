@@ -11,7 +11,6 @@ export PYTHONPATH=/opt/paper_python:/home/user${PYTHONPATH:+:$PYTHONPATH}
 export MPLBACKEND=Agg
 
 RAW_RESULTS=${1:-/home/user/checkpoints/captainqa_results.json}
-SPOTTER_RESULTS=/home/user/checkpoints/spotterqa_results.json
 SCORES_PATH=/home/user/scoring/scores_train.json
 
 echo "Scoring CaptainQA train slice from: $RAW_RESULTS"
