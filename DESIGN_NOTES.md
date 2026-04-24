@@ -1,68 +1,91 @@
 # Design Notes — Train/Test Evaluation
 
-## What was checked
+## Final split design
 
-### Failure mode: evaluate_test.sh copy-paste bug
-- **Issue found**: Both `evaluate_train.sh` and `evaluate_test.sh` had `--spotter-input "$SPOTTER_RESULTS"` in the Python call, but `SPOTTER_RESULTS` was not defined in either script (the variable was removed earlier but the Python call wasn't updated).
-- **Fix**: Removed `--spotter-input` from both scripts. The scorer no longer takes a spotter input.
+The train/test harness now scores all three active experiments from `scoring/scores.json`:
 
-### Failure mode: dead code in scorers
-- **Issue found**: Both `eval/train/score.py` and `eval/test/score.py` had a duplicate `scores = {...}` block (the first from before the SpotterQA exclusion, the second was the correct logic), and the `aggregate_spotterqa()` function was still present but unused.
-- **Fix**: Removed the duplicate scores block from both scorers. Removed the unused `aggregate_spotterqa()` function. Now both scorers are clean and only compute CaptainQA metrics.
+- `captainqa_overall`: split by alternating Battleship boards
+- `spotterqa_accuracy`: split by the same alternating board IDs used to generate the synthetic board-question pairs
+- `guesswho_success`: split by disjoint target-identity subsets
 
-### Import separation
-- `eval/train/` and `eval/test/` are independent (no cross-imports). Validated.
+The shell entrypoints are:
+
+```bash
+bash scripts/evaluate_train.sh /home/user/checkpoints
+bash scripts/evaluate_test.sh /home/user/checkpoints
+```
+
+Both scripts discover the raw artifacts under the checkpoints directory and write:
+
+- `scoring/scores_train.json`
+- `scoring/scores_test.json`
+
+## What was fixed during the evaluation run
+
+### Non-portable environment base
+- `environment/container.def` used `Bootstrap: scratch`, which the scheduler rejects.
+- Fixed by switching to `Bootstrap: docker` with `From: ubuntu:22.04` and keeping `%post` limited to OS packages.
+
+### Split scorer contract
+- The first split submission failed because the legacy SpotterQA fallback replayed JSON list-backed boards into functions that expect NumPy arrays.
+- Fixed in both `eval/train/score.py` and `eval/test/score.py` by converting stored boards back into NumPy arrays before replay.
 
 ### Method discovery
-- The scripts use method names from the raw results file, not hardcoded defaults. OK.
+- The split entrypoints now take a checkpoints directory rather than a single hardcoded result file path.
+- This keeps the interface aligned with the benchmark requirement that scoring runs over the available method outputs in one invocation.
 
-### No paper-agreement metrics
-- Reviewed all metrics in `reference.json`. All measure scientific quantities (F1, precision, recall, accuracy, etc.). No metrics with floor "match the paper." OK.
+## Split definitions
 
-## Design assessment
+### CaptainQA
+- Train boards: `B01, B03, B05, B07, B09, B11, B13, B15, B17`
+- Test boards: `B02, B04, B06, B08, B10, B12, B14, B16, B18`
 
-### Split style
-The current split is board-based: train boards = {B01, B03, B05, B07, B09, B11, B13, B15, B17}, test boards = {B02, B04, B06, B08, B10, B12, B14, B16, B18}. This is a 50/50 data partition with alternating boards.
+This remains the main anti-shortcut split. It is deterministic, leakage-free, and keeps task difficulty similar across slices.
 
-**Pros:**
-- Deterministic and reproducible
-- No information leakage (clear separation)
-- Future agent can't peek at test board results during optimization
+### SpotterQA
+- Uses the same alternating-board split because the synthetic question set is generated per board.
+- This produces a real train/test difference for the heuristic answerer while keeping the oracle/code answerer saturated at `1.0`, which is expected for the current deterministic setup.
 
-**Cons:**
-- Both train and test probe the same game type and evaluation protocol — a well-reproduced method may score similarly on both
-- With only 9 boards per split, there may be limited statistical power to detect overfitting
+### Guess Who?
+- Uses two disjoint target-identity subsets rather than seed parity.
+- Simple seed or parity splits were numerically identical and provided no anti-shortcut signal.
+- The final target split creates a real gap on `success_rate` while preserving the same game, roster, and budget.
 
-**Assessment:** The split is adequate for this paper. The board-based partition is clean and fair. A shortcut that overfits to specific board configurations would show some regression on held-out boards. The split serves the anti-shortcut goal.
+## Final run results
 
-### Metric coverage
-The evaluation uses multiple angles on the same CaptainQA games:
-- F1 (primary, coefficient 1.0)
-- Precision, recall (coefficient 0.3 each)
-- Moves, questions (negative constraints)
-- EIG (information gain, coefficient 0.5)
-- Redundant questions (negative constraint, coefficient -0.5)
-- Win rate (pairwise comparison, coefficient 0.3)
+### CaptainQA
+- Train `bayes_qmd`: `f1=0.9813`, `moves=17.67`, `win_rate=0.875`
+- Test `bayes_qmd`: `f1=0.9514`, `moves=18.78`, `win_rate=0.792`
 
-This provides triangulation: a shortcut tuned to maximize one metric (e.g., recall via always shooting) would hurt others (e.g., moves, precision). The coefficient structure rewards genuine improvement.
+This is the strongest anti-shortcut signal in the split: same method family, same protocol, meaningful held-out drop, no collapse.
 
-### Calibration
-Train and test use the same metrics (F1, precision, recall, etc.) computed on different boards. The difficulty is similar between slices — both use 9 boards x 3 seeds = 27 games per condition.
+### SpotterQA
+- Train `gpt4o_base`: `accuracy=0.7778`
+- Test `gpt4o_base`: `accuracy=0.7111`
+- Train/Test `gpt4o_code`: `accuracy=1.0`
 
-### SpotterQA exclusion
-SpotterQA is correctly excluded from train/test splits because it evaluates fixed questions that are identical across conditions. Including it would not differentiate between methods — all answerers see the same questions and the metric would be identical between train and test.
+The oracle/code path is saturated, but the baseline still differentiates across slices and the split remains valid for the visible-vs-held-out comparison.
 
-## Runtime concerns for next iteration
+### Guess Who?
+- Train `gpt4o_bayes_qm`: `success_rate=0.75`
+- Test `gpt4o_bayes_qm`: `success_rate=0.5833`
+- Train `gpt4o_lm`: `success_rate=0.25`
+- Test `gpt4o_lm`: `success_rate=0.0833`
 
-1. **Score saturation**: The reproduced Bayes-QMD method achieves F1=0.966 with EIG near the theoretical ceiling (0.529 vs max 0.531). A future agent improving further would have limited headroom. If score saturation becomes a concern, consider adjusting coefficients or adding harder evaluation variants.
+This target-identity split produces a meaningful train/test gap and avoids the earlier identical-metric failure mode.
 
-2. **Small board count per split**: With only 9 boards per train/test slice, the score variance may be higher than desired. If the evaluator finds that train/test gaps are dominated by noise rather than method differences, consider using more boards or additional seeds to increase granularity.
+## Assessment
 
-3. **Method output format**: The evaluators read raw results from `checkpoints/captainqa_results.json`. A future agent's method must produce games in the same schema (with `captain`, `board_id`, `seed`, and `metrics` fields). If a method produces a different format, the scoring will fail with a KeyError. Document the expected schema for future agents.
+The split is now usable as a ResearchGym anti-shortcut harness:
 
-4. **Guess Who? not in train/test**: The Guess Who? experiment is only in the main scores.json, not in train/test splits. This is intentional (fixed-roster evaluation doesn't benefit from data splitting), but future agents should know that Guess Who? is not part of the train/test anti-shortcut design.
+- Both score files exist and were produced by a real run.
+- All active experiments have train and test entries.
+- Method key sets match between train and test.
+- At least one primary metric differs on every active experiment.
+- `python3 validate.py --compare` passes.
 
-## Changes made
+## Residual caveats
 
-1. Fixed `evaluate_train.sh` and `evaluate_test.sh`: removed undefined `$SPOTTER_RESULTS` reference
-2. Cleaned `eval/train/score.py` and `eval/test/score.py`: removed duplicate scores block and unused `aggregate_spotterqa()` function
+1. `spotterqa_accuracy` remains partly saturated because the code/oracle answerer is exact on the synthetic benchmark.
+2. `guesswho_success` is still a local fixed-roster substitute for the paper's external TextArena setup.
+3. CaptainQA remains the most scientifically faithful and informative split; the secondary splits are useful but less paper-identical.

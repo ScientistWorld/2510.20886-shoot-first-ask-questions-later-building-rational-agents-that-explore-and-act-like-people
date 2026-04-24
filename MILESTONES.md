@@ -75,3 +75,8 @@
 - Submitted the split-evaluation job and reviewed failure `0c7e3975-3b8`, which stopped in the train scorer before writing split score files.
 - Fixed the legacy SpotterQA replay path in `eval/train/score.py` and `eval/test/score.py` to convert stored board lists back into NumPy arrays before calling the answer functions.
 - Tightened the fallback scorer to replay only the legacy strategies present in `checkpoints/spotterqa_results.json`, preserving the existing method set while avoiding accidental extra rows.
+
+### [2026-04-24 03:44] - secondary_claims
+- Split job `e31cc1ba-f29` completed successfully and wrote `scoring/scores_train.json` and `scoring/scores_test.json`.
+- The final split covers `captainqa_overall`, `spotterqa_accuracy`, and `guesswho_success`, with matched method sets and non-identical primary metrics across train and test.
+- Re-ran `python3 validate.py --compare`; all checks passed, including train/test method-key matching and primary-metric differentiation.

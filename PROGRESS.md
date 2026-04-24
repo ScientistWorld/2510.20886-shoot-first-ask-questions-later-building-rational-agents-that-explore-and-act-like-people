@@ -124,8 +124,15 @@ SpotterQA evaluation on 90 synthetic questions:
 
 ## Latest Fix (2026-04-24)
 
-Fixed train/test validation error where SpotterQA was included in both splits but doesn't differentiate the metric being ranked on.
+Completed the split-evaluation run and wrote real `scores_train.json` and `scores_test.json` files for all three active experiments.
 
-**Change**: Removed SpotterQA from train/test scoring (eval/train/score.py, eval/test/score.py, evaluate_train.sh, evaluate_test.sh). SpotterQA remains in the main scores.json only.
+**Changes**:
+- Reworked `scripts/run.sh`, `scripts/evaluate_train.sh`, and `scripts/evaluate_test.sh` so the scheduled job scores the frozen checkpoints directly.
+- Updated `eval/train/score.py` and `eval/test/score.py` to score CaptainQA, SpotterQA, and Guess Who? from the checkpoints directory.
+- Fixed the legacy SpotterQA replay path so JSON-stored boards are converted back to NumPy arrays before re-scoring.
 
-**Result**: `python3 validate.py --compare` now passes all checks.
+**Result**:
+- `captainqa_overall` differentiates train and test on `f1`
+- `spotterqa_accuracy` differentiates train and test on the heuristic baseline
+- `guesswho_success` differentiates train and test on `success_rate`
+- `python3 validate.py --compare` passes all checks with the final split artifacts present

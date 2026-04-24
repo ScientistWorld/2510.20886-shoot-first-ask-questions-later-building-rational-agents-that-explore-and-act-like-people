@@ -1,5 +1,4 @@
-action: submit
+action: done
 gpus: 0
 milestone: secondary_claims
-test: false
-notes: "Run evaluate_train.sh and evaluate_test.sh on the frozen checkpoints; populate split scores for CaptainQA, SpotterQA, and Guess Who?."
+notes: "board+target split; 3 train experiments, 3 test experiments; CaptainQA and Guess Who? show meaningful held-out drops, SpotterQA baseline differs while oracle remains saturated."
