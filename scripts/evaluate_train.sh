@@ -13,9 +13,9 @@ export MPLBACKEND=Agg
 RAW_RESULTS=${1:-/home/user/checkpoints/captainqa_results.json}
 SCORES_PATH=/home/user/scoring/scores_train.json
 
-echo "Scoring CaptainQA train slice from: $RAW_RESULTS"
+echo "Scoring CaptainQA visible train slice from: $RAW_RESULTS"
 echo "Output will be written to $SCORES_PATH"
-python3 eval/train/score.py --input "$RAW_RESULTS" --spotter-input "$SPOTTER_RESULTS" --output "$SCORES_PATH"
+python3 eval/train/score.py --input "$RAW_RESULTS" --output "$SCORES_PATH"
 
 echo ""
 echo "Train evaluation complete. Results:"

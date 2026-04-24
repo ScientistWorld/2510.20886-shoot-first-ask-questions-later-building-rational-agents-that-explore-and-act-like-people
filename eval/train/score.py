@@ -112,23 +112,6 @@ def compute_win_rates(games: list[dict]) -> dict[str, float]:
     }
 
 
-def aggregate_spotterqa(input_path: Path) -> dict | None:
-    if not input_path.exists():
-        return None
-
-    with input_path.open() as handle:
-        payload = json.load(handle)
-
-    method_name = {
-        "heuristic": "gpt4o_base",
-        "oracle": "gpt4o_code",
-    }
-    results = {}
-    for row in payload.get("results", []):
-        key = method_name.get(row["strategy"], row["strategy"])
-        results[key] = {"accuracy": float(row["accuracy"])}
-
-    return results or None
 
 
 def main() -> None:
@@ -144,14 +127,6 @@ def main() -> None:
     # Note: SpotterQA results are intentionally NOT included in train/test splits
     # because they are fixed evaluations on the same questions for all conditions.
     # They belong in the main scores.json instead.
-
-    scores = {
-        "experiments": {
-            "captainqa_overall": {
-                "results": aggregate_captainqa(Path(args.input)),
-            }
-        }
-    }
 
     output_path = Path(args.output)
     output_path.parent.mkdir(parents=True, exist_ok=True)

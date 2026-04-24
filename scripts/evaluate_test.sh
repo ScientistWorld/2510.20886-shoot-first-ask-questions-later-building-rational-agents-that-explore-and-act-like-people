@@ -15,7 +15,7 @@ SCORES_PATH=/home/user/scoring/scores_test.json
 
 echo "Scoring CaptainQA held-out test slice from: $RAW_RESULTS"
 echo "Output will be written to $SCORES_PATH"
-python3 eval/test/score.py --input "$RAW_RESULTS" --spotter-input "$SPOTTER_RESULTS" --output "$SCORES_PATH"
+python3 eval/test/score.py --input "$RAW_RESULTS" --output "$SCORES_PATH"
 
 echo ""
 echo "Test evaluation complete. Results:"
