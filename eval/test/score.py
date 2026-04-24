@@ -170,6 +170,7 @@ def _aggregate_spotter_predictions(predictions: list[dict], boards: set[str]) ->
 
 def _aggregate_legacy_spotter(payload: dict, boards: set[str]) -> dict:
     from eval.run_spotterqa import generate_spotterqa_examples, heuristic_answer, oracle_answer
+    import numpy as np
 
     n_boards = int(payload.get("n_boards", 18))
     examples = generate_spotterqa_examples(n_boards=n_boards)
@@ -177,15 +178,21 @@ def _aggregate_legacy_spotter(payload: dict, boards: set[str]) -> dict:
     if not sliced:
         raise ValueError(f"No SpotterQA examples matched test boards: {sorted(boards)}")
 
+    available_strategies = {row.get("strategy") for row in payload.get("results", []) if isinstance(row, dict)}
     strategy_fns = {
         "gpt4o_code": oracle_answer,
         "gpt4o_base": heuristic_answer,
     }
     results = {}
     for method_name, strategy_fn in strategy_fns.items():
+        legacy_name = "oracle" if method_name == "gpt4o_code" else "heuristic"
+        if available_strategies and legacy_name not in available_strategies:
+            continue
         correct = 0
         for item in sliced:
-            predicted = strategy_fn(item["full_board"], item["partial_board"], item["question"])
+            full_board = np.asarray(item["full_board"])
+            partial_board = np.asarray(item["partial_board"])
+            predicted = strategy_fn(full_board, partial_board, item["question"])
             correct += int(predicted == item["true_answer"])
         results[method_name] = {"accuracy": correct / len(sliced)}
     return results

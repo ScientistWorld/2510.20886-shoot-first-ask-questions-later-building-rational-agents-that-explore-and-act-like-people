@@ -70,3 +70,8 @@
 - Fixed train/test split validation error: SpotterQA was included in both train and test scores but it evaluates fixed questions that are identical across conditions - including it doesn't differentiate the metric.
 - Removed SpotterQA from eval/train/score.py, eval/test/score.py, evaluate_train.sh, and evaluate_test.sh.
 - All validation checks now pass: `python3 validate.py --compare` confirms the gym is properly structured.
+
+### [2026-04-24 03:36] - secondary_claims
+- Submitted the split-evaluation job and reviewed failure `0c7e3975-3b8`, which stopped in the train scorer before writing split score files.
+- Fixed the legacy SpotterQA replay path in `eval/train/score.py` and `eval/test/score.py` to convert stored board lists back into NumPy arrays before calling the answer functions.
+- Tightened the fallback scorer to replay only the legacy strategies present in `checkpoints/spotterqa_results.json`, preserving the existing method set while avoiding accidental extra rows.
