@@ -1,3 +1,4 @@
-action: done
+action: submit
 gpus: 0
-notes: "Fixed: deleted pre-existing scores_train.json and scores_test.json stubs. Scripts produce them at runtime. All validation checks pass."
+test: false
+notes: "Run evaluate_train.sh and evaluate_test.sh on the frozen checkpoints; populate split scores for CaptainQA, SpotterQA, and Guess Who?."

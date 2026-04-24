@@ -3,19 +3,19 @@
 #
 # Usage:
 #   bash scripts/evaluate_test.sh
-#   bash scripts/evaluate_test.sh /home/user/checkpoints/captainqa_results.json
+#   bash scripts/evaluate_test.sh /home/user/checkpoints
 
 set -e
 cd /home/user
 export PYTHONPATH=/opt/paper_python:/home/user${PYTHONPATH:+:$PYTHONPATH}
 export MPLBACKEND=Agg
 
-RAW_RESULTS=${1:-/home/user/checkpoints/captainqa_results.json}
+CHECKPOINTS_DIR=${1:-/home/user/checkpoints}
 SCORES_PATH=/home/user/scoring/scores_test.json
 
-echo "Scoring CaptainQA held-out test slice from: $RAW_RESULTS"
+echo "Scoring held-out test slice from checkpoints: $CHECKPOINTS_DIR"
 echo "Output will be written to $SCORES_PATH"
-python3 eval/test/score.py --input "$RAW_RESULTS" --output "$SCORES_PATH"
+python3 eval/test/score.py --checkpoints-dir "$CHECKPOINTS_DIR" --output "$SCORES_PATH"
 
 echo ""
 echo "Test evaluation complete. Results:"
