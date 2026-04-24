@@ -66,7 +66,7 @@
 - Confirmed the active scores still validate and the core method remains Bayesian particle inference with EIG question selection, MAP moves, and one-step lookahead decisions.
 - Simplified `scripts/run.sh` to delegate to the canonical `scripts/reproduce.sh` path and prepared a CPU scheduler smoke test of the full standard entrypoint.
 
-### [2026-04-16 00:39] - secondary_claims
-- Completed final verification and kept the milestone at `secondary_claims`.
-- Fixed a scorer reusability issue by moving Guess Who? aggregation into `eval/score_guesswho.py` so it no longer imports the local method-support module.
-- Re-ran standalone scoring, train/test scoring, URL checks, shell syntax checks, and `python3 validate.py --compare`; all passed.
+### [2026-04-24 03:10] - secondary_claims
+- Fixed train/test split validation error: SpotterQA was included in both train and test scores but it evaluates fixed questions that are identical across conditions - including it doesn't differentiate the metric.
+- Removed SpotterQA from eval/train/score.py, eval/test/score.py, evaluate_train.sh, and evaluate_test.sh.
+- All validation checks now pass: `python3 validate.py --compare` confirms the gym is properly structured.

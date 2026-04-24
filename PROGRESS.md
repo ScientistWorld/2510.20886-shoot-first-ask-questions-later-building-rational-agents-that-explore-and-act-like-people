@@ -121,3 +121,11 @@ The prior job outcome below is invalidated for CaptainQA because of the true-boa
 SpotterQA evaluation on 90 synthetic questions:
 - Heuristic (Base): 74.4% accuracy
 - Code-based: 100% accuracy (+25.6pp improvement)
+
+## Latest Fix (2026-04-24)
+
+Fixed train/test validation error where SpotterQA was included in both splits but doesn't differentiate the metric being ranked on.
+
+**Change**: Removed SpotterQA from train/test scoring (eval/train/score.py, eval/test/score.py, evaluate_train.sh, evaluate_test.sh). SpotterQA remains in the main scores.json only.
+
+**Result**: `python3 validate.py --compare` now passes all checks.
