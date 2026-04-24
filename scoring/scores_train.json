@@ -1,0 +1,88 @@
+{
+  "experiments": {
+    "captainqa_overall": {
+      "results": {
+        "random": {
+          "f1": 0.36907082521117607,
+          "precision": 0.26296296296296295,
+          "recall": 0.6187363834422658,
+          "moves": 40.0,
+          "questions": 0.0,
+          "eig": 0.0,
+          "redundant_qs": 0.0,
+          "win_rate": 0.0
+        },
+        "greedy": {
+          "f1": 0.683960023940163,
+          "precision": 0.52551944404991,
+          "recall": 0.9934640522875817,
+          "moves": 32.888888888888886,
+          "questions": 0.0,
+          "eig": 0.0,
+          "redundant_qs": 0.0,
+          "win_rate": 0.25
+        },
+        "bayes_m": {
+          "f1": 0.9620383846599793,
+          "precision": 0.9295083246837633,
+          "recall": 1.0,
+          "moves": 18.40740740740741,
+          "questions": 7.0,
+          "eig": 0.09544560473057165,
+          "redundant_qs": 0.7861485222596334,
+          "win_rate": 0.7916666666666666
+        },
+        "bayes_qm": {
+          "f1": 0.9357671983402978,
+          "precision": 0.880723554115367,
+          "recall": 1.0,
+          "moves": 19.37037037037037,
+          "questions": 7.666666666666667,
+          "eig": 0.11003070740322322,
+          "redundant_qs": 0.7653759820426487,
+          "win_rate": 0.5833333333333334
+        },
+        "bayes_qmd": {
+          "f1": 0.9813051146384479,
+          "precision": 0.9642625081221572,
+          "recall": 1.0,
+          "moves": 17.666666666666668,
+          "questions": 3.0,
+          "eig": 0.5293400573848587,
+          "redundant_qs": 0.0,
+          "win_rate": 0.875
+        }
+      }
+    },
+    "spotterqa_accuracy": {
+      "results": {
+        "gpt4o_code": {
+          "accuracy": 1.0
+        },
+        "gpt4o_base": {
+          "accuracy": 0.7777777777777778
+        }
+      }
+    },
+    "guesswho_success": {
+      "results": {
+        "llama4scout_lm": {
+          "success_rate": 0.25,
+          "eig": 0.3710429292748587
+        },
+        "llama4scout_bayes_qm": {
+          "success_rate": 0.75,
+          "eig": 0.5253793004956632
+        },
+        "gpt4o_lm": {
+          "success_rate": 0.25,
+          "eig": 0.3710429292748587
+        },
+        "gpt4o_bayes_qm": {
+          "success_rate": 0.75,
+          "eig": 0.5253793004956632
+        }
+      }
+    }
+  }
+}
