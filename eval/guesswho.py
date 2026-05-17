@@ -9,7 +9,7 @@ from statistics import mean
 from typing import Callable
 
 
-DATA_PATH = Path("/home/user/data/guesswho_entities.json")
+DATA_PATH = Path(__file__).resolve().parents[1] / "data" / "guesswho_entities.json"
 DEFAULT_EPSILON = 0.1
 
 

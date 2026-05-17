@@ -2,4 +2,4 @@ action: done
 gpus: 0
 test: false
 milestone: secondary_claims
-notes: "Odd/even board plus held-out target split; 65 train metrics, 65 test metrics; max primary gaps: CaptainQA f1 0.030, SpotterQA accuracy 0.067 for heuristic and 0.000 for oracle, Guess Who EIG 0.001; Guess Who success remains secondary because the scaled fixed-roster run is not paper-calibrated. validate.py passes."
+notes: "Packaging audit passed; fixed Guess Who data path to resolve from the repo instead of /home/user."
