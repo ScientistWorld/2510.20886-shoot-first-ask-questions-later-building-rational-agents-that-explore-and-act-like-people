@@ -17,7 +17,6 @@ AGGREGATE_METRICS = (
     "questions",
     "eig",
     "redundant_qs",
-    "solved",
 )
 LEGACY_SPOTTER_METHOD_NAMES = {
     "heuristic": "gpt4o_base",

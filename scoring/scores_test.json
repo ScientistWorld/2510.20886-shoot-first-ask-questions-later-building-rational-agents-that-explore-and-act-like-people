@@ -11,7 +11,6 @@
           "questions": 0.0,
           "eig": 0.0,
           "redundant_qs": 0.0,
-          "solved": 0.0,
           "win_rate": 0.0
         },
         "greedy": {
@@ -22,7 +21,6 @@
           "questions": 0.0,
           "eig": 0.0,
           "redundant_qs": 0.0,
-          "solved": 0.7777777777777778,
           "win_rate": 0.25
         },
         "bayes_m": {
@@ -33,7 +31,6 @@
           "questions": 7.444444444444445,
           "eig": 0.0975480865419889,
           "redundant_qs": 0.7703890759446315,
-          "solved": 1.0,
           "win_rate": 0.7870370370370371
         },
         "bayes_qm": {
@@ -44,7 +41,6 @@
           "questions": 7.925925925925926,
           "eig": 0.11816065670288584,
           "redundant_qs": 0.740347923681257,
-          "solved": 1.0,
           "win_rate": 0.6712962962962963
         },
         "bayes_qmd": {
@@ -55,7 +51,6 @@
           "questions": 3.6666666666666665,
           "eig": 0.5292827082038122,
           "redundant_qs": 0.0,
-          "solved": 1.0,
           "win_rate": 0.7916666666666666
         }
       }

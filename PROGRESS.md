@@ -136,3 +136,22 @@ Completed the split-evaluation run and wrote real `scores_train.json` and `score
 - `spotterqa_accuracy` differentiates train and test on the heuristic baseline
 - `guesswho_success` differentiates train and test on `success_rate`
 - `python3 validate.py --compare` passes all checks with the final split artifacts present
+
+## Reactivation Audit (2026-05-17)
+
+Rechecked the workspace state and kept the final milestone at `secondary_claims`.
+`python3 validate.py --compare` passes with the current `reference.json`,
+`scores.json`, `scores_train.json`, and `scores_test.json`. The active scores
+still show the paper's Bayesian information-seeking method improving CaptainQA
+over random/greedy baselines, code execution improving SpotterQA answer
+accuracy, and Bayes-QM improving the local Guess Who? transfer benchmark.
+
+After the paper-analysis audit, tightened two scoring metadata issues: removed
+the non-paper `solved` metric from the CaptainQA reference schema and restored
+Guess Who? `success_rate` as the primary reference metric. The Guess Who? scorer
+now also writes the diagnostic `redundant_qs` and `questions` fields already
+defined in the reference file.
+
+Remaining caveats are unchanged: the reliable offline path uses deterministic
+question templates/oracle answers rather than live paid frontier LMs, and Guess
+Who? is a fixed-roster local substitute rather than the exact TextArena setup.

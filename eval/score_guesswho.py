@@ -16,6 +16,8 @@ def aggregate_guesswho(games: list[dict]) -> dict:
         strategy: {
             "success_rate": mean(float(g["success"]) for g in items),
             "eig": mean(float(g["eig"]) for g in items),
+            "redundant_qs": mean(float(g.get("redundant_qs", 0.0)) for g in items),
+            "questions": mean(float(g.get("questions", 0.0)) for g in items),
         }
         for strategy, items in grouped.items()
     }

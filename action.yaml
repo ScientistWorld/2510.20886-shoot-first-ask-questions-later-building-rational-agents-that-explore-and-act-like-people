@@ -2,4 +2,4 @@ action: done
 gpus: 0
 test: false
 milestone: secondary_claims
-notes: "Packaging audit passed; fixed Guess Who data path to resolve from the repo instead of /home/user."
+notes: "Reactivation audit passed: validate.py --compare succeeds for final scores and train/test splits; keeping secondary_claims with documented live-LM/TextArena deviations."

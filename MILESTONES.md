@@ -80,3 +80,8 @@
 - Split job `e31cc1ba-f29` completed successfully and wrote `scoring/scores_train.json` and `scoring/scores_test.json`.
 - The final split covers `captainqa_overall`, `spotterqa_accuracy`, and `guesswho_success`, with matched method sets and non-identical primary metrics across train and test.
 - Re-ran `python3 validate.py --compare`; all checks passed, including train/test method-key matching and primary-metric differentiation.
+
+### [2026-05-17 00:00] - secondary_claims
+- Re-audited the completed reproduction workspace after reactivation.
+- Re-ran `python3 validate.py --compare`; validation passed for reference scores, reproduced scores, train/test split scores, import separation, and method-key consistency.
+- Kept the milestone at `secondary_claims`: CaptainQA core results and secondary SpotterQA/Guess Who? claims are reproduced in the offline gym, while exact live-LM and full TextArena settings remain documented deviations.
