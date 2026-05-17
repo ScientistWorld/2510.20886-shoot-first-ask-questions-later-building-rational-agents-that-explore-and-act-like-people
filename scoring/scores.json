@@ -57,10 +57,12 @@
     "spotterqa_accuracy": {
       "results": {
         "gpt4o_code": {
-          "accuracy": 1.0
+          "accuracy": 1.0,
+          "balanced_accuracy": 1.0
         },
         "gpt4o_base": {
-          "accuracy": 0.7444
+          "accuracy": 0.7444,
+          "balanced_accuracy": 0.6290322580645161
         }
       }
     }
