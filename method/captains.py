@@ -21,7 +21,7 @@ import random
 from typing import Optional, Tuple, List, Dict, Any, Callable
 
 from eval.battleship import Board, HIDDEN, WATER, board_to_numpy_repr
-from eval.bayesian import (
+from method.bayesian import (
     ParticleFilter, build_particle_filter_from_revealed,
     question_templates_to_functions, MAX_EIG, DEFAULT_EPSILON,
 )

@@ -1,5 +1,5 @@
-action: done
+action: submit
 gpus: 0
-test: false
+test: true
 milestone: secondary_claims
-notes: "Validation fixed by removing paper-inconsistent Guess Who? substitute from active scoring; CaptainQA and SpotterQA validate. Milestone remains secondary_claims."
+notes: "CPU smoke: rerun standard reproduction after moving method code out of eval, omitting simplified Bayes-M default, and adding SpotterQA balanced_accuracy."

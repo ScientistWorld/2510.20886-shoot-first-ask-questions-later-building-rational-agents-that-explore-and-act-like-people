@@ -95,3 +95,10 @@
 - Fixed validation failures caused by active Guess Who? fixed-roster substitute scores being too far from the paper's Table 9 success rates.
 - Removed `guesswho_success` from active `scores.json`, split scores, and scoring entrypoints while keeping the paper reference values for context.
 - Revalidated the active gym on CaptainQA and SpotterQA; milestone remains `secondary_claims`.
+
+### [2026-05-17 01:35] - secondary_claims
+- Moved the reliable offline CaptainQA Bayesian runner and captain strategies from `eval/` into `method/` so evaluation code no longer exposes the paper method as an evaluator helper.
+- Kept `eval/` responsible for board/question definitions and score aggregation, with `scripts/evaluate.sh` still scoring artifacts rather than rerunning the method.
+- Moved the inactive local Guess Who? Bayes-QM runner into `method/` as well; `eval/score_guesswho.py` remains an artifact-only scorer.
+- Added top-level SpotterQA `balanced_accuracy` scoring to match the declared reference metric.
+- Removed the simplified no-LM `bayes_m` diagnostic from fresh default runs because it is not the paper's LM-inherited Bayes-M ablation.

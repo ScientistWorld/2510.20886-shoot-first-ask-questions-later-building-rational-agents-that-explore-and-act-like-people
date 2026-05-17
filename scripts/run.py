@@ -23,13 +23,13 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent.parent))
 
 from eval.battleship import Board, BoardGenerator, HIDDEN, WATER
-from eval.bayesian import (
+from method.bayesian import (
     build_particle_filter_from_revealed,
     question_templates_to_functions,
     ParticleFilter,
     MAX_EIG,
 )
-from eval.captains import RandomCaptain, GreedyCaptain, BayesQMCaptain, BayesQMDCaptain
+from method.captains import RandomCaptain, GreedyCaptain, BayesQMCaptain, BayesQMDCaptain
 from eval.spotter import oracle_spotter
 from eval.game import Game
 
@@ -211,7 +211,7 @@ def run_bayes_qm_games(n_games=54, n_boards=18, seed=42, n_particles=500, n_cand
 
 def run_bayes_m_games(n_games=54, n_boards=18, seed=42, n_particles=500):
     """Run Bayes-M games with interleaved question-asking and soft weighting."""
-    from eval.captains import GreedyCaptain
+    from method.captains import GreedyCaptain
     from eval.spotter import oracle_spotter
 
     np.random.seed(seed)

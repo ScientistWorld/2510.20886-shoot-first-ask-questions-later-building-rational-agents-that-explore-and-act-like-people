@@ -13,7 +13,7 @@
 - [x] `scoring/DIRECTION.md`
 - [x] `scoring/scores.json` recomputed from non-leaking standalone SMC results
 - [x] `scoring/scores.json` includes active SpotterQA secondary target
-- [x] `scoring/scores.json` includes active Guess Who? generalization target
+- [x] Guess Who? reference retained for context; inactive fixed-roster substitute removed from active scores
 
 ## Code
 - [x] Official repository available in `method/official_repo/`
@@ -23,7 +23,7 @@
 - [x] Runner supports fixed-Spotter evaluation setup
 - [x] CaptainQA standalone SMC pipeline revalidated on compute after particle-filter fix
 - [x] Larger CaptainQA run rerun after particle-filter fix
-- [x] Guess Who? Bayes-QM benchmark implemented with tracked fixed roster
+- [x] Guess Who? Bayes-QM benchmark implemented as inactive method-side exploratory artifact
 
 ## Scripts
 - [x] `scripts/download.sh`

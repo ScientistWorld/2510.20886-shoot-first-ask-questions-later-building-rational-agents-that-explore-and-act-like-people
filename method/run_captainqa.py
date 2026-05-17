@@ -3,8 +3,8 @@
 Standalone CaptainQA runner for Collaborative Battleship reproduction.
 
 Runs games with various Captain strategies and outputs results to scores.json.
-Uses the eval/ module which contains the complete game logic and Bayesian
-inference (SMC particle filter) for computing EIG.
+Uses method/ for the Bayesian inference strategies and eval/ only for the
+method-agnostic Battleship board/question definitions.
 
 No model dependency required - all strategies are algorithmically defined.
 """
@@ -29,13 +29,12 @@ class NumpyEncoder(json.JSONEncoder):
             return obj.tolist()
         return super().default(obj)
 
-# Ensure eval/ is on the path
 sys.path.insert(0, str(Path(__file__).parent.parent))
 
 from eval.battleship import Board, BoardGenerator, HIDDEN, WATER, BOARD_SIZE
-from eval.bayesian import build_particle_filter_from_revealed, ParticleFilter, DEFAULT_EPSILON
-from eval.captains import RandomCaptain, GreedyCaptain, LMCaptain, BayesQCaptain, BayesMCaptain, BayesQMCaptain, BayesQMDCaptain
-from eval.captains import parse_coordinate
+from method.bayesian import build_particle_filter_from_revealed, ParticleFilter, DEFAULT_EPSILON
+from method.captains import RandomCaptain, GreedyCaptain, LMCaptain, BayesQCaptain, BayesMCaptain, BayesQMCaptain, BayesQMDCaptain
+from method.captains import parse_coordinate
 from eval.questions import lookup_question_fn, QUESTION_BANK
 from eval.models import extract_answer
 
@@ -292,7 +291,16 @@ def aggregate_results(results: list[dict]) -> dict:
 def main():
     import argparse
     parser = argparse.ArgumentParser()
-    parser.add_argument("--captains", nargs="+", default=["random", "greedy", "bayes_m", "bayes_qm", "bayes_qmd"])
+    parser.add_argument(
+        "--captains",
+        nargs="+",
+        default=["random", "greedy", "bayes_qm", "bayes_qmd"],
+        help=(
+            "Captain strategies to run. The offline default omits bayes_m because "
+            "the paper's Bayes-M ablation inherits LM question/decision policies, "
+            "while the local no-LM fallback uses template questions."
+        ),
+    )
     parser.add_argument("--boards", nargs="+", default=[f"B{i:02d}" for i in range(1, 19)])
     parser.add_argument("--seeds", nargs="+", type=int, default=[0, 1, 2])
     parser.add_argument("--output", default="/home/user/checkpoints/captainqa_results.json")

@@ -6,7 +6,7 @@ This module only preserves older imports and is not part of the active method.
 """
 
 from eval.captain import CaptainAgent, parse_sunk_ships
-from eval.captains import (
+from method.captains import (
     RandomCaptain,
     GreedyCaptain,
     LMCaptain,

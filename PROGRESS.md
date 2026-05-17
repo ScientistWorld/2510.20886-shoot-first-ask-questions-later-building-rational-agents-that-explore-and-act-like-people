@@ -72,7 +72,7 @@ This local run shows the implemented EIG question selection plus MAP guessing me
 
 Key findings:
 - `bayes_qmd` is the strongest active local strategy in the valid 18-board run, with F1=0.966, 18.2 moves, EIG=0.529, and zero redundant questions.
-- All active Bayesian strategies (`bayes_m`, `bayes_qm`, `bayes_qmd`) outperform greedy and random baselines on F1 and move efficiency.
+- The faithful offline active Bayesian strategies (`bayes_qm`, `bayes_qmd`) outperform greedy and random baselines on F1 and move efficiency. The earlier local `bayes_m` row is retained as a diagnostic only because paper Bayes-M requires an LM decision/question policy, while the offline fallback used template questions.
 - The full decision policy reaches the expected EIG ceiling because it asks only when the best available question has near-maximal value.
 - Oracle spotter answers and deterministic question templates explain why local F1 is above the paper's noisy LM-agent numbers.
 
@@ -139,7 +139,7 @@ Completed the split-evaluation run and wrote real `scores_train.json` and `score
 ## Reactivation Audit (2026-05-17)
 
 Rechecked the workspace state and kept the final milestone at `secondary_claims`.
-`python3 validate.py --compare` passes with the current `reference.json`,
+`python3 validate.py --compare` passed with the then-current `reference.json`,
 `scores.json`, `scores_train.json`, and `scores_test.json`. The active scores
 show the paper's Bayesian information-seeking method improving CaptainQA
 over random/greedy baselines and code execution improving SpotterQA answer
@@ -151,7 +151,17 @@ Guess Who? `success_rate` as the primary reference metric. The local Guess Who?
 substitute remains in the codebase as an exploratory artifact, but it is not
 part of active scoring because its success rates were too far from Table 9.
 
-Remaining caveats are unchanged: the reliable offline path uses deterministic
-question templates/oracle answers rather than live paid frontier LMs, and Guess
-Who? remains an inactive fixed-roster local substitute rather than the exact
-TextArena setup.
+Follow-up packaging work on 2026-05-17 moved the reliable offline CaptainQA
+Bayesian runner, captain strategies, and inactive local Guess Who? Bayes-QM
+runner into `method/`, leaving `eval/` as score aggregation plus board/question
+problem definitions. The scorer now also writes top-level SpotterQA
+`balanced_accuracy`, matching the declared reference schema. Remaining caveats
+are unchanged: the reliable offline path uses
+deterministic question templates/oracle answers rather than live paid frontier
+LMs, and Guess Who? remains an inactive fixed-roster local substitute rather
+than the exact TextArena setup.
+
+The default reproduction command now omits the offline `bayes_m` diagnostic
+from fresh active scores. Without a live LM, the local Bayes-M fallback cannot
+faithfully inherit the paper's LM question and decision policies, so the active
+CaptainQA comparison focuses on random, greedy, Bayes-QM, and Bayes-QMD.

@@ -13,7 +13,7 @@ import random
 
 from eval.battleship import Board, BoardGenerator, HIDDEN, WATER
 from eval.spotter import oracle_spotter
-from eval.captains import CaptainAgent
+from eval.captain import CaptainAgent
 
 
 MAX_QUESTIONS = 15
