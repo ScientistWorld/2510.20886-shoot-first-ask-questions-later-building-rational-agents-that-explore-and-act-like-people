@@ -1,3 +1,9 @@
-action: done
+# This iteration writes files only — do NOT submit compute jobs.
+# Once you set action to 'done', STOP immediately.
+# Do NOT sleep, poll, or wait. The system reads this file
+# only after your turn ends.
+action: pending
 gpus: 0
-notes: "board+target split; 3 train experiments, 3 test experiments; CaptainQA and Guess Who? show meaningful held-out drops, SpotterQA baseline differs while oracle remains saturated."
+test: false
+milestone: secondary_claims
+notes: ""
