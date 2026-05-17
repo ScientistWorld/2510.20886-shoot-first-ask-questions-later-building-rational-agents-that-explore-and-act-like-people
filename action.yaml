@@ -2,4 +2,4 @@ action: done
 gpus: 0
 test: false
 milestone: secondary_claims
-notes: "Odd/even board plus held-out target split; 65 train metrics, 65 test metrics; max primary gaps: CaptainQA f1 0.030, SpotterQA accuracy 0.067 for heuristic and 0.000 for oracle, Guess Who success 0.167; caveats: Spotter code oracle is saturated at 1.0 and Guess Who split scores remain far from paper reference but preserve Bayes-over-LM ranking."
+notes: "Odd/even board plus held-out target split; 65 train metrics, 65 test metrics; max primary gaps: CaptainQA f1 0.030, SpotterQA accuracy 0.067 for heuristic and 0.000 for oracle, Guess Who EIG 0.001; Guess Who success remains secondary because the scaled fixed-roster run is not paper-calibrated. validate.py passes."

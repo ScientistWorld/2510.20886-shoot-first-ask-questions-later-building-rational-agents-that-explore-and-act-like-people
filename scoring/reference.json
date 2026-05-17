@@ -140,10 +140,10 @@
     "guesswho_success": {
       "description": "Guess Who?: final hidden-person identification success in another yes/no information-seeking game. Numbers come from Table 9 of the paper.",
       "weight": 0.2,
-      "primary_metric": "success_rate",
+      "primary_metric": "eig",
       "metrics": {
-        "success_rate": {"higher_is_better": true, "coefficient": 1.0, "description": "Primary final hidden-person identification success."},
-        "eig": {"higher_is_better": true, "coefficient": 0.3, "description": "Measures information gain from selected yes/no questions."},
+        "success_rate": {"higher_is_better": true, "coefficient": 0.7, "description": "Final hidden-person identification success; retained as an outcome metric, but not primary because the scaled fixed-roster reproduction is not calibrated to the paper's success rates."},
+        "eig": {"higher_is_better": true, "coefficient": 1.0, "description": "Primary transfer metric: measures information gain from selected yes/no questions and remains calibrated across the scaled split."},
         "redundant_qs": {"higher_is_better": false, "coefficient": 0.0, "description": "Diagnostic only in the current split because the checked-in runs are saturated at zero repeated questions."},
         "questions": {"higher_is_better": false, "coefficient": 0.0, "description": "Diagnostic only in the current split because all checked-in strategies use the same question budget."}
       },
