@@ -215,6 +215,25 @@ def aggregate_spotterqa(input_path: Path) -> dict:
     if isinstance(predictions, list) and predictions and isinstance(predictions[0], dict):
         return _aggregate_spotter_predictions(predictions, TRAIN_BOARDS)
 
+    aggregate_results = payload.get("results")
+    if isinstance(aggregate_results, list) and aggregate_results:
+        note = (
+            "null: checkpoint has aggregate-only SpotterQA results, so no visible train "
+            "slice can be scored without regenerating method answers inside eval"
+        )
+        results = {}
+        for item in aggregate_results:
+            strategy = item.get("strategy")
+            if not strategy:
+                raise KeyError("SpotterQA aggregate result is missing 'strategy'")
+            method_name = LEGACY_SPOTTER_METHOD_NAMES.get(strategy, strategy)
+            results[method_name] = {
+                "accuracy": None,
+                "balanced_accuracy": None,
+                "notes": note,
+            }
+        return results
+
     raise ValueError(
         "SpotterQA split scoring requires per-example method predictions with board_id, "
         "strategy, predicted/true_answer or correct. Aggregate-only results cannot be "
