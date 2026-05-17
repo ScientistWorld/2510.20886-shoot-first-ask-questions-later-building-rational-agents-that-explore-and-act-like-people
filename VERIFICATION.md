@@ -10,6 +10,7 @@ I reviewed folder structure, method-agnostic documentation, scoring coefficients
 
 - **Critical, fixed: SpotterQA method leakage in `eval/`.** `eval/run_spotterqa.py` contained answerer strategies and method-framed comments, and `scripts/reproduce.sh` used it to create method outputs. This compromised strict from-scratch separation.
 - **Critical, fixed: stale SpotterQA artifact schema.** The scorer now declares `balanced_accuracy`, but the checked-in SpotterQA raw artifact is aggregate-only. A refreshed method run is required so the raw artifact contains per-example predictions.
+- **Minor, fixed: CPU smoke job did too much work.** Job `6c01ded6-fec` was killed while recomputing the full paper-scale CaptainQA matrix on a one-CPU test node. The logs reached `bayes_qmd` without a Python traceback, so this is a smoke-script scope problem rather than a method or scorer failure.
 - **Minor, fixed: tracked scheduler artifacts.** Historical `jobs/` files were tracked despite being ignored, which polluted fresh clones with run logs and transient outputs.
 - **Minor limitation: offline substitutes are easier than the exact paper setup.** CaptainQA uses deterministic/oracle answer access in the reliable offline path, and SpotterQA uses generated board-question examples because the full BATTLESHIPQA dataset is not available here. These deviations are documented in `PROGRESS.md`.
 
@@ -20,14 +21,15 @@ I reviewed folder structure, method-agnostic documentation, scoring coefficients
 - Reduced `eval/spotter.py` to the base answerer interface and ground-truth answer oracle used by the task engine.
 - Updated SpotterQA scorers to require per-example method predictions before computing `balanced_accuracy`, rather than replaying method strategies inside `eval/`.
 - Updated `scripts/reproduce.sh` to generate SpotterQA artifacts via `method/run_spotterqa.py`.
+- Trimmed `scripts/run.sh` for final verification: it reuses the existing validated CaptainQA raw artifact, regenerates SpotterQA outputs, reruns top-level and split scoring, and runs `python3 validate.py --compare`.
 - Removed tracked `jobs/` artifacts from git and removed unused `examples/` files.
 - Verified Hugging Face metadata URLs in `scripts/download.sh`; both returned HTTP 200.
 
 ## Final Judgment
 
-The workspace is structurally ready after the cleanup, but the refreshed SpotterQA artifact and top-level `scores.json` need to be regenerated in the container because the login-node Python lacks NumPy. I am submitting a CPU smoke job for the canonical reproduction script before marking the verification done.
+The workspace is structurally ready after the cleanup, but the refreshed SpotterQA artifact and top-level `scores.json` need to be regenerated in the container because the login-node Python lacks NumPy. I am submitting a trimmed CPU smoke job that validates the changed artifact/scoring boundary without rerunning full CaptainQA.
 
 - Milestone: secondary_claims
-- Ready for gym use: partial pending CPU smoke regeneration
+- Ready for gym use: partial pending trimmed CPU smoke regeneration
 - Confidence: medium
 - Key limitation: offline/generated task resources make the reproduction easier than the full live-LM paper setup.

@@ -107,3 +107,8 @@
 - Final verification found and fixed remaining SpotterQA method leakage in `eval/` by moving the answerer comparison runner into `method/` and keeping only data generation/scoring utilities under `eval/`.
 - Updated SpotterQA scorers to require per-example method predictions for `balanced_accuracy` instead of replaying method strategies inside the evaluator.
 - Removed tracked scheduler job artifacts from git and prepared a CPU smoke job to regenerate the refreshed SpotterQA artifact and active scores inside the container.
+
+### [2026-05-17 03:05] - secondary_claims
+- Reviewed CPU job `6c01ded6-fec`; it was killed during the full paper-scale CaptainQA rerun on a one-CPU test node after reaching the final Bayesian strategy, with no Python traceback.
+- Kept the milestone at `secondary_claims` because the failure was verification-job scope, not evidence against the completed reproduction.
+- Trimmed `scripts/run.sh` to reuse the existing CaptainQA raw artifact, regenerate SpotterQA outputs, rerun top-level/train/test scoring, and validate the gym structure.

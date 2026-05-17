@@ -2,4 +2,4 @@ action: submit
 gpus: 0
 test: true
 milestone: secondary_claims
-notes: "CPU smoke after final verification cleanup: regenerate SpotterQA per-example artifacts, top-level balanced_accuracy scores, and train/test scores via scripts/run.sh."
+notes: "Retry CPU smoke with a trimmed script: reuse the existing CaptainQA artifact, regenerate SpotterQA per-example outputs, rescore top-level/train/test results, and validate."

@@ -165,3 +165,15 @@ The default reproduction command now omits the offline `bayes_m` diagnostic
 from fresh active scores. Without a live LM, the local Bayes-M fallback cannot
 faithfully inherit the paper's LM question and decision policies, so the active
 CaptainQA comparison focuses on random, greedy, Bayes-QM, and Bayes-QMD.
+
+## Final Verification Smoke (2026-05-17)
+
+CPU job `6c01ded6-fec` was killed while rerunning the full paper-scale
+CaptainQA matrix through `scripts/reproduce.sh` on a one-CPU test node. The
+logs reached the final `bayes_qmd` strategy and showed no Python traceback, so
+this is treated as an overlarge smoke job rather than a reproduction failure.
+
+`scripts/run.sh` now performs the final verification smoke by reusing the
+existing validated `checkpoints/captainqa_results.json`, regenerating the
+lightweight SpotterQA artifact, rerunning top-level and train/test scoring, and
+calling `python3 validate.py --compare`.
