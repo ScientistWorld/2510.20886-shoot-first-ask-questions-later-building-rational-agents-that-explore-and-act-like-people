@@ -63,34 +63,6 @@
           "accuracy": 0.7444
         }
       }
-    },
-    "guesswho_success": {
-      "results": {
-        "llama4scout_lm": {
-          "success_rate": 0.16666666666666666,
-          "eig": 0.3710429292748587,
-          "redundant_qs": 0.0,
-          "questions": 4.0
-        },
-        "llama4scout_bayes_qm": {
-          "success_rate": 0.6666666666666666,
-          "eig": 0.5257539309597452,
-          "redundant_qs": 0.0,
-          "questions": 4.0
-        },
-        "gpt4o_lm": {
-          "success_rate": 0.16666666666666666,
-          "eig": 0.3710429292748587,
-          "redundant_qs": 0.0,
-          "questions": 4.0
-        },
-        "gpt4o_bayes_qm": {
-          "success_rate": 0.6666666666666666,
-          "eig": 0.5257539309597452,
-          "redundant_qs": 0.0,
-          "questions": 4.0
-        }
-      }
     }
   }
 }

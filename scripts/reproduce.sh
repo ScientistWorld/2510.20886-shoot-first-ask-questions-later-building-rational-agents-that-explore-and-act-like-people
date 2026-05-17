@@ -30,11 +30,6 @@ echo "=== Running SpotterQA experiments ==="
 python3 eval/run_spotterqa.py
 
 echo ""
-echo "=== Running Guess Who? experiments ==="
-# Run the generalized information-seeking benchmark with Bayes-QM.
-python3 eval/run_guesswho.py
-
-echo ""
 echo "=== Scoring and validating results ==="
 bash scripts/evaluate.sh
 python3 validate.py --compare

@@ -59,7 +59,7 @@ The table below is retained only as an invalidated diagnostic from the previous 
 | Improvement | +25.6pp | Code execution boosts accuracy |
 
 **Guess Who? local fixed-roster benchmark:**
-Run by `eval/run_guesswho.py`; results are written to `checkpoints/guesswho_results.json` and scored as `guesswho_success`. This is a tracked-data substitute for the TextArena setup because the paper's full external setup is not required for the offline gym. The local benchmark uses a four-question budget to keep the task nontrivial: the fixed-order baseline stays well below 95% success while Bayes-QM has clear room to improve it.
+Run by `eval/run_guesswho.py`; results are written to `checkpoints/guesswho_results.json`. This is an exploratory tracked-data substitute for the TextArena setup, not an active scored gym target. A final validation pass removed `guesswho_success` from `scores.json` because the local substitute success rates were too far from the paper's Table 9 success rates.
 
 | Strategy | Success Rate | EIG |
 |----------|--------------|-----|
@@ -68,7 +68,7 @@ Run by `eval/run_guesswho.py`; results are written to `checkpoints/guesswho_resu
 | gpt4o_lm | 16.7% | 0.371 |
 | gpt4o_bayes_qm | 66.7% | 0.526 |
 
-This supports the paper's secondary generalization claim: EIG question selection plus MAP guessing improves success on a non-Battleship yes/no hypothesis game.
+This local run shows the implemented EIG question selection plus MAP guessing mechanics can improve success on a non-Battleship yes/no hypothesis game, but it is not counted as a paper-consistent reproduced claim.
 
 Key findings:
 - `bayes_qmd` is the strongest active local strategy in the valid 18-board run, with F1=0.966, 18.2 moves, EIG=0.529, and zero redundant questions.
@@ -105,9 +105,9 @@ canonical end-to-end `scripts/reproduce.sh` path. The next submitted job is a
 CPU test-node smoke run of that exact entrypoint to verify the container and
 path assumptions after the wrapper cleanup.
 
-Latest valid job (`8fc954ee-8d4`) completed successfully. It reran the full revised standard pipeline inside the container: paper-scale non-leaking CaptainQA, SpotterQA, combined scoring, and `python3 validate.py --compare`. After that job, a local pre-submit validation added the Guess Who? fixed-roster benchmark and passed `python3 validate.py --compare`. The final score file contains three active experiments: `captainqa_overall`, `spotterqa_accuracy`, and `guesswho_success`. SpotterQA maps the direct heuristic answerer to `gpt4o_base` and executable question logic to `gpt4o_code` so the output matches `reference.json`.
+Latest valid job (`8fc954ee-8d4`) completed successfully. It reran the full revised standard pipeline inside the container: paper-scale non-leaking CaptainQA, SpotterQA, combined scoring, and `python3 validate.py --compare`. A later audit removed the local Guess Who? fixed-roster substitute from active scoring because its success rates were too far from the paper's Table 9 values to satisfy consistency validation. The final active score file contains two experiments: `captainqa_overall` and `spotterqa_accuracy`. SpotterQA maps the direct heuristic answerer to `gpt4o_base` and executable question logic to `gpt4o_code` so the output matches `reference.json`.
 
-Final milestone remains `secondary_claims`. This is intentionally not promoted to `majority`: Guess Who? is reproduced only through a local fixed-roster substitute, Bayes-Q with live LM decisions is not active in the reliable offline path, and the SpotterQA benchmark uses generated question examples because the paper's full BATTLESHIPQA dataset is not available in this workspace.
+Final milestone remains `secondary_claims`. This is intentionally not promoted to `majority`: Guess Who? is not active in scoring, Bayes-Q with live LM decisions is not active in the reliable offline path, and the SpotterQA benchmark uses generated question examples because the paper's full BATTLESHIPQA dataset is not available in this workspace.
 
 The prior job outcome below is invalidated for CaptainQA because of the true-board seed leakage.
 
@@ -124,17 +124,16 @@ SpotterQA evaluation on 90 synthetic questions:
 
 ## Latest Fix (2026-04-24)
 
-Completed the split-evaluation run and wrote real `scores_train.json` and `scores_test.json` files for all three active experiments.
+Completed the split-evaluation run and wrote real `scores_train.json` and `scores_test.json` files. A later validation pass removed Guess Who? from the active split files because the local fixed-roster substitute was not close enough to the paper's reported success rates.
 
 **Changes**:
 - Reworked `scripts/run.sh`, `scripts/evaluate_train.sh`, and `scripts/evaluate_test.sh` so the scheduled job scores the frozen checkpoints directly.
-- Updated `eval/train/score.py` and `eval/test/score.py` to score CaptainQA, SpotterQA, and Guess Who? from the checkpoints directory.
+- Updated `eval/train/score.py` and `eval/test/score.py` to score CaptainQA and SpotterQA from the checkpoints directory.
 - Fixed the legacy SpotterQA replay path so JSON-stored boards are converted back to NumPy arrays before re-scoring.
 
 **Result**:
 - `captainqa_overall` differentiates train and test on `f1`
 - `spotterqa_accuracy` differentiates train and test on the heuristic baseline
-- `guesswho_success` differentiates train and test on `success_rate`
 - `python3 validate.py --compare` passes all checks with the final split artifacts present
 
 ## Reactivation Audit (2026-05-17)
@@ -142,16 +141,17 @@ Completed the split-evaluation run and wrote real `scores_train.json` and `score
 Rechecked the workspace state and kept the final milestone at `secondary_claims`.
 `python3 validate.py --compare` passes with the current `reference.json`,
 `scores.json`, `scores_train.json`, and `scores_test.json`. The active scores
-still show the paper's Bayesian information-seeking method improving CaptainQA
-over random/greedy baselines, code execution improving SpotterQA answer
-accuracy, and Bayes-QM improving the local Guess Who? transfer benchmark.
+show the paper's Bayesian information-seeking method improving CaptainQA
+over random/greedy baselines and code execution improving SpotterQA answer
+accuracy.
 
 After the paper-analysis audit, tightened two scoring metadata issues: removed
 the non-paper `solved` metric from the CaptainQA reference schema and restored
-Guess Who? `success_rate` as the primary reference metric. The Guess Who? scorer
-now also writes the diagnostic `redundant_qs` and `questions` fields already
-defined in the reference file.
+Guess Who? `success_rate` as the primary reference metric. The local Guess Who?
+substitute remains in the codebase as an exploratory artifact, but it is not
+part of active scoring because its success rates were too far from Table 9.
 
 Remaining caveats are unchanged: the reliable offline path uses deterministic
 question templates/oracle answers rather than live paid frontier LMs, and Guess
-Who? is a fixed-roster local substitute rather than the exact TextArena setup.
+Who? remains an inactive fixed-roster local substitute rather than the exact
+TextArena setup.

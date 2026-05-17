@@ -17,14 +17,8 @@ SpotterQA measures grounded yes/no answer quality on board-question pairs.
 - Constraint: all compared answerers must use the same boards and questions.
 - Current reproduced comparison: the strongest answerer reaches `accuracy = 1.0`; the direct-answer baseline reaches `accuracy = 0.7444`.
 
-## Secondary: guesswho_success
-
-Guess Who? measures whether an agent can transfer yes/no information seeking to a fixed roster of people.
-
-- Benefit metrics: `success_rate`, `eig`
-- Constraint: fixed roster, hidden targets, answer function, and question budget.
-- Current best reproduced score: the strongest roster agents reach `success_rate = 0.667`.
-
 ## Scoring Notes
 
-The gym compares future work only on experiments present in `scoring/scores.json`. The weights from `scoring/reference.json` are renormalized across those active experiments. All three reproduced experiments are active, so the intended relative emphasis is CaptainQA first, SpotterQA second, and Guess Who? third.
+The gym compares future work only on experiments present in `scoring/scores.json`. The weights from `scoring/reference.json` are renormalized across those active experiments. The active reproduced experiments are CaptainQA and SpotterQA, with CaptainQA intentionally carrying the larger share of the score.
+
+The paper's Guess Who? transfer result remains in `scoring/reference.json` for context, but it is not an active gym target because the local fixed-roster substitute did not reproduce the paper-reported success rates closely enough to pass consistency validation.

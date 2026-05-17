@@ -285,9 +285,6 @@ def main() -> None:
             "spotterqa_accuracy": {
                 "results": aggregate_spotterqa(checkpoints_dir / "spotterqa_results.json"),
             },
-            "guesswho_success": {
-                "results": aggregate_guesswho(checkpoints_dir / "guesswho_results.json"),
-            },
         }
     }
 

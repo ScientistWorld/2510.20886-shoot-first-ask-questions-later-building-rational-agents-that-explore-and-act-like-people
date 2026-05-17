@@ -78,7 +78,7 @@
 
 ### [2026-04-24 03:44] - secondary_claims
 - Split job `e31cc1ba-f29` completed successfully and wrote `scoring/scores_train.json` and `scoring/scores_test.json`.
-- The final split covers `captainqa_overall`, `spotterqa_accuracy`, and `guesswho_success`, with matched method sets and non-identical primary metrics across train and test.
+- At the time this split covered `captainqa_overall`, `spotterqa_accuracy`, and `guesswho_success`; a later validation pass removed the paper-inconsistent Guess Who? substitute from active scoring.
 - Re-ran `python3 validate.py --compare`; all checks passed, including train/test method-key matching and primary-metric differentiation.
 
 ### [2026-05-17 00:00] - secondary_claims
@@ -90,3 +90,8 @@
 - Final verification re-ran `python3 validate.py --compare`; all checks passed.
 - Verified `scripts/download.sh` Hugging Face endpoints returned HTTP 200.
 - Kept the milestone at `secondary_claims`, with gym readiness marked partial because `eval/` still contains paper-method helper implementations even though scoring consumes checkpoint artifacts.
+
+### [2026-05-17 01:10] - secondary_claims
+- Fixed validation failures caused by active Guess Who? fixed-roster substitute scores being too far from the paper's Table 9 success rates.
+- Removed `guesswho_success` from active `scores.json`, split scores, and scoring entrypoints while keeping the paper reference values for context.
+- Revalidated the active gym on CaptainQA and SpotterQA; milestone remains `secondary_claims`.

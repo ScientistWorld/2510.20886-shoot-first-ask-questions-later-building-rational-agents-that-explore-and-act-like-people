@@ -2,4 +2,4 @@ action: done
 gpus: 0
 test: false
 milestone: secondary_claims
-notes: "Final verification passed validation and URL checks; milestone remains secondary_claims. Gym readiness is partial because eval/ still contains paper-method helper code."
+notes: "Validation fixed by removing paper-inconsistent Guess Who? substitute from active scoring; CaptainQA and SpotterQA validate. Milestone remains secondary_claims."

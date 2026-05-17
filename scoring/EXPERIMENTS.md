@@ -13,9 +13,3 @@ The primary metric is `f1`, which measures final ship-tile identification qualit
 This experiment isolates yes/no board-question answering. Each answerer receives the same full board, public game state, and question, then returns a yes/no answer.
 
 The metric is `accuracy`. The experiment tests whether an answerer can reliably ground natural-language questions in the board state.
-
-## guesswho_success
-
-This experiment measures transfer to a different yes/no information-seeking game. Each agent receives the same fixed roster, hidden target identities, answer function, and question budget, then makes a final identity guess.
-
-The primary metric is `success_rate`. The supporting `eig` metric measures how informative the asked questions are under the fixed roster. The experiment tests whether an information-seeking strategy remains useful outside the Battleship board domain.
