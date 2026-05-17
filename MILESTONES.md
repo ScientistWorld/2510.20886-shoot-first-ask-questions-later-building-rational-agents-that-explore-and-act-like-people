@@ -112,3 +112,8 @@
 - Reviewed CPU job `6c01ded6-fec`; it was killed during the full paper-scale CaptainQA rerun on a one-CPU test node after reaching the final Bayesian strategy, with no Python traceback.
 - Kept the milestone at `secondary_claims` because the failure was verification-job scope, not evidence against the completed reproduction.
 - Trimmed `scripts/run.sh` to reuse the existing CaptainQA raw artifact, regenerate SpotterQA outputs, rerun top-level/train/test scoring, and validate the gym structure.
+
+### [2026-05-17 03:25] - secondary_claims
+- Trimmed CPU smoke job `f6f3adb6-125` completed successfully.
+- The job regenerated SpotterQA per-example artifacts, rewrote `scores.json`, `scores_train.json`, and `scores_test.json`, and passed `python3 validate.py --compare` inside the container.
+- Final verification keeps the milestone at `secondary_claims`; exact live-LM CaptainQA and full TextArena Guess Who? remain documented deviations.

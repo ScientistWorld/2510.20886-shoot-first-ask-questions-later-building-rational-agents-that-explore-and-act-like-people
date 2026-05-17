@@ -177,3 +177,8 @@ this is treated as an overlarge smoke job rather than a reproduction failure.
 existing validated `checkpoints/captainqa_results.json`, regenerating the
 lightweight SpotterQA artifact, rerunning top-level and train/test scoring, and
 calling `python3 validate.py --compare`.
+
+Follow-up CPU job `f6f3adb6-125` completed this trimmed smoke successfully. It
+regenerated `checkpoints/spotterqa_results.json`, rewrote the active score
+files, and ended with `All checks passed.` The workspace is finalized at
+`secondary_claims`.

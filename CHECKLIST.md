@@ -13,6 +13,7 @@
 - [x] `scoring/DIRECTION.md`
 - [x] `scoring/scores.json` recomputed from non-leaking standalone SMC results
 - [x] `scoring/scores.json` includes active SpotterQA secondary target
+- [x] `scores.json`, `scores_train.json`, and `scores_test.json` refreshed in final CPU smoke
 - [x] Guess Who? reference retained for context; inactive fixed-roster substitute removed from active scores
 
 ## Code
@@ -42,3 +43,4 @@
 - [x] `core_claim`
 - [x] `core_claim_plus`
 - [x] `secondary_claims`
+- [x] Final verification smoke passed
