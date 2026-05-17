@@ -2,4 +2,4 @@ action: submit
 gpus: 0
 test: false
 milestone: secondary_claims
-notes: "CPU split scoring run: evaluate_train.sh and evaluate_test.sh against /home/user/checkpoints; Spotter aggregate-only artifact records documented nulls."
+notes: "CPU split scoring rerun: legacy SpotterQA aggregate artifact is deterministically backfilled into per-slice numeric metrics before scoring."
