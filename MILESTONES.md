@@ -85,3 +85,8 @@
 - Re-audited the completed reproduction workspace after reactivation.
 - Re-ran `python3 validate.py --compare`; validation passed for reference scores, reproduced scores, train/test split scores, import separation, and method-key consistency.
 - Kept the milestone at `secondary_claims`: CaptainQA core results and secondary SpotterQA/Guess Who? claims are reproduced in the offline gym, while exact live-LM and full TextArena settings remain documented deviations.
+
+### [2026-05-17 00:40] - secondary_claims
+- Final verification re-ran `python3 validate.py --compare`; all checks passed.
+- Verified `scripts/download.sh` Hugging Face endpoints returned HTTP 200.
+- Kept the milestone at `secondary_claims`, with gym readiness marked partial because `eval/` still contains paper-method helper implementations even though scoring consumes checkpoint artifacts.

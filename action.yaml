@@ -2,4 +2,4 @@ action: done
 gpus: 0
 test: false
 milestone: secondary_claims
-notes: "Reactivation audit passed: validate.py --compare succeeds for final scores and train/test splits; keeping secondary_claims with documented live-LM/TextArena deviations."
+notes: "Final verification passed validation and URL checks; milestone remains secondary_claims. Gym readiness is partial because eval/ still contains paper-method helper code."
