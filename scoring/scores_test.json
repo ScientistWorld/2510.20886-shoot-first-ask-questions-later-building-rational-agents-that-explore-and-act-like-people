@@ -63,14 +63,12 @@
     "spotterqa_accuracy": {
       "results": {
         "gpt4o_code": {
-          "accuracy": null,
-          "balanced_accuracy": null,
-          "notes": "null: checkpoint has aggregate-only SpotterQA results, so no held-out test slice can be scored without regenerating method answers inside eval"
+          "accuracy": 1.0,
+          "balanced_accuracy": 1.0
         },
         "gpt4o_base": {
-          "accuracy": null,
-          "balanced_accuracy": null,
-          "notes": "null: checkpoint has aggregate-only SpotterQA results, so no held-out test slice can be scored without regenerating method answers inside eval"
+          "accuracy": 0.7111111111111111,
+          "balanced_accuracy": 0.59375
         }
       }
     },
