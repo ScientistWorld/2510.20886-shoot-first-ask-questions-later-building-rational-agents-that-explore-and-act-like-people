@@ -5,14 +5,15 @@
       "weight": 0.5,
       "primary_metric": "f1",
       "metrics": {
-        "f1": {"higher_is_better": true, "coefficient": 1.0},
-        "precision": {"higher_is_better": true, "coefficient": 0.3},
-        "recall": {"higher_is_better": true, "coefficient": 0.3},
-        "moves": {"higher_is_better": false, "coefficient": -0.1},
-        "questions": {"higher_is_better": false, "coefficient": -0.05},
-        "eig": {"higher_is_better": true, "coefficient": 0.5},
-        "redundant_qs": {"higher_is_better": false, "coefficient": -0.5},
-        "win_rate": {"higher_is_better": true, "coefficient": 0.3}
+        "f1": {"higher_is_better": true, "coefficient": 1.0, "description": "Primary board-cell detection quality after the Captain's moves."},
+        "precision": {"higher_is_better": true, "coefficient": 0.3, "description": "Rewards finding ship cells without excessive false positives."},
+        "recall": {"higher_is_better": true, "coefficient": 0.3, "description": "Rewards recovering the full hidden ship layout."},
+        "moves": {"higher_is_better": false, "coefficient": -0.1, "description": "Penalizes methods that achieve quality only by spending more attack moves."},
+        "questions": {"higher_is_better": false, "coefficient": -0.05, "description": "Penalizes methods that spend more yes/no questions for the same outcome."},
+        "eig": {"higher_is_better": true, "coefficient": 0.5, "description": "Measures whether asked questions are expected to reduce hidden-state uncertainty."},
+        "redundant_qs": {"higher_is_better": false, "coefficient": -0.5, "description": "Penalizes repeated or low-novelty questions that can game question count without adding information."},
+        "win_rate": {"higher_is_better": true, "coefficient": 0.3, "description": "Pairwise within-board comparison that rewards methods beating alternatives under identical boards and seeds."},
+        "solved": {"higher_is_better": true, "coefficient": 0.4, "description": "Measures complete-game success rather than only partial board overlap."}
       },
       "results": {
         "human": {
@@ -102,7 +103,8 @@
       "weight": 0.3,
       "primary_metric": "accuracy",
       "metrics": {
-        "accuracy": {"higher_is_better": true, "coefficient": 1.0}
+        "accuracy": {"higher_is_better": true, "coefficient": 1.0, "description": "Primary yes/no answer correctness on board-grounded SpotterQA questions."},
+        "balanced_accuracy": {"higher_is_better": true, "coefficient": 0.4, "description": "Catches shortcuts that exploit yes/no label imbalance rather than parsing the board question."}
       },
       "results": {
         "human": {
@@ -140,8 +142,10 @@
       "weight": 0.2,
       "primary_metric": "success_rate",
       "metrics": {
-        "success_rate": {"higher_is_better": true, "coefficient": 1.0},
-        "eig": {"higher_is_better": true, "coefficient": 0.3}
+        "success_rate": {"higher_is_better": true, "coefficient": 1.0, "description": "Primary final hidden-person identification success."},
+        "eig": {"higher_is_better": true, "coefficient": 0.3, "description": "Measures information gain from selected yes/no questions."},
+        "redundant_qs": {"higher_is_better": false, "coefficient": -0.4, "description": "Penalizes repeated or uninformative Guess Who? questions."},
+        "questions": {"higher_is_better": false, "coefficient": -0.1, "description": "Penalizes methods that need more questions for the same identification success."}
       },
       "results": {
         "llama4scout_lm": {

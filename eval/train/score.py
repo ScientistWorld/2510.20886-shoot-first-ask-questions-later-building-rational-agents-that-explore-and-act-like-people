@@ -17,6 +17,7 @@ AGGREGATE_METRICS = (
     "questions",
     "eig",
     "redundant_qs",
+    "solved",
 )
 LEGACY_SPOTTER_METHOD_NAMES = {
     "heuristic": "gpt4o_base",
@@ -138,9 +139,25 @@ def aggregate_guesswho(input_path: Path) -> dict:
         strategy: {
             "success_rate": mean(float(item["success"]) for item in items),
             "eig": mean(float(item["eig"]) for item in items),
+            "redundant_qs": mean(float(item["redundant_qs"]) for item in items),
+            "questions": mean(float(item["questions"]) for item in items),
         }
         for strategy, items in grouped.items()
     }
+
+
+def _as_bool_label(value: object) -> bool | None:
+    if isinstance(value, bool):
+        return value
+    if isinstance(value, (int, float)):
+        return bool(value)
+    if isinstance(value, str):
+        normalised = value.strip().lower()
+        if normalised in {"true", "yes", "y", "1", "hit", "present"}:
+            return True
+        if normalised in {"false", "no", "n", "0", "miss", "absent"}:
+            return False
+    return None
 
 
 def _aggregate_spotter_predictions(predictions: list[dict], boards: set[str]) -> dict:
@@ -160,43 +177,33 @@ def _aggregate_spotter_predictions(predictions: list[dict], boards: set[str]) ->
     results = {}
     for strategy, items in grouped.items():
         correct = 0
+        class_correct = {True: 0, False: 0}
+        class_total = {True: 0, False: 0}
         for item in items:
             if "correct" in item:
-                correct += int(bool(item["correct"]))
+                item_correct = bool(item["correct"])
             else:
-                correct += int(item["predicted"] == item["true_answer"])
+                item_correct = item["predicted"] == item["true_answer"]
+            correct += int(item_correct)
+
+            label = _as_bool_label(item.get("true_answer"))
+            if label is not None:
+                class_total[label] += 1
+                class_correct[label] += int(item_correct)
+
         method_name = LEGACY_SPOTTER_METHOD_NAMES.get(strategy, strategy)
-        results[method_name] = {"accuracy": correct / len(items)}
-    return results
-
-
-def _aggregate_legacy_spotter(payload: dict, boards: set[str]) -> dict:
-    from eval.run_spotterqa import generate_spotterqa_examples, heuristic_answer, oracle_answer
-    import numpy as np
-
-    n_boards = int(payload.get("n_boards", 18))
-    examples = generate_spotterqa_examples(n_boards=n_boards)
-    sliced = [example for example in examples if example["board_id"] in boards]
-    if not sliced:
-        raise ValueError(f"No SpotterQA examples matched train boards: {sorted(boards)}")
-
-    available_strategies = {row.get("strategy") for row in payload.get("results", []) if isinstance(row, dict)}
-    strategy_fns = {
-        "gpt4o_code": oracle_answer,
-        "gpt4o_base": heuristic_answer,
-    }
-    results = {}
-    for method_name, strategy_fn in strategy_fns.items():
-        legacy_name = "oracle" if method_name == "gpt4o_code" else "heuristic"
-        if available_strategies and legacy_name not in available_strategies:
-            continue
-        correct = 0
-        for item in sliced:
-            full_board = np.asarray(item["full_board"])
-            partial_board = np.asarray(item["partial_board"])
-            predicted = strategy_fn(full_board, partial_board, item["question"])
-            correct += int(predicted == item["true_answer"])
-        results[method_name] = {"accuracy": correct / len(sliced)}
+        if not all(class_total.values()):
+            raise ValueError(
+                f"SpotterQA train predictions for {strategy!r} must include true_answer "
+                "labels with both yes and no examples so balanced_accuracy is scored."
+            )
+        metrics = {
+            "accuracy": correct / len(items),
+            "balanced_accuracy": mean(
+                class_correct[label] / class_total[label] for label in (True, False)
+            ),
+        }
+        results[method_name] = metrics
     return results
 
 
@@ -207,13 +214,19 @@ def aggregate_spotterqa(input_path: Path) -> dict:
     predictions = payload.get("predictions")
     if isinstance(predictions, list) and predictions and isinstance(predictions[0], dict):
         return _aggregate_spotter_predictions(predictions, TRAIN_BOARDS)
-    return _aggregate_legacy_spotter(payload, TRAIN_BOARDS)
+
+    raise ValueError(
+        "SpotterQA split scoring requires per-example method predictions with board_id, "
+        "strategy, predicted/true_answer or correct. Aggregate-only results cannot be "
+        "split without regenerating answers inside eval."
+    )
 
 
 def main() -> None:
     args = parse_args()
     checkpoints_dir = Path(args.checkpoints_dir)
     scores = {
+        "_slice": "train",
         "experiments": {
             "captainqa_overall": {
                 "results": aggregate_captainqa(checkpoints_dir / "captainqa_results.json"),
