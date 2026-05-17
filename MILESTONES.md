@@ -102,3 +102,8 @@
 - Moved the inactive local Guess Who? Bayes-QM runner into `method/` as well; `eval/score_guesswho.py` remains an artifact-only scorer.
 - Added top-level SpotterQA `balanced_accuracy` scoring to match the declared reference metric.
 - Removed the simplified no-LM `bayes_m` diagnostic from fresh default runs because it is not the paper's LM-inherited Bayes-M ablation.
+
+### [2026-05-17 02:05] - secondary_claims
+- Final verification found and fixed remaining SpotterQA method leakage in `eval/` by moving the answerer comparison runner into `method/` and keeping only data generation/scoring utilities under `eval/`.
+- Updated SpotterQA scorers to require per-example method predictions for `balanced_accuracy` instead of replaying method strategies inside the evaluator.
+- Removed tracked scheduler job artifacts from git and prepared a CPU smoke job to regenerate the refreshed SpotterQA artifact and active scores inside the container.

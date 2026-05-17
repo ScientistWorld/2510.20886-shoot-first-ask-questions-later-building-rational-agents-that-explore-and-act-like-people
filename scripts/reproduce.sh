@@ -1,7 +1,7 @@
 #!/bin/bash
 # End-to-end reproduction for the offline Battleship evaluation path.
-# Runs both CaptainQA (Bayesian strategies) and SpotterQA (code generation)
-# using the eval/ module which separates problem definition from the method.
+# Runs CaptainQA and SpotterQA method artifact generation, then scores outputs
+# through the method-agnostic eval/ scorers.
 
 set -euo pipefail
 cd /home/user
@@ -27,7 +27,7 @@ python3 method/run_captainqa.py \
 echo ""
 echo "=== Running SpotterQA experiments ==="
 # Run SpotterQA to demonstrate code-generation improvement
-python3 eval/run_spotterqa.py
+python3 method/run_spotterqa.py
 
 echo ""
 echo "=== Scoring and validating results ==="

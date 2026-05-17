@@ -205,52 +205,10 @@ def _aggregate_spotter_predictions(predictions: list[dict], boards: set[str]) ->
 
 
 def _aggregate_legacy_spotter(payload: dict, boards: set[str]) -> dict:
-    """Backfill split scores for legacy aggregate-only SpotterQA artifacts."""
-    from eval.run_spotterqa import (
-        generate_spotterqa_examples,
-        heuristic_answer,
-        oracle_answer,
+    raise ValueError(
+        "SpotterQA split scoring requires per-example method predictions. "
+        "Re-run method/run_spotterqa.py to refresh legacy aggregate-only artifacts."
     )
-
-    strategy_fns = {
-        "heuristic": heuristic_answer,
-        "oracle": oracle_answer,
-    }
-    aggregate_results = payload.get("results")
-    if not isinstance(aggregate_results, list) or not aggregate_results:
-        raise ValueError("SpotterQA legacy artifact is missing aggregate 'results'")
-
-    n_boards = int(payload.get("n_boards", 18))
-    examples = [
-        item for item in generate_spotterqa_examples(n_boards=n_boards)
-        if str(item.get("board_id")) in boards
-    ]
-    if not examples:
-        raise ValueError(f"No SpotterQA examples matched test boards: {sorted(boards)}")
-
-    predictions = []
-    import numpy as np
-
-    for result in aggregate_results:
-        strategy = result.get("strategy")
-        if strategy not in strategy_fns:
-            raise ValueError(
-                f"Cannot split legacy SpotterQA strategy {strategy!r}; "
-                "expected one of heuristic/oracle or per-example predictions."
-            )
-        answer_fn = strategy_fns[strategy]
-        for example in examples:
-            full_board = np.array(example["full_board"])
-            partial_board = np.array(example["partial_board"])
-            predicted = answer_fn(full_board, partial_board, example["question"])
-            predictions.append({
-                "board_id": example["board_id"],
-                "strategy": strategy,
-                "true_answer": int(example["true_answer"]),
-                "predicted": int(predicted),
-            })
-
-    return _aggregate_spotter_predictions(predictions, boards)
 
 
 def aggregate_spotterqa(input_path: Path) -> dict:

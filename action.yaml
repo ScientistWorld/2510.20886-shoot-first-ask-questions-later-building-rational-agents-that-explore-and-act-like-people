@@ -2,4 +2,4 @@ action: submit
 gpus: 0
 test: true
 milestone: secondary_claims
-notes: "CPU smoke: rerun standard reproduction after moving method code out of eval, omitting simplified Bayes-M default, and adding SpotterQA balanced_accuracy."
+notes: "CPU smoke after final verification cleanup: regenerate SpotterQA per-example artifacts, top-level balanced_accuracy scores, and train/test scores via scripts/run.sh."

@@ -1,19 +1,5 @@
 #!/usr/bin/env python3
-"""
-SpotterQA evaluation: demonstrate code-generation improves question answering.
-
-The paper shows that code-based answering (translating questions to Python and
-executing) improves spotter accuracy by ~14.7pp over direct answering.
-
-Since BATTLESHIPQA dataset is not publicly released, we generate synthetic
-questions and compare two answering methods:
-- Oracle (ground truth): always compute the correct answer using the question function
-- Heuristic (approximation): answer based on simple board statistics without
-  deep logical analysis. This simulates a non-code-using spotter.
-
-The code method beats the heuristic because it implements the exact logical
-computation the question demands, rather than approximating with simple heuristics.
-"""
+"""Run the paper-style SpotterQA answerer comparison and write raw artifacts."""
 from __future__ import annotations
 
 import json
@@ -25,8 +11,8 @@ from typing import List, Dict, Any
 
 sys.path.insert(0, str(Path(__file__).parent.parent))
 
-from eval.battleship import BoardGenerator, HIDDEN, WATER
 from eval.questions import QUESTION_BANK
+from eval.spotterqa_data import generate_spotterqa_examples
 
 
 # Constants matching the board format
@@ -138,50 +124,11 @@ def heuristic_answer(full_board: np.ndarray, partial_board: np.ndarray, question
     return 1 if full_board.any() else 0
 
 
-def generate_spotterqa_examples(n_boards: int = 18) -> List[dict]:
-    """Generate synthetic SpotterQA examples with board progress for stateful questions."""
-    examples = []
-
-    for board_seed in range(1, n_boards + 1):
-        board = BoardGenerator.generate(seed=board_seed * 1000 + 42)
-        full_board = board.get_full_board()
-
-        # Sample 5 questions per board
-        candidates = list(range(len(QUESTION_BANK)))
-        rng = np.random.RandomState(board_seed * 12345)
-        selected = rng.choice(candidates, 5, replace=False)
-
-        for q_idx in selected:
-            q_template = QUESTION_BANK[q_idx]
-
-            # Sample a partial board state (some tiles revealed)
-            # Use different reveal patterns for variety
-            reveal_mask = rng.choice(64, size=8 + board_seed % 16, replace=False)
-            partial_board = np.full_like(full_board, HIDDEN_VAL)
-            for idx in reveal_mask:
-                r, c = idx // 8, idx % 8
-                partial_board[r, c] = full_board[r, c]
-
-            try:
-                true_answer = int(q_template.fn(full_board, partial_board))
-            except Exception:
-                continue
-
-            examples.append({
-                "board_id": f"B{board_seed:02d}",
-                "question": q_template.text,
-                "true_answer": true_answer,
-                "full_board": full_board.tolist(),
-                "partial_board": partial_board.tolist(),
-            })
-
-    return examples
-
-
 def evaluate_strategy(strategy_fn, examples: List[dict], strategy_name: str) -> Dict[str, Any]:
     """Evaluate a spotter strategy on examples."""
     correct = 0
     total = 0
+    predictions = []
 
     for ex in examples:
         full_board = np.array(ex["full_board"])
@@ -194,7 +141,16 @@ def evaluate_strategy(strategy_fn, examples: List[dict], strategy_name: str) -> 
             if pred == true_answer:
                 correct += 1
         except Exception:
-            pass
+            pred = 0
+
+        predictions.append({
+            "strategy": strategy_name,
+            "board_id": ex["board_id"],
+            "question": question,
+            "true_answer": int(true_answer),
+            "predicted": int(pred),
+            "correct": bool(int(pred) == int(true_answer)),
+        })
 
         total += 1
 
@@ -204,6 +160,7 @@ def evaluate_strategy(strategy_fn, examples: List[dict], strategy_name: str) -> 
         "accuracy": round(accuracy, 4),
         "correct": correct,
         "total": total,
+        "predictions": predictions,
     }
 
 
@@ -237,7 +194,12 @@ def main():
         "strategy": "spotterqa",
         "examples": len(examples),
         "n_boards": 18,
-        "results": results,
+        "results": [{k: v for k, v in result.items() if k != "predictions"} for result in results],
+        "predictions": [
+            prediction
+            for result in results
+            for prediction in result["predictions"]
+        ],
         "improvement_pp": round(improvement_pp, 2),
     }
 

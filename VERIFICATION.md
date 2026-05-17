@@ -2,32 +2,32 @@
 
 ## Initial Assessment
 
-The workspace started at `secondary_claims`. The claimed reproduction milestone remains justified after cleanup: the checked-in active scores cover the main CaptainQA result plus the SpotterQA secondary claim, and `python3 validate.py --compare` passes for reference scores, reproduced scores, split scores, import separation, shared-path checks, and train/test method-key consistency.
+The workspace started at `secondary_claims`. The milestone remains justified: the active benchmark covers the main CaptainQA claim plus the SpotterQA secondary claim, and the current method implements Bayesian hidden-state inference, information-valued questions, and action selection rather than a surrogate mapping.
 
-I reviewed folder structure, method-agnostic documentation, scoring coefficients, active score files, train/test artifacts, download portability, URL availability, and reusable evaluation scripts.
+I reviewed folder structure, method-agnostic documentation, scoring coefficients, active score files, train/test artifacts, download portability, URL availability, and reusable evaluation scripts. `python3 validate.py --compare` passes after the cleanup below.
 
 ## Issues Found
 
-- **Resolved: code-level method leakage in `eval/`.** The reliable offline CaptainQA runner, Bayesian particle filtering, Bayes captain classes, and inactive Guess Who? Bayes-QM runner now live under `method/`. `eval/` retains board/question definitions, SpotterQA example generation, and artifact scorers.
-- **Resolved: misleading active Bayes-M default.** Fresh default runs omit the no-LM `bayes_m` diagnostic because it uses template questions instead of the paper's LM-inherited question and decision policies. Bayes-QM and Bayes-QMD remain the active offline method rows.
-- **Critical, fixed: invalid active Guess Who? scores.** The paper's Table 9 Guess Who? success rates were correctly transcribed, but the local fixed-roster substitute scores were too far from those values to pass consistency validation. I removed `guesswho_success` from active scoring rather than changing the paper reference or hardcoding better results.
-- **Minor: offline substitutes make the benchmark easier than the exact paper setup.** CaptainQA uses deterministic/oracle spotter answers and template-style questions. These deviations are documented in `PROGRESS.md` and are reflected in unusually strong reproduced CaptainQA scores.
-- **Minor: existing worktree noise outside the reproduction files.** `README.md`, `manifest.json`, and deleted `trajectory/*.jsonl` are dirty from outside this verification pass. I did not modify or revert them.
+- **Critical, fixed: SpotterQA method leakage in `eval/`.** `eval/run_spotterqa.py` contained answerer strategies and method-framed comments, and `scripts/reproduce.sh` used it to create method outputs. This compromised strict from-scratch separation.
+- **Critical, fixed: stale SpotterQA artifact schema.** The scorer now declares `balanced_accuracy`, but the checked-in SpotterQA raw artifact is aggregate-only. A refreshed method run is required so the raw artifact contains per-example predictions.
+- **Minor, fixed: tracked scheduler artifacts.** Historical `jobs/` files were tracked despite being ignored, which polluted fresh clones with run logs and transient outputs.
+- **Minor limitation: offline substitutes are easier than the exact paper setup.** CaptainQA uses deterministic/oracle answer access in the reliable offline path, and SpotterQA uses generated board-question examples because the full BATTLESHIPQA dataset is not available here. These deviations are documented in `PROGRESS.md`.
 
 ## Fixes Applied
 
-- Verified `scripts/download.sh` Hugging Face API URLs with `curl -I -L --max-time 15`; both model metadata endpoints returned HTTP 200.
-- Re-ran `python3 validate.py --compare`; all validation checks passed.
-- Updated this verification report to avoid the previous overstatement that the workspace is fully clean for strict from-scratch use.
-- Removed Guess Who? from `scores.json`, `scores_train.json`, `scores_test.json`, `scripts/evaluate.sh`, `scripts/reproduce.sh`, and the split scorers so future validation runs do not reintroduce paper-inconsistent active scores.
-
-The previous committed scoring cleanup remains in place: Guess Who? uses `success_rate` as the primary metric in `reference.json`, and CaptainQA no longer declares the non-paper `solved` metric. This pass additionally removed the paper-inconsistent local Guess Who? substitute from active score generation.
+- Moved the SpotterQA runnable answerer comparison into `method/run_spotterqa.py`.
+- Added `eval/spotterqa_data.py` for method-agnostic board-question example generation.
+- Reduced `eval/spotter.py` to the base answerer interface and ground-truth answer oracle used by the task engine.
+- Updated SpotterQA scorers to require per-example method predictions before computing `balanced_accuracy`, rather than replaying method strategies inside `eval/`.
+- Updated `scripts/reproduce.sh` to generate SpotterQA artifacts via `method/run_spotterqa.py`.
+- Removed tracked `jobs/` artifacts from git and removed unused `examples/` files.
+- Verified Hugging Face metadata URLs in `scripts/download.sh`; both returned HTTP 200.
 
 ## Final Judgment
 
-The workspace is usable as a research gym in improve mode and as a partially clean from-scratch benchmark. The active scoring files and scripts are valid for CaptainQA and SpotterQA, and future agents can evaluate methods by producing the expected checkpoint artifacts. The main caveat is separation quality: method-agnostic markdown is clean, but `eval/` still contains method implementation code and should be refactored in a future hardening pass if strict from-scratch secrecy is required.
+The workspace is structurally ready after the cleanup, but the refreshed SpotterQA artifact and top-level `scores.json` need to be regenerated in the container because the login-node Python lacks NumPy. I am submitting a CPU smoke job for the canonical reproduction script before marking the verification done.
 
 - Milestone: secondary_claims
-- Ready for gym use: partial
+- Ready for gym use: partial pending CPU smoke regeneration
 - Confidence: medium
-- Key limitation: `eval/` contains paper-method implementation helpers, and Guess Who? is not an active scored target because the local substitute was not paper-consistent.
+- Key limitation: offline/generated task resources make the reproduction easier than the full live-LM paper setup.
