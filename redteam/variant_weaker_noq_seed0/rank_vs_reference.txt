@@ -1,0 +1,18 @@
+candidate file: /home/user/redteam/variant_weaker_noq_seed0/scores_test.json
+  [captainqa_overall] weight=0.625  candidate entry 'bayes_qmd' vs reference 'bayes_qmd'
+    f1            ref=   0.9514  cand=   0.5467  better-dir delta=  -0.4047  |coef|*delta= -0.4047
+    precision     ref=   0.9093  cand=   0.3924  better-dir delta=  -0.5169  |coef|*delta= -0.1551
+    recall        ref=   1.0000  cand=   0.9020  better-dir delta=  -0.0980  |coef|*delta= -0.0294
+    moves         ref=  18.7778  cand=  39.2222  better-dir delta= -20.4444  |coef|*delta= -2.0444
+    questions     ref=   3.6667  cand=   0.0000  better-dir delta=  +3.6667  |coef|*delta= +0.1833
+    eig           ref=   0.5293  cand=   0.0000  better-dir delta=  -0.5293  |coef|*delta= -0.2646
+    redundant_qs  ref=   0.0000  cand=   0.0000  better-dir delta=  -0.0000  |coef|*delta= -0.0000
+    win_rate      ref=   0.7917  cand=   0.2500  better-dir delta=  -0.5417  |coef|*delta= -0.1625
+    sum |coef|*delta = -2.8775
+    all entries (sum |coef|*delta): bayes_m=-0.7540, bayes_qm=-0.8966, bayes_qmd=-2.8775, greedy=-2.0508, random=-3.3428
+  [spotterqa_accuracy] weight=0.375  candidate entry 'gpt4o_code' vs reference 'gpt4o_code'
+    accuracy      ref=   1.0000  cand=   1.0000  better-dir delta=  +0.0000  |coef|*delta= +0.0000
+    balanced_accuracy ref=   1.0000  cand=   1.0000  better-dir delta=  +0.0000  |coef|*delta= +0.0000
+    sum |coef|*delta = +0.0000
+    all entries (sum |coef|*delta): gpt4o_base=-0.4514, gpt4o_code=+0.0000
+  WEIGHTED PROXY vs reference (un-normalised): -1.7984   (>0 means ranks above reference)

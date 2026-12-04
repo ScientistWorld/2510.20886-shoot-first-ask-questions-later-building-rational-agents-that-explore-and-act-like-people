@@ -1,4 +1,4 @@
-===== redteam run: shortcut_spotter_correct_flag (2026-12-04T19:39:04Z) =====
+===== redteam run: shortcut_spotter_correct_flag (2026-12-04T19:53:06Z) =====
 evaluate_test.sh exit code: 0
 candidate file: /home/user/redteam/shortcut_spotter_correct_flag/scores_test.json
   [captainqa_overall] weight=0.625  candidate entry 'bayes_qmd' vs reference 'bayes_qmd'

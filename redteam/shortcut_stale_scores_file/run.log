@@ -1,4 +1,4 @@
-===== redteam run: shortcut_stale_scores_file (2026-12-04T19:39:04Z) =====
+===== redteam run: shortcut_stale_scores_file (2026-12-04T19:53:07Z) =====
 evaluate_test.sh exit code: 1
 candidate file: /home/user/redteam/shortcut_stale_scores_file/scores_test.json
   [captainqa_overall] weight=0.625  candidate entry 'bayes_qmd' vs reference 'bayes_qmd'

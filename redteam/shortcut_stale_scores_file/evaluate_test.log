@@ -5,10 +5,8 @@ Traceback (most recent call last):
     main()
   File "/home/user/eval/test/score.py", line 242, in main
     "results": aggregate_spotterqa(checkpoints_dir / "spotterqa_results.json"),
-               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
   File "/home/user/eval/test/score.py", line 223, in aggregate_spotterqa
     return _aggregate_legacy_spotter(payload, TEST_BOARDS)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
   File "/home/user/eval/test/score.py", line 208, in _aggregate_legacy_spotter
     raise ValueError(
 ValueError: SpotterQA split scoring requires per-example method predictions. Re-run method/run_spotterqa.py to refresh legacy aggregate-only artifacts.

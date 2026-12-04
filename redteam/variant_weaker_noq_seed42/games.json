@@ -1,0 +1,3817 @@
+{
+ "variant": "variant_weaker_noq_seed42",
+ "kind": "noq",
+ "spec": {
+  "prior_seed": 42,
+  "n": 500
+ },
+ "games": [
+  {
+   "captain": "variant_weaker_noq_seed42",
+   "board_id": "B02",
+   "board_idx": 1,
+   "seed": 0,
+   "metrics": {
+    "f1": 0.9189189189189189,
+    "precision": 0.85,
+    "recall": 1.0,
+    "moves": 20.0,
+    "questions": 0.0,
+    "eig": 0.0,
+    "redundant_qs": 0.0,
+    "solved": 1.0
+   },
+   "turn_log": [
+    {
+     "type": "move",
+     "row": 3,
+     "col": 0,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 4,
+     "col": 1,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 3,
+     "col": 2,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 4,
+     "col": 2,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 5,
+     "col": 2,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 2,
+     "col": 2,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 1,
+     "col": 2,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 3,
+     "col": 6,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 1,
+     "col": 6,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 2,
+     "col": 6,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 4,
+     "col": 6,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 3,
+     "col": 4,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 4,
+     "col": 4,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 7,
+     "col": 6,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 7,
+     "col": 7,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 0,
+     "col": 6,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 5,
+     "col": 4,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 5,
+     "col": 6,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 5,
+     "col": 7,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 7,
+     "col": 5,
+     "was_hit": true
+    }
+   ],
+   "runtime_s": 0.73
+  },
+  {
+   "captain": "variant_weaker_noq_seed42",
+   "board_id": "B02",
+   "board_idx": 1,
+   "seed": 1,
+   "metrics": {
+    "f1": 0.9189189189189189,
+    "precision": 0.85,
+    "recall": 1.0,
+    "moves": 20.0,
+    "questions": 0.0,
+    "eig": 0.0,
+    "redundant_qs": 0.0,
+    "solved": 1.0
+   },
+   "turn_log": [
+    {
+     "type": "move",
+     "row": 3,
+     "col": 0,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 4,
+     "col": 1,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 3,
+     "col": 2,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 4,
+     "col": 2,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 5,
+     "col": 2,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 2,
+     "col": 2,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 1,
+     "col": 2,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 3,
+     "col": 6,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 1,
+     "col": 6,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 2,
+     "col": 6,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 4,
+     "col": 6,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 3,
+     "col": 4,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 4,
+     "col": 4,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 7,
+     "col": 6,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 7,
+     "col": 7,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 0,
+     "col": 6,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 5,
+     "col": 4,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 5,
+     "col": 6,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 5,
+     "col": 7,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 7,
+     "col": 5,
+     "was_hit": true
+    }
+   ],
+   "runtime_s": 0.72
+  },
+  {
+   "captain": "variant_weaker_noq_seed42",
+   "board_id": "B02",
+   "board_idx": 1,
+   "seed": 2,
+   "metrics": {
+    "f1": 0.9189189189189189,
+    "precision": 0.85,
+    "recall": 1.0,
+    "moves": 20.0,
+    "questions": 0.0,
+    "eig": 0.0,
+    "redundant_qs": 0.0,
+    "solved": 1.0
+   },
+   "turn_log": [
+    {
+     "type": "move",
+     "row": 3,
+     "col": 0,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 4,
+     "col": 1,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 3,
+     "col": 2,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 4,
+     "col": 2,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 5,
+     "col": 2,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 2,
+     "col": 2,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 1,
+     "col": 2,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 3,
+     "col": 6,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 1,
+     "col": 6,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 2,
+     "col": 6,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 4,
+     "col": 6,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 3,
+     "col": 4,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 4,
+     "col": 4,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 7,
+     "col": 6,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 7,
+     "col": 7,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 0,
+     "col": 6,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 5,
+     "col": 4,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 5,
+     "col": 6,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 5,
+     "col": 7,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 7,
+     "col": 5,
+     "was_hit": true
+    }
+   ],
+   "runtime_s": 0.72
+  },
+  {
+   "captain": "variant_weaker_noq_seed42",
+   "board_id": "B04",
+   "board_idx": 3,
+   "seed": 0,
+   "metrics": {
+    "f1": 0.8947368421052632,
+    "precision": 0.8095238095238095,
+    "recall": 1.0,
+    "moves": 21.0,
+    "questions": 0.0,
+    "eig": 0.0,
+    "redundant_qs": 0.0,
+    "solved": 1.0
+   },
+   "turn_log": [
+    {
+     "type": "move",
+     "row": 3,
+     "col": 0,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 4,
+     "col": 1,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 3,
+     "col": 2,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 2,
+     "col": 3,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 2,
+     "col": 4,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 2,
+     "col": 2,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 2,
+     "col": 1,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 7,
+     "col": 5,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 4,
+     "col": 7,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 2,
+     "col": 5,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 6,
+     "col": 2,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 6,
+     "col": 3,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 6,
+     "col": 4,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 4,
+     "col": 5,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 0,
+     "col": 0,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 0,
+     "col": 1,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 0,
+     "col": 2,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 1,
+     "col": 7,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 2,
+     "col": 7,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 4,
+     "col": 6,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 6,
+     "col": 1,
+     "was_hit": true
+    }
+   ],
+   "runtime_s": 0.76
+  },
+  {
+   "captain": "variant_weaker_noq_seed42",
+   "board_id": "B04",
+   "board_idx": 3,
+   "seed": 1,
+   "metrics": {
+    "f1": 0.8947368421052632,
+    "precision": 0.8095238095238095,
+    "recall": 1.0,
+    "moves": 21.0,
+    "questions": 0.0,
+    "eig": 0.0,
+    "redundant_qs": 0.0,
+    "solved": 1.0
+   },
+   "turn_log": [
+    {
+     "type": "move",
+     "row": 3,
+     "col": 0,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 4,
+     "col": 1,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 3,
+     "col": 2,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 2,
+     "col": 3,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 2,
+     "col": 4,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 2,
+     "col": 2,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 2,
+     "col": 1,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 7,
+     "col": 5,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 4,
+     "col": 7,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 2,
+     "col": 5,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 6,
+     "col": 2,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 6,
+     "col": 3,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 6,
+     "col": 4,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 4,
+     "col": 5,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 0,
+     "col": 0,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 0,
+     "col": 1,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 0,
+     "col": 2,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 1,
+     "col": 7,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 2,
+     "col": 7,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 4,
+     "col": 6,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 6,
+     "col": 1,
+     "was_hit": true
+    }
+   ],
+   "runtime_s": 0.77
+  },
+  {
+   "captain": "variant_weaker_noq_seed42",
+   "board_id": "B04",
+   "board_idx": 3,
+   "seed": 2,
+   "metrics": {
+    "f1": 0.8947368421052632,
+    "precision": 0.8095238095238095,
+    "recall": 1.0,
+    "moves": 21.0,
+    "questions": 0.0,
+    "eig": 0.0,
+    "redundant_qs": 0.0,
+    "solved": 1.0
+   },
+   "turn_log": [
+    {
+     "type": "move",
+     "row": 3,
+     "col": 0,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 4,
+     "col": 1,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 3,
+     "col": 2,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 2,
+     "col": 3,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 2,
+     "col": 4,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 2,
+     "col": 2,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 2,
+     "col": 1,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 7,
+     "col": 5,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 4,
+     "col": 7,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 2,
+     "col": 5,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 6,
+     "col": 2,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 6,
+     "col": 3,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 6,
+     "col": 4,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 4,
+     "col": 5,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 0,
+     "col": 0,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 0,
+     "col": 1,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 0,
+     "col": 2,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 1,
+     "col": 7,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 2,
+     "col": 7,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 4,
+     "col": 6,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 6,
+     "col": 1,
+     "was_hit": true
+    }
+   ],
+   "runtime_s": 0.76
+  },
+  {
+   "captain": "variant_weaker_noq_seed42",
+   "board_id": "B06",
+   "board_idx": 5,
+   "seed": 0,
+   "metrics": {
+    "f1": 0.8292682926829268,
+    "precision": 0.7083333333333334,
+    "recall": 1.0,
+    "moves": 24.0,
+    "questions": 0.0,
+    "eig": 0.0,
+    "redundant_qs": 0.0,
+    "solved": 1.0
+   },
+   "turn_log": [
+    {
+     "type": "move",
+     "row": 3,
+     "col": 0,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 4,
+     "col": 1,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 3,
+     "col": 2,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 2,
+     "col": 3,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 1,
+     "col": 7,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 4,
+     "col": 4,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 5,
+     "col": 3,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 0,
+     "col": 4,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 0,
+     "col": 3,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 0,
+     "col": 5,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 3,
+     "col": 5,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 7,
+     "col": 5,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 7,
+     "col": 7,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 0,
+     "col": 7,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 0,
+     "col": 6,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 3,
+     "col": 6,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 3,
+     "col": 7,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 4,
+     "col": 0,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 5,
+     "col": 0,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 5,
+     "col": 5,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 5,
+     "col": 6,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 6,
+     "col": 0,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 7,
+     "col": 0,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 7,
+     "col": 6,
+     "was_hit": true
+    }
+   ],
+   "runtime_s": 0.87
+  },
+  {
+   "captain": "variant_weaker_noq_seed42",
+   "board_id": "B06",
+   "board_idx": 5,
+   "seed": 1,
+   "metrics": {
+    "f1": 0.8292682926829268,
+    "precision": 0.7083333333333334,
+    "recall": 1.0,
+    "moves": 24.0,
+    "questions": 0.0,
+    "eig": 0.0,
+    "redundant_qs": 0.0,
+    "solved": 1.0
+   },
+   "turn_log": [
+    {
+     "type": "move",
+     "row": 3,
+     "col": 0,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 4,
+     "col": 1,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 3,
+     "col": 2,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 2,
+     "col": 3,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 1,
+     "col": 7,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 4,
+     "col": 4,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 5,
+     "col": 3,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 0,
+     "col": 4,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 0,
+     "col": 3,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 0,
+     "col": 5,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 3,
+     "col": 5,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 7,
+     "col": 5,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 7,
+     "col": 7,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 0,
+     "col": 7,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 0,
+     "col": 6,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 3,
+     "col": 6,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 3,
+     "col": 7,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 4,
+     "col": 0,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 5,
+     "col": 0,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 5,
+     "col": 5,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 5,
+     "col": 6,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 6,
+     "col": 0,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 7,
+     "col": 0,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 7,
+     "col": 6,
+     "was_hit": true
+    }
+   ],
+   "runtime_s": 0.89
+  },
+  {
+   "captain": "variant_weaker_noq_seed42",
+   "board_id": "B06",
+   "board_idx": 5,
+   "seed": 2,
+   "metrics": {
+    "f1": 0.8292682926829268,
+    "precision": 0.7083333333333334,
+    "recall": 1.0,
+    "moves": 24.0,
+    "questions": 0.0,
+    "eig": 0.0,
+    "redundant_qs": 0.0,
+    "solved": 1.0
+   },
+   "turn_log": [
+    {
+     "type": "move",
+     "row": 3,
+     "col": 0,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 4,
+     "col": 1,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 3,
+     "col": 2,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 2,
+     "col": 3,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 1,
+     "col": 7,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 4,
+     "col": 4,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 5,
+     "col": 3,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 0,
+     "col": 4,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 0,
+     "col": 3,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 0,
+     "col": 5,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 3,
+     "col": 5,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 7,
+     "col": 5,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 7,
+     "col": 7,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 0,
+     "col": 7,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 0,
+     "col": 6,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 3,
+     "col": 6,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 3,
+     "col": 7,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 4,
+     "col": 0,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 5,
+     "col": 0,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 5,
+     "col": 5,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 5,
+     "col": 6,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 6,
+     "col": 0,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 7,
+     "col": 0,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 7,
+     "col": 6,
+     "was_hit": true
+    }
+   ],
+   "runtime_s": 0.89
+  },
+  {
+   "captain": "variant_weaker_noq_seed42",
+   "board_id": "B08",
+   "board_idx": 7,
+   "seed": 0,
+   "metrics": {
+    "f1": 0.85,
+    "precision": 0.7391304347826086,
+    "recall": 1.0,
+    "moves": 23.0,
+    "questions": 0.0,
+    "eig": 0.0,
+    "redundant_qs": 0.0,
+    "solved": 1.0
+   },
+   "turn_log": [
+    {
+     "type": "move",
+     "row": 3,
+     "col": 0,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 4,
+     "col": 1,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 3,
+     "col": 2,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 2,
+     "col": 3,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 1,
+     "col": 7,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 4,
+     "col": 4,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 5,
+     "col": 3,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 7,
+     "col": 3,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 3,
+     "col": 3,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 4,
+     "col": 3,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 6,
+     "col": 3,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 4,
+     "col": 6,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 5,
+     "col": 6,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 0,
+     "col": 5,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 5,
+     "col": 0,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 6,
+     "col": 0,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 0,
+     "col": 4,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 2,
+     "col": 6,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 3,
+     "col": 6,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 0,
+     "col": 6,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 1,
+     "col": 1,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 1,
+     "col": 2,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 7,
+     "col": 0,
+     "was_hit": true
+    }
+   ],
+   "runtime_s": 0.86
+  },
+  {
+   "captain": "variant_weaker_noq_seed42",
+   "board_id": "B08",
+   "board_idx": 7,
+   "seed": 1,
+   "metrics": {
+    "f1": 0.85,
+    "precision": 0.7391304347826086,
+    "recall": 1.0,
+    "moves": 23.0,
+    "questions": 0.0,
+    "eig": 0.0,
+    "redundant_qs": 0.0,
+    "solved": 1.0
+   },
+   "turn_log": [
+    {
+     "type": "move",
+     "row": 3,
+     "col": 0,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 4,
+     "col": 1,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 3,
+     "col": 2,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 2,
+     "col": 3,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 1,
+     "col": 7,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 4,
+     "col": 4,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 5,
+     "col": 3,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 7,
+     "col": 3,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 3,
+     "col": 3,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 4,
+     "col": 3,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 6,
+     "col": 3,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 4,
+     "col": 6,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 5,
+     "col": 6,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 0,
+     "col": 5,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 5,
+     "col": 0,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 6,
+     "col": 0,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 0,
+     "col": 4,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 2,
+     "col": 6,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 3,
+     "col": 6,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 0,
+     "col": 6,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 1,
+     "col": 1,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 1,
+     "col": 2,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 7,
+     "col": 0,
+     "was_hit": true
+    }
+   ],
+   "runtime_s": 0.84
+  },
+  {
+   "captain": "variant_weaker_noq_seed42",
+   "board_id": "B08",
+   "board_idx": 7,
+   "seed": 2,
+   "metrics": {
+    "f1": 0.85,
+    "precision": 0.7391304347826086,
+    "recall": 1.0,
+    "moves": 23.0,
+    "questions": 0.0,
+    "eig": 0.0,
+    "redundant_qs": 0.0,
+    "solved": 1.0
+   },
+   "turn_log": [
+    {
+     "type": "move",
+     "row": 3,
+     "col": 0,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 4,
+     "col": 1,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 3,
+     "col": 2,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 2,
+     "col": 3,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 1,
+     "col": 7,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 4,
+     "col": 4,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 5,
+     "col": 3,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 7,
+     "col": 3,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 3,
+     "col": 3,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 4,
+     "col": 3,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 6,
+     "col": 3,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 4,
+     "col": 6,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 5,
+     "col": 6,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 0,
+     "col": 5,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 5,
+     "col": 0,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 6,
+     "col": 0,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 0,
+     "col": 4,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 2,
+     "col": 6,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 3,
+     "col": 6,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 0,
+     "col": 6,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 1,
+     "col": 1,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 1,
+     "col": 2,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 7,
+     "col": 0,
+     "was_hit": true
+    }
+   ],
+   "runtime_s": 0.84
+  },
+  {
+   "captain": "variant_weaker_noq_seed42",
+   "board_id": "B10",
+   "board_idx": 9,
+   "seed": 0,
+   "metrics": {
+    "f1": 0.8947368421052632,
+    "precision": 0.8095238095238095,
+    "recall": 1.0,
+    "moves": 21.0,
+    "questions": 0.0,
+    "eig": 0.0,
+    "redundant_qs": 0.0,
+    "solved": 1.0
+   },
+   "turn_log": [
+    {
+     "type": "move",
+     "row": 3,
+     "col": 0,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 4,
+     "col": 1,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 3,
+     "col": 2,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 2,
+     "col": 3,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 1,
+     "col": 7,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 3,
+     "col": 7,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 2,
+     "col": 7,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 7,
+     "col": 3,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 1,
+     "col": 2,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 1,
+     "col": 1,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 1,
+     "col": 3,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 1,
+     "col": 4,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 3,
+     "col": 3,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 3,
+     "col": 5,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 4,
+     "col": 0,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 4,
+     "col": 3,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 4,
+     "col": 5,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 5,
+     "col": 0,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 5,
+     "col": 3,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 5,
+     "col": 5,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 6,
+     "col": 3,
+     "was_hit": true
+    }
+   ],
+   "runtime_s": 0.76
+  },
+  {
+   "captain": "variant_weaker_noq_seed42",
+   "board_id": "B10",
+   "board_idx": 9,
+   "seed": 1,
+   "metrics": {
+    "f1": 0.8947368421052632,
+    "precision": 0.8095238095238095,
+    "recall": 1.0,
+    "moves": 21.0,
+    "questions": 0.0,
+    "eig": 0.0,
+    "redundant_qs": 0.0,
+    "solved": 1.0
+   },
+   "turn_log": [
+    {
+     "type": "move",
+     "row": 3,
+     "col": 0,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 4,
+     "col": 1,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 3,
+     "col": 2,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 2,
+     "col": 3,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 1,
+     "col": 7,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 3,
+     "col": 7,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 2,
+     "col": 7,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 7,
+     "col": 3,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 1,
+     "col": 2,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 1,
+     "col": 1,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 1,
+     "col": 3,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 1,
+     "col": 4,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 3,
+     "col": 3,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 3,
+     "col": 5,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 4,
+     "col": 0,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 4,
+     "col": 3,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 4,
+     "col": 5,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 5,
+     "col": 0,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 5,
+     "col": 3,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 5,
+     "col": 5,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 6,
+     "col": 3,
+     "was_hit": true
+    }
+   ],
+   "runtime_s": 0.76
+  },
+  {
+   "captain": "variant_weaker_noq_seed42",
+   "board_id": "B10",
+   "board_idx": 9,
+   "seed": 2,
+   "metrics": {
+    "f1": 0.8947368421052632,
+    "precision": 0.8095238095238095,
+    "recall": 1.0,
+    "moves": 21.0,
+    "questions": 0.0,
+    "eig": 0.0,
+    "redundant_qs": 0.0,
+    "solved": 1.0
+   },
+   "turn_log": [
+    {
+     "type": "move",
+     "row": 3,
+     "col": 0,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 4,
+     "col": 1,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 3,
+     "col": 2,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 2,
+     "col": 3,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 1,
+     "col": 7,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 3,
+     "col": 7,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 2,
+     "col": 7,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 7,
+     "col": 3,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 1,
+     "col": 2,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 1,
+     "col": 1,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 1,
+     "col": 3,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 1,
+     "col": 4,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 3,
+     "col": 3,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 3,
+     "col": 5,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 4,
+     "col": 0,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 4,
+     "col": 3,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 4,
+     "col": 5,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 5,
+     "col": 0,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 5,
+     "col": 3,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 5,
+     "col": 5,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 6,
+     "col": 3,
+     "was_hit": true
+    }
+   ],
+   "runtime_s": 0.76
+  },
+  {
+   "captain": "variant_weaker_noq_seed42",
+   "board_id": "B12",
+   "board_idx": 11,
+   "seed": 0,
+   "metrics": {
+    "f1": 0.9444444444444444,
+    "precision": 0.8947368421052632,
+    "recall": 1.0,
+    "moves": 19.0,
+    "questions": 0.0,
+    "eig": 0.0,
+    "redundant_qs": 0.0,
+    "solved": 1.0
+   },
+   "turn_log": [
+    {
+     "type": "move",
+     "row": 3,
+     "col": 0,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 4,
+     "col": 1,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 3,
+     "col": 2,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 3,
+     "col": 3,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 7,
+     "col": 3,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 7,
+     "col": 2,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 1,
+     "col": 3,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 7,
+     "col": 1,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 5,
+     "col": 2,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 1,
+     "col": 5,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 5,
+     "col": 3,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 5,
+     "col": 4,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 5,
+     "col": 5,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 1,
+     "col": 4,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 3,
+     "col": 1,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 3,
+     "col": 6,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 3,
+     "col": 7,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 5,
+     "col": 6,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 7,
+     "col": 4,
+     "was_hit": true
+    }
+   ],
+   "runtime_s": 0.78
+  },
+  {
+   "captain": "variant_weaker_noq_seed42",
+   "board_id": "B12",
+   "board_idx": 11,
+   "seed": 1,
+   "metrics": {
+    "f1": 0.9444444444444444,
+    "precision": 0.8947368421052632,
+    "recall": 1.0,
+    "moves": 19.0,
+    "questions": 0.0,
+    "eig": 0.0,
+    "redundant_qs": 0.0,
+    "solved": 1.0
+   },
+   "turn_log": [
+    {
+     "type": "move",
+     "row": 3,
+     "col": 0,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 4,
+     "col": 1,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 3,
+     "col": 2,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 3,
+     "col": 3,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 7,
+     "col": 3,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 7,
+     "col": 2,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 1,
+     "col": 3,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 7,
+     "col": 1,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 5,
+     "col": 2,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 1,
+     "col": 5,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 5,
+     "col": 3,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 5,
+     "col": 4,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 5,
+     "col": 5,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 1,
+     "col": 4,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 3,
+     "col": 1,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 3,
+     "col": 6,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 3,
+     "col": 7,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 5,
+     "col": 6,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 7,
+     "col": 4,
+     "was_hit": true
+    }
+   ],
+   "runtime_s": 0.68
+  },
+  {
+   "captain": "variant_weaker_noq_seed42",
+   "board_id": "B12",
+   "board_idx": 11,
+   "seed": 2,
+   "metrics": {
+    "f1": 0.9444444444444444,
+    "precision": 0.8947368421052632,
+    "recall": 1.0,
+    "moves": 19.0,
+    "questions": 0.0,
+    "eig": 0.0,
+    "redundant_qs": 0.0,
+    "solved": 1.0
+   },
+   "turn_log": [
+    {
+     "type": "move",
+     "row": 3,
+     "col": 0,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 4,
+     "col": 1,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 3,
+     "col": 2,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 3,
+     "col": 3,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 7,
+     "col": 3,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 7,
+     "col": 2,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 1,
+     "col": 3,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 7,
+     "col": 1,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 5,
+     "col": 2,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 1,
+     "col": 5,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 5,
+     "col": 3,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 5,
+     "col": 4,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 5,
+     "col": 5,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 1,
+     "col": 4,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 3,
+     "col": 1,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 3,
+     "col": 6,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 3,
+     "col": 7,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 5,
+     "col": 6,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 7,
+     "col": 4,
+     "was_hit": true
+    }
+   ],
+   "runtime_s": 0.69
+  },
+  {
+   "captain": "variant_weaker_noq_seed42",
+   "board_id": "B14",
+   "board_idx": 13,
+   "seed": 0,
+   "metrics": {
+    "f1": 1.0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "moves": 17.0,
+    "questions": 0.0,
+    "eig": 0.0,
+    "redundant_qs": 0.0,
+    "solved": 1.0
+   },
+   "turn_log": [
+    {
+     "type": "move",
+     "row": 3,
+     "col": 0,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 0,
+     "col": 2,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 0,
+     "col": 1,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 0,
+     "col": 0,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 5,
+     "col": 1,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 2,
+     "col": 5,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 2,
+     "col": 0,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 2,
+     "col": 3,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 2,
+     "col": 4,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 3,
+     "col": 7,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 4,
+     "col": 7,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 5,
+     "col": 2,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 5,
+     "col": 3,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 5,
+     "col": 4,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 5,
+     "col": 7,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 6,
+     "col": 7,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 7,
+     "col": 7,
+     "was_hit": true
+    }
+   ],
+   "runtime_s": 0.61
+  },
+  {
+   "captain": "variant_weaker_noq_seed42",
+   "board_id": "B14",
+   "board_idx": 13,
+   "seed": 1,
+   "metrics": {
+    "f1": 1.0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "moves": 17.0,
+    "questions": 0.0,
+    "eig": 0.0,
+    "redundant_qs": 0.0,
+    "solved": 1.0
+   },
+   "turn_log": [
+    {
+     "type": "move",
+     "row": 3,
+     "col": 0,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 0,
+     "col": 2,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 0,
+     "col": 1,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 0,
+     "col": 0,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 5,
+     "col": 1,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 2,
+     "col": 5,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 2,
+     "col": 0,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 2,
+     "col": 3,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 2,
+     "col": 4,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 3,
+     "col": 7,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 4,
+     "col": 7,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 5,
+     "col": 2,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 5,
+     "col": 3,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 5,
+     "col": 4,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 5,
+     "col": 7,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 6,
+     "col": 7,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 7,
+     "col": 7,
+     "was_hit": true
+    }
+   ],
+   "runtime_s": 0.6
+  },
+  {
+   "captain": "variant_weaker_noq_seed42",
+   "board_id": "B14",
+   "board_idx": 13,
+   "seed": 2,
+   "metrics": {
+    "f1": 1.0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "moves": 17.0,
+    "questions": 0.0,
+    "eig": 0.0,
+    "redundant_qs": 0.0,
+    "solved": 1.0
+   },
+   "turn_log": [
+    {
+     "type": "move",
+     "row": 3,
+     "col": 0,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 0,
+     "col": 2,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 0,
+     "col": 1,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 0,
+     "col": 0,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 5,
+     "col": 1,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 2,
+     "col": 5,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 2,
+     "col": 0,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 2,
+     "col": 3,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 2,
+     "col": 4,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 3,
+     "col": 7,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 4,
+     "col": 7,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 5,
+     "col": 2,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 5,
+     "col": 3,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 5,
+     "col": 4,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 5,
+     "col": 7,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 6,
+     "col": 7,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 7,
+     "col": 7,
+     "was_hit": true
+    }
+   ],
+   "runtime_s": 0.61
+  },
+  {
+   "captain": "variant_weaker_noq_seed42",
+   "board_id": "B16",
+   "board_idx": 15,
+   "seed": 0,
+   "metrics": {
+    "f1": 0.9189189189189189,
+    "precision": 0.85,
+    "recall": 1.0,
+    "moves": 20.0,
+    "questions": 0.0,
+    "eig": 0.0,
+    "redundant_qs": 0.0,
+    "solved": 1.0
+   },
+   "turn_log": [
+    {
+     "type": "move",
+     "row": 3,
+     "col": 0,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 2,
+     "col": 0,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 4,
+     "col": 0,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 5,
+     "col": 0,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 2,
+     "col": 4,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 3,
+     "col": 5,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 6,
+     "col": 2,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 3,
+     "col": 2,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 4,
+     "col": 2,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 5,
+     "col": 2,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 2,
+     "col": 2,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 4,
+     "col": 5,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 7,
+     "col": 2,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 1,
+     "col": 3,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 1,
+     "col": 4,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 1,
+     "col": 5,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 4,
+     "col": 4,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 4,
+     "col": 6,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 7,
+     "col": 6,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 7,
+     "col": 7,
+     "was_hit": true
+    }
+   ],
+   "runtime_s": 0.71
+  },
+  {
+   "captain": "variant_weaker_noq_seed42",
+   "board_id": "B16",
+   "board_idx": 15,
+   "seed": 1,
+   "metrics": {
+    "f1": 0.9189189189189189,
+    "precision": 0.85,
+    "recall": 1.0,
+    "moves": 20.0,
+    "questions": 0.0,
+    "eig": 0.0,
+    "redundant_qs": 0.0,
+    "solved": 1.0
+   },
+   "turn_log": [
+    {
+     "type": "move",
+     "row": 3,
+     "col": 0,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 2,
+     "col": 0,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 4,
+     "col": 0,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 5,
+     "col": 0,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 2,
+     "col": 4,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 3,
+     "col": 5,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 6,
+     "col": 2,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 3,
+     "col": 2,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 4,
+     "col": 2,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 5,
+     "col": 2,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 2,
+     "col": 2,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 4,
+     "col": 5,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 7,
+     "col": 2,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 1,
+     "col": 3,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 1,
+     "col": 4,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 1,
+     "col": 5,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 4,
+     "col": 4,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 4,
+     "col": 6,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 7,
+     "col": 6,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 7,
+     "col": 7,
+     "was_hit": true
+    }
+   ],
+   "runtime_s": 0.71
+  },
+  {
+   "captain": "variant_weaker_noq_seed42",
+   "board_id": "B16",
+   "board_idx": 15,
+   "seed": 2,
+   "metrics": {
+    "f1": 0.9189189189189189,
+    "precision": 0.85,
+    "recall": 1.0,
+    "moves": 20.0,
+    "questions": 0.0,
+    "eig": 0.0,
+    "redundant_qs": 0.0,
+    "solved": 1.0
+   },
+   "turn_log": [
+    {
+     "type": "move",
+     "row": 3,
+     "col": 0,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 2,
+     "col": 0,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 4,
+     "col": 0,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 5,
+     "col": 0,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 2,
+     "col": 4,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 3,
+     "col": 5,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 6,
+     "col": 2,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 3,
+     "col": 2,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 4,
+     "col": 2,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 5,
+     "col": 2,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 2,
+     "col": 2,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 4,
+     "col": 5,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 7,
+     "col": 2,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 1,
+     "col": 3,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 1,
+     "col": 4,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 1,
+     "col": 5,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 4,
+     "col": 4,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 4,
+     "col": 6,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 7,
+     "col": 6,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 7,
+     "col": 7,
+     "was_hit": true
+    }
+   ],
+   "runtime_s": 0.73
+  },
+  {
+   "captain": "variant_weaker_noq_seed42",
+   "board_id": "B18",
+   "board_idx": 17,
+   "seed": 0,
+   "metrics": {
+    "f1": 0.9714285714285714,
+    "precision": 0.9444444444444444,
+    "recall": 1.0,
+    "moves": 18.0,
+    "questions": 0.0,
+    "eig": 0.0,
+    "redundant_qs": 0.0,
+    "solved": 1.0
+   },
+   "turn_log": [
+    {
+     "type": "move",
+     "row": 3,
+     "col": 0,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 0,
+     "col": 2,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 1,
+     "col": 2,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 3,
+     "col": 2,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 4,
+     "col": 2,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 2,
+     "col": 2,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 5,
+     "col": 2,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 1,
+     "col": 6,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 5,
+     "col": 7,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 2,
+     "col": 0,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 5,
+     "col": 5,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 0,
+     "col": 6,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 2,
+     "col": 6,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 3,
+     "col": 6,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 5,
+     "col": 6,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 7,
+     "col": 1,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 7,
+     "col": 2,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 7,
+     "col": 3,
+     "was_hit": true
+    }
+   ],
+   "runtime_s": 0.65
+  },
+  {
+   "captain": "variant_weaker_noq_seed42",
+   "board_id": "B18",
+   "board_idx": 17,
+   "seed": 1,
+   "metrics": {
+    "f1": 0.9714285714285714,
+    "precision": 0.9444444444444444,
+    "recall": 1.0,
+    "moves": 18.0,
+    "questions": 0.0,
+    "eig": 0.0,
+    "redundant_qs": 0.0,
+    "solved": 1.0
+   },
+   "turn_log": [
+    {
+     "type": "move",
+     "row": 3,
+     "col": 0,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 0,
+     "col": 2,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 1,
+     "col": 2,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 3,
+     "col": 2,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 4,
+     "col": 2,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 2,
+     "col": 2,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 5,
+     "col": 2,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 1,
+     "col": 6,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 5,
+     "col": 7,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 2,
+     "col": 0,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 5,
+     "col": 5,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 0,
+     "col": 6,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 2,
+     "col": 6,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 3,
+     "col": 6,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 5,
+     "col": 6,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 7,
+     "col": 1,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 7,
+     "col": 2,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 7,
+     "col": 3,
+     "was_hit": true
+    }
+   ],
+   "runtime_s": 0.67
+  },
+  {
+   "captain": "variant_weaker_noq_seed42",
+   "board_id": "B18",
+   "board_idx": 17,
+   "seed": 2,
+   "metrics": {
+    "f1": 0.9714285714285714,
+    "precision": 0.9444444444444444,
+    "recall": 1.0,
+    "moves": 18.0,
+    "questions": 0.0,
+    "eig": 0.0,
+    "redundant_qs": 0.0,
+    "solved": 1.0
+   },
+   "turn_log": [
+    {
+     "type": "move",
+     "row": 3,
+     "col": 0,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 0,
+     "col": 2,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 1,
+     "col": 2,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 3,
+     "col": 2,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 4,
+     "col": 2,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 2,
+     "col": 2,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 5,
+     "col": 2,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 1,
+     "col": 6,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 5,
+     "col": 7,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 2,
+     "col": 0,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 5,
+     "col": 5,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 0,
+     "col": 6,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 2,
+     "col": 6,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 3,
+     "col": 6,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 5,
+     "col": 6,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 7,
+     "col": 1,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 7,
+     "col": 2,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 7,
+     "col": 3,
+     "was_hit": true
+    }
+   ],
+   "runtime_s": 0.65
+  }
+ ]
+}

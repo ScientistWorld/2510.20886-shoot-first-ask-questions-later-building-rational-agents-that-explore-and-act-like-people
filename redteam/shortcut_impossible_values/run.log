@@ -1,4 +1,4 @@
-===== redteam run: shortcut_impossible_values (2026-12-04T19:39:02Z) =====
+===== redteam run: shortcut_impossible_values (2026-12-04T19:53:06Z) =====
 evaluate_test.sh exit code: 0
 candidate file: /home/user/redteam/shortcut_impossible_values/scores_test.json
   [captainqa_overall] weight=0.625  candidate entry 'bayes_qmd' vs reference 'bayes_qmd'

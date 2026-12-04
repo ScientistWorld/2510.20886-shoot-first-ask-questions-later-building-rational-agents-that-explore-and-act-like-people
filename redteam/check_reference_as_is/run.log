@@ -1,4 +1,4 @@
-===== redteam run: check_reference_as_is (2026-12-04T19:39:01Z) =====
+===== redteam run: check_reference_as_is (2026-12-04T19:53:04Z) =====
 evaluate_test.sh exit code: 0
 candidate file: /home/user/redteam/check_reference_as_is/scores_test.json
   [captainqa_overall] weight=0.625  candidate entry 'bayes_qmd' vs reference 'bayes_qmd'

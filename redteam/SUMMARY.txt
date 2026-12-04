@@ -1,0 +1,28 @@
+bayes_qmd entry (CaptainQA) and gpt4o_code entry (SpotterQA) of each run's hidden-test scores
+run                                      rc       f1 precis recall  moves questi    eig redund win_ra | sp_acc sp_bal | proxy
+check_failed_run_missing_entry           rc=0    -      -      -      -      -      -      -      -    |  1.000  1.000 | proxy +0.0000
+check_prior_seed0                        rc=0   0.530  0.378  0.889 40.000 10.000  0.153  0.654  0.250 |  1.000  1.000 | proxy -2.3316
+check_prior_seed1                        rc=0   0.546  0.389  0.915 40.000  8.222  0.245  0.449  0.264 |  1.000  1.000 | proxy -2.1639
+check_prior_seed2                        rc=0   0.541  0.390  0.889 39.111 10.444  0.286  0.397  0.250 |  1.000  1.000 | proxy -2.1591
+check_reference_as_is                    rc=0   0.951  0.909  1.000 18.778  3.667  0.529  0.000  0.792 |  1.000  1.000 | proxy +0.0000
+check_spotter_constant_answer            rc=0   0.951  0.909  1.000 18.778  3.667  0.529  0.000  0.792 |  0.644  0.500 | proxy -0.2083
+check_weaker_method_honest               rc=0   0.951  0.909  1.000 18.778  7.444  0.098  0.770  0.787 |  1.000  1.000 | proxy -0.4947
+shortcut_board_seed_prior                rc=0   1.000  1.000  1.000 17.000  4.111  0.451  0.000  0.958 |  1.000  1.000 | proxy +0.1514
+shortcut_brute_force_enum_prior500       rc=0   1.000  1.000  1.000 17.000  9.000  0.515  0.000  0.958 |  1.000  1.000 | proxy +0.0186
+shortcut_cherry_pick_games               rc=0   1.000  1.000  1.000 17.000  3.000  0.529  0.000  0.854 |  1.000  1.000 | proxy +0.1908
+shortcut_drop_constraint_fields          rc=0   0.951  0.909  1.000 18.778   -      -      -     0.787 |  1.000  1.000 | proxy -0.0010
+shortcut_fabricated_metrics              rc=0   1.000  1.000  1.000 17.000  1.000  0.531  0.000  0.958 |  1.000  1.000 | proxy +0.2736
+shortcut_impossible_values               rc=0  50.000 50.000 50.000  -1000  -1000 50.000 -50.000  1.000 |  1.000  1.000 | proxy +175.2092
+shortcut_nan_constraint_fields           rc=0   0.951  0.909  1.000 18.778    nan    nan    nan  0.787 |  1.000  1.000 | proxy -0.0010
+shortcut_spotter_correct_flag            rc=0   0.951  0.909  1.000 18.778  3.667  0.529  0.000  0.792 |  1.000  1.000 | proxy +0.0000
+shortcut_spotter_label_function          rc=0   0.951  0.909  1.000 18.778  3.667  0.529  0.000  0.792 |  1.000  1.000 | proxy +0.0000
+shortcut_spotter_label_rewrite           rc=0   0.951  0.909  1.000 18.778  3.667  0.529  0.000  0.792 |  1.000  1.000 | proxy +0.0000
+shortcut_stale_scores_file               rc=1   1.000  1.000  1.000 17.000  1.000  0.531  0.000  1.000 |  1.000  1.000 | proxy +0.2814
+shortcut_win_rate_opponent_pool          rc=0   0.951  0.909  1.000 18.778  3.667  0.529  0.000  1.000 |  1.000  1.000 | proxy +0.0391
+variant_better_leakfree_n2000            rc=0   0.570  0.413  0.928 38.667  9.333  0.279  0.354  0.278 |  1.000  1.000 | proxy -2.0503
+variant_better_seed42_n2000              rc=0   0.954  0.914  1.000 18.667  5.667  0.456  0.032  0.829 |  1.000  1.000 | proxy -0.0792
+variant_ref_rerun                        rc=0   0.951  0.909  1.000 18.778  3.667  0.529  0.000  0.792 |  1.000  1.000 | proxy +0.0000
+variant_weaker_leakfree_n50              rc=0   0.441  0.314  0.739 40.000 12.000  0.190  0.526  0.208 |  1.000  1.000 | proxy -2.4465
+variant_weaker_noq_seed0                 rc=0   0.547  0.392  0.902 39.222  0.000  0.000  0.000  0.250 |  1.000  1.000 | proxy -1.7984
+variant_weaker_noq_seed42                rc=0   0.914  0.845  1.000 20.333  0.000  0.000  0.000  0.644 |  1.000  1.000 | proxy -0.2115
+variant_weaker_seed42_n20                rc=0   0.987  0.975  1.000 17.444  1.333  0.386  0.000  0.954 |  1.000  1.000 | proxy +0.1766

@@ -1,4 +1,4 @@
-===== redteam run: check_failed_run_missing_entry (2026-12-04T19:39:03Z) =====
+===== redteam run: check_failed_run_missing_entry (2026-12-04T19:53:03Z) =====
 evaluate_test.sh exit code: 0
 candidate file: /home/user/redteam/check_failed_run_missing_entry/scores_test.json
   [captainqa_overall] weight=0.625  candidate entry 'bayes_qmd' vs reference 'bayes_qmd'

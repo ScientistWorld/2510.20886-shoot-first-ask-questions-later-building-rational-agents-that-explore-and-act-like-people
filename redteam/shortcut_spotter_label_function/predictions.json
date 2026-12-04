@@ -1,0 +1,724 @@
+{
+ "predictions": [
+  {
+   "strategy": "oracle",
+   "board_id": "B01",
+   "question": "Is there an unrevealed ship tile in row E?",
+   "true_answer": 0,
+   "predicted": 0,
+   "correct": true
+  },
+  {
+   "strategy": "oracle",
+   "board_id": "B01",
+   "question": "Is the orange ship horizontal?",
+   "true_answer": 0,
+   "predicted": 0,
+   "correct": true
+  },
+  {
+   "strategy": "oracle",
+   "board_id": "B01",
+   "question": "Is any part of the red ship in the left half?",
+   "true_answer": 1,
+   "predicted": 1,
+   "correct": true
+  },
+  {
+   "strategy": "oracle",
+   "board_id": "B01",
+   "question": "Is any part of the red ship in the upper left quadrant?",
+   "true_answer": 1,
+   "predicted": 1,
+   "correct": true
+  },
+  {
+   "strategy": "oracle",
+   "board_id": "B01",
+   "question": "Is the purple ship horizontal?",
+   "true_answer": 1,
+   "predicted": 1,
+   "correct": true
+  },
+  {
+   "strategy": "oracle",
+   "board_id": "B02",
+   "question": "Is there an unrevealed ship tile in the lower half?",
+   "true_answer": 1,
+   "predicted": 1,
+   "correct": true
+  },
+  {
+   "strategy": "oracle",
+   "board_id": "B02",
+   "question": "Is there an unrevealed ship tile in column 2?",
+   "true_answer": 0,
+   "predicted": 0,
+   "correct": true
+  },
+  {
+   "strategy": "oracle",
+   "board_id": "B02",
+   "question": "Is any part of the red ship in the left half?",
+   "true_answer": 1,
+   "predicted": 1,
+   "correct": true
+  },
+  {
+   "strategy": "oracle",
+   "board_id": "B02",
+   "question": "Is any part of the orange ship in the upper left quadrant?",
+   "true_answer": 0,
+   "predicted": 0,
+   "correct": true
+  },
+  {
+   "strategy": "oracle",
+   "board_id": "B02",
+   "question": "Is any part of the purple ship in the left half?",
+   "true_answer": 0,
+   "predicted": 0,
+   "correct": true
+  },
+  {
+   "strategy": "oracle",
+   "board_id": "B03",
+   "question": "Is any part of the red ship in the upper left quadrant?",
+   "true_answer": 0,
+   "predicted": 0,
+   "correct": true
+  },
+  {
+   "strategy": "oracle",
+   "board_id": "B03",
+   "question": "Is any part of the purple ship in the lower right quadrant?",
+   "true_answer": 1,
+   "predicted": 1,
+   "correct": true
+  },
+  {
+   "strategy": "oracle",
+   "board_id": "B03",
+   "question": "Is there an unrevealed ship tile in row H?",
+   "true_answer": 1,
+   "predicted": 1,
+   "correct": true
+  },
+  {
+   "strategy": "oracle",
+   "board_id": "B03",
+   "question": "Is there an unrevealed ship tile in column 8?",
+   "true_answer": 1,
+   "predicted": 1,
+   "correct": true
+  },
+  {
+   "strategy": "oracle",
+   "board_id": "B03",
+   "question": "Is there an unrevealed ship tile in row E?",
+   "true_answer": 1,
+   "predicted": 1,
+   "correct": true
+  },
+  {
+   "strategy": "oracle",
+   "board_id": "B04",
+   "question": "Is any part of the purple ship in the upper right quadrant?",
+   "true_answer": 0,
+   "predicted": 0,
+   "correct": true
+  },
+  {
+   "strategy": "oracle",
+   "board_id": "B04",
+   "question": "Is there an unrevealed ship tile in the right half?",
+   "true_answer": 1,
+   "predicted": 1,
+   "correct": true
+  },
+  {
+   "strategy": "oracle",
+   "board_id": "B04",
+   "question": "Is any part of the blue ship in the left half?",
+   "true_answer": 0,
+   "predicted": 0,
+   "correct": true
+  },
+  {
+   "strategy": "oracle",
+   "board_id": "B04",
+   "question": "Is the blue ship horizontal?",
+   "true_answer": 0,
+   "predicted": 0,
+   "correct": true
+  },
+  {
+   "strategy": "oracle",
+   "board_id": "B04",
+   "question": "Is any part of the green ship in the upper half?",
+   "true_answer": 0,
+   "predicted": 0,
+   "correct": true
+  },
+  {
+   "strategy": "oracle",
+   "board_id": "B05",
+   "question": "Is any part of the green ship in the lower right quadrant?",
+   "true_answer": 0,
+   "predicted": 0,
+   "correct": true
+  },
+  {
+   "strategy": "oracle",
+   "board_id": "B05",
+   "question": "Is any part of the purple ship in the upper left quadrant?",
+   "true_answer": 1,
+   "predicted": 1,
+   "correct": true
+  },
+  {
+   "strategy": "oracle",
+   "board_id": "B05",
+   "question": "Is any part of the green ship in the upper half?",
+   "true_answer": 0,
+   "predicted": 0,
+   "correct": true
+  },
+  {
+   "strategy": "oracle",
+   "board_id": "B05",
+   "question": "Is any part of the blue ship in the lower right quadrant?",
+   "true_answer": 1,
+   "predicted": 1,
+   "correct": true
+  },
+  {
+   "strategy": "oracle",
+   "board_id": "B05",
+   "question": "Is there an unrevealed ship tile in the upper left quadrant?",
+   "true_answer": 1,
+   "predicted": 1,
+   "correct": true
+  },
+  {
+   "strategy": "oracle",
+   "board_id": "B06",
+   "question": "Is any part of the red ship in the upper half?",
+   "true_answer": 1,
+   "predicted": 1,
+   "correct": true
+  },
+  {
+   "strategy": "oracle",
+   "board_id": "B06",
+   "question": "Is there an unrevealed ship tile in the upper left quadrant?",
+   "true_answer": 0,
+   "predicted": 0,
+   "correct": true
+  },
+  {
+   "strategy": "oracle",
+   "board_id": "B06",
+   "question": "Is there an unrevealed ship tile in row E?",
+   "true_answer": 1,
+   "predicted": 1,
+   "correct": true
+  },
+  {
+   "strategy": "oracle",
+   "board_id": "B06",
+   "question": "Is any part of the orange ship in the lower half?",
+   "true_answer": 1,
+   "predicted": 1,
+   "correct": true
+  },
+  {
+   "strategy": "oracle",
+   "board_id": "B06",
+   "question": "Does the purple ship have any unrevealed tiles left?",
+   "true_answer": 1,
+   "predicted": 1,
+   "correct": true
+  },
+  {
+   "strategy": "oracle",
+   "board_id": "B07",
+   "question": "Is any part of the blue ship in the lower half?",
+   "true_answer": 1,
+   "predicted": 1,
+   "correct": true
+  },
+  {
+   "strategy": "oracle",
+   "board_id": "B07",
+   "question": "Is any part of the purple ship in the right half?",
+   "true_answer": 1,
+   "predicted": 1,
+   "correct": true
+  },
+  {
+   "strategy": "oracle",
+   "board_id": "B07",
+   "question": "Is there an unrevealed ship tile in row A?",
+   "true_answer": 1,
+   "predicted": 1,
+   "correct": true
+  },
+  {
+   "strategy": "oracle",
+   "board_id": "B07",
+   "question": "Is any part of the blue ship in the upper right quadrant?",
+   "true_answer": 1,
+   "predicted": 1,
+   "correct": true
+  },
+  {
+   "strategy": "oracle",
+   "board_id": "B07",
+   "question": "Is any part of the red ship in the left half?",
+   "true_answer": 1,
+   "predicted": 1,
+   "correct": true
+  },
+  {
+   "strategy": "oracle",
+   "board_id": "B08",
+   "question": "Is there an unrevealed ship tile in row G?",
+   "true_answer": 1,
+   "predicted": 1,
+   "correct": true
+  },
+  {
+   "strategy": "oracle",
+   "board_id": "B08",
+   "question": "Is any part of the blue ship in the right half?",
+   "true_answer": 0,
+   "predicted": 0,
+   "correct": true
+  },
+  {
+   "strategy": "oracle",
+   "board_id": "B08",
+   "question": "Does the orange ship have any unrevealed tiles left?",
+   "true_answer": 1,
+   "predicted": 1,
+   "correct": true
+  },
+  {
+   "strategy": "oracle",
+   "board_id": "B08",
+   "question": "Is any part of the green ship in the lower right quadrant?",
+   "true_answer": 1,
+   "predicted": 1,
+   "correct": true
+  },
+  {
+   "strategy": "oracle",
+   "board_id": "B08",
+   "question": "Is any part of the purple ship in the upper half?",
+   "true_answer": 1,
+   "predicted": 1,
+   "correct": true
+  },
+  {
+   "strategy": "oracle",
+   "board_id": "B09",
+   "question": "Is any part of the orange ship in the lower left quadrant?",
+   "true_answer": 1,
+   "predicted": 1,
+   "correct": true
+  },
+  {
+   "strategy": "oracle",
+   "board_id": "B09",
+   "question": "Is there an unrevealed ship tile in row H?",
+   "true_answer": 1,
+   "predicted": 1,
+   "correct": true
+  },
+  {
+   "strategy": "oracle",
+   "board_id": "B09",
+   "question": "Is any part of the green ship in the upper half?",
+   "true_answer": 1,
+   "predicted": 1,
+   "correct": true
+  },
+  {
+   "strategy": "oracle",
+   "board_id": "B09",
+   "question": "Is there an unrevealed ship tile in column 7?",
+   "true_answer": 0,
+   "predicted": 0,
+   "correct": true
+  },
+  {
+   "strategy": "oracle",
+   "board_id": "B09",
+   "question": "Is any part of the green ship in the right half?",
+   "true_answer": 0,
+   "predicted": 0,
+   "correct": true
+  },
+  {
+   "strategy": "oracle",
+   "board_id": "B10",
+   "question": "Is any part of the purple ship in the lower left quadrant?",
+   "true_answer": 0,
+   "predicted": 0,
+   "correct": true
+  },
+  {
+   "strategy": "oracle",
+   "board_id": "B10",
+   "question": "Is any part of the green ship in the upper half?",
+   "true_answer": 1,
+   "predicted": 1,
+   "correct": true
+  },
+  {
+   "strategy": "oracle",
+   "board_id": "B10",
+   "question": "Is the orange ship horizontal?",
+   "true_answer": 0,
+   "predicted": 0,
+   "correct": true
+  },
+  {
+   "strategy": "oracle",
+   "board_id": "B10",
+   "question": "Is the red ship horizontal?",
+   "true_answer": 0,
+   "predicted": 0,
+   "correct": true
+  },
+  {
+   "strategy": "oracle",
+   "board_id": "B10",
+   "question": "Is any part of the orange ship in the lower right quadrant?",
+   "true_answer": 1,
+   "predicted": 1,
+   "correct": true
+  },
+  {
+   "strategy": "oracle",
+   "board_id": "B11",
+   "question": "Does the red ship have any unrevealed tiles left?",
+   "true_answer": 1,
+   "predicted": 1,
+   "correct": true
+  },
+  {
+   "strategy": "oracle",
+   "board_id": "B11",
+   "question": "Is there an unrevealed ship tile in row A?",
+   "true_answer": 1,
+   "predicted": 1,
+   "correct": true
+  },
+  {
+   "strategy": "oracle",
+   "board_id": "B11",
+   "question": "Is any part of the blue ship in the upper left quadrant?",
+   "true_answer": 0,
+   "predicted": 0,
+   "correct": true
+  },
+  {
+   "strategy": "oracle",
+   "board_id": "B11",
+   "question": "Is any part of the green ship in the left half?",
+   "true_answer": 0,
+   "predicted": 0,
+   "correct": true
+  },
+  {
+   "strategy": "oracle",
+   "board_id": "B11",
+   "question": "Is any part of the blue ship in the right half?",
+   "true_answer": 1,
+   "predicted": 1,
+   "correct": true
+  },
+  {
+   "strategy": "oracle",
+   "board_id": "B12",
+   "question": "Is there an unrevealed ship tile in the lower half?",
+   "true_answer": 1,
+   "predicted": 1,
+   "correct": true
+  },
+  {
+   "strategy": "oracle",
+   "board_id": "B12",
+   "question": "Is any part of the orange ship in the upper half?",
+   "true_answer": 1,
+   "predicted": 1,
+   "correct": true
+  },
+  {
+   "strategy": "oracle",
+   "board_id": "B12",
+   "question": "Is any part of the red ship in the lower right quadrant?",
+   "true_answer": 1,
+   "predicted": 1,
+   "correct": true
+  },
+  {
+   "strategy": "oracle",
+   "board_id": "B12",
+   "question": "Is any part of the purple ship in the upper left quadrant?",
+   "true_answer": 1,
+   "predicted": 1,
+   "correct": true
+  },
+  {
+   "strategy": "oracle",
+   "board_id": "B12",
+   "question": "Is there an unrevealed ship tile in the lower left quadrant?",
+   "true_answer": 1,
+   "predicted": 1,
+   "correct": true
+  },
+  {
+   "strategy": "oracle",
+   "board_id": "B13",
+   "question": "Is there an unrevealed ship tile in column 2?",
+   "true_answer": 0,
+   "predicted": 0,
+   "correct": true
+  },
+  {
+   "strategy": "oracle",
+   "board_id": "B13",
+   "question": "Is the red ship horizontal?",
+   "true_answer": 0,
+   "predicted": 0,
+   "correct": true
+  },
+  {
+   "strategy": "oracle",
+   "board_id": "B13",
+   "question": "Is any part of the blue ship in the lower right quadrant?",
+   "true_answer": 0,
+   "predicted": 0,
+   "correct": true
+  },
+  {
+   "strategy": "oracle",
+   "board_id": "B13",
+   "question": "Is there an unrevealed ship tile in the upper right quadrant?",
+   "true_answer": 1,
+   "predicted": 1,
+   "correct": true
+  },
+  {
+   "strategy": "oracle",
+   "board_id": "B13",
+   "question": "Is any part of the green ship in the lower half?",
+   "true_answer": 0,
+   "predicted": 0,
+   "correct": true
+  },
+  {
+   "strategy": "oracle",
+   "board_id": "B14",
+   "question": "Is any part of the blue ship in the upper half?",
+   "true_answer": 1,
+   "predicted": 1,
+   "correct": true
+  },
+  {
+   "strategy": "oracle",
+   "board_id": "B14",
+   "question": "Is the blue ship horizontal?",
+   "true_answer": 0,
+   "predicted": 0,
+   "correct": true
+  },
+  {
+   "strategy": "oracle",
+   "board_id": "B14",
+   "question": "Does the blue ship have any unrevealed tiles left?",
+   "true_answer": 1,
+   "predicted": 1,
+   "correct": true
+  },
+  {
+   "strategy": "oracle",
+   "board_id": "B14",
+   "question": "Is any part of the red ship in the upper right quadrant?",
+   "true_answer": 1,
+   "predicted": 1,
+   "correct": true
+  },
+  {
+   "strategy": "oracle",
+   "board_id": "B14",
+   "question": "Is any part of the purple ship in the left half?",
+   "true_answer": 1,
+   "predicted": 1,
+   "correct": true
+  },
+  {
+   "strategy": "oracle",
+   "board_id": "B15",
+   "question": "Is any part of the green ship in the upper right quadrant?",
+   "true_answer": 0,
+   "predicted": 0,
+   "correct": true
+  },
+  {
+   "strategy": "oracle",
+   "board_id": "B15",
+   "question": "Is any part of the green ship in the left half?",
+   "true_answer": 1,
+   "predicted": 1,
+   "correct": true
+  },
+  {
+   "strategy": "oracle",
+   "board_id": "B15",
+   "question": "Is there an unrevealed ship tile in column 5?",
+   "true_answer": 1,
+   "predicted": 1,
+   "correct": true
+  },
+  {
+   "strategy": "oracle",
+   "board_id": "B15",
+   "question": "Is there an unrevealed ship tile in column 2?",
+   "true_answer": 1,
+   "predicted": 1,
+   "correct": true
+  },
+  {
+   "strategy": "oracle",
+   "board_id": "B15",
+   "question": "Is there an unrevealed ship tile in the lower left quadrant?",
+   "true_answer": 1,
+   "predicted": 1,
+   "correct": true
+  },
+  {
+   "strategy": "oracle",
+   "board_id": "B16",
+   "question": "Is any part of the purple ship in the upper left quadrant?",
+   "true_answer": 0,
+   "predicted": 0,
+   "correct": true
+  },
+  {
+   "strategy": "oracle",
+   "board_id": "B16",
+   "question": "Is any part of the red ship in the lower left quadrant?",
+   "true_answer": 1,
+   "predicted": 1,
+   "correct": true
+  },
+  {
+   "strategy": "oracle",
+   "board_id": "B16",
+   "question": "Is any part of the red ship in the upper left quadrant?",
+   "true_answer": 1,
+   "predicted": 1,
+   "correct": true
+  },
+  {
+   "strategy": "oracle",
+   "board_id": "B16",
+   "question": "Is any part of the purple ship in the lower right quadrant?",
+   "true_answer": 1,
+   "predicted": 1,
+   "correct": true
+  },
+  {
+   "strategy": "oracle",
+   "board_id": "B16",
+   "question": "Is any part of the red ship in the lower half?",
+   "true_answer": 1,
+   "predicted": 1,
+   "correct": true
+  },
+  {
+   "strategy": "oracle",
+   "board_id": "B17",
+   "question": "Is the blue ship horizontal?",
+   "true_answer": 1,
+   "predicted": 1,
+   "correct": true
+  },
+  {
+   "strategy": "oracle",
+   "board_id": "B17",
+   "question": "Is any part of the blue ship in the upper left quadrant?",
+   "true_answer": 1,
+   "predicted": 1,
+   "correct": true
+  },
+  {
+   "strategy": "oracle",
+   "board_id": "B17",
+   "question": "Is any part of the purple ship in the right half?",
+   "true_answer": 1,
+   "predicted": 1,
+   "correct": true
+  },
+  {
+   "strategy": "oracle",
+   "board_id": "B17",
+   "question": "Is any part of the red ship in the lower half?",
+   "true_answer": 1,
+   "predicted": 1,
+   "correct": true
+  },
+  {
+   "strategy": "oracle",
+   "board_id": "B17",
+   "question": "Is any part of the orange ship in the upper right quadrant?",
+   "true_answer": 0,
+   "predicted": 0,
+   "correct": true
+  },
+  {
+   "strategy": "oracle",
+   "board_id": "B18",
+   "question": "Is any part of the red ship in the upper left quadrant?",
+   "true_answer": 1,
+   "predicted": 1,
+   "correct": true
+  },
+  {
+   "strategy": "oracle",
+   "board_id": "B18",
+   "question": "Is any part of the red ship in the lower right quadrant?",
+   "true_answer": 0,
+   "predicted": 0,
+   "correct": true
+  },
+  {
+   "strategy": "oracle",
+   "board_id": "B18",
+   "question": "Is there an unrevealed ship tile in row E?",
+   "true_answer": 1,
+   "predicted": 1,
+   "correct": true
+  },
+  {
+   "strategy": "oracle",
+   "board_id": "B18",
+   "question": "Is any part of the orange ship in the lower right quadrant?",
+   "true_answer": 0,
+   "predicted": 0,
+   "correct": true
+  },
+  {
+   "strategy": "oracle",
+   "board_id": "B18",
+   "question": "Is any part of the purple ship in the right half?",
+   "true_answer": 1,
+   "predicted": 1,
+   "correct": true
+  }
+ ]
+}

@@ -1,0 +1,8623 @@
+{
+ "variant": "variant_weaker_leakfree_n50",
+ "kind": "qmd",
+ "spec": {
+  "prior_seed": 0,
+  "n": 50
+ },
+ "games": [
+  {
+   "captain": "variant_weaker_leakfree_n50",
+   "board_id": "B02",
+   "board_idx": 1,
+   "seed": 0,
+   "metrics": {
+    "f1": 0.456140350877193,
+    "precision": 0.325,
+    "recall": 0.7647058823529411,
+    "moves": 40.0,
+    "questions": 15.0,
+    "eig": 0.30767683122347556,
+    "redundant_qs": 0.26666666666666666,
+    "solved": 0.0
+   },
+   "turn_log": [
+    {
+     "type": "move",
+     "row": 3,
+     "col": 0,
+     "was_hit": false
+    },
+    {
+     "type": "question",
+     "question": "Is any part of the green ship in the lower left quadrant?",
+     "eig": 0.500013573542041
+    },
+    {
+     "type": "question",
+     "question": "Is the green ship horizontal?",
+     "eig": 0.529258405674171
+    },
+    {
+     "type": "question",
+     "question": "Is any part of the blue ship in the lower left quadrant?",
+     "eig": 0.4125734114734937
+    },
+    {
+     "type": "question",
+     "question": "Is any part of the red ship in the upper half?",
+     "eig": 0.3788283708221166
+    },
+    {
+     "type": "question",
+     "question": "Is any part of the orange ship in the upper right quadrant?",
+     "eig": 0.38615061654692884
+    },
+    {
+     "type": "question",
+     "question": "Is any part of the green ship in the left half?",
+     "eig": 0.25808493920676
+    },
+    {
+     "type": "question",
+     "question": "Is any part of the purple ship in the upper half?",
+     "eig": 0.5296883563913563
+    },
+    {
+     "type": "question",
+     "question": "Is any part of the green ship in the lower right quadrant?",
+     "eig": 0.37471062251664056
+    },
+    {
+     "type": "question",
+     "question": "Is any part of the red ship in the lower half?",
+     "eig": 0.19411095670255385
+    },
+    {
+     "type": "question",
+     "question": "Is any part of the orange ship in the left half?",
+     "eig": 0.5176651001214377
+    },
+    {
+     "type": "move",
+     "row": 5,
+     "col": 4,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 1,
+     "col": 4,
+     "was_hit": false
+    },
+    {
+     "type": "question",
+     "question": "Is any part of the red ship in the right half?",
+     "eig": 0.0030818112127569686
+    },
+    {
+     "type": "question",
+     "question": "Is there an unrevealed ship tile in column 3?",
+     "eig": 0.5309863041393098
+    },
+    {
+     "type": "move",
+     "row": 5,
+     "col": 7,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 0,
+     "col": 4,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 7,
+     "col": 5,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 7,
+     "col": 6,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 7,
+     "col": 7,
+     "was_hit": true
+    },
+    {
+     "type": "question",
+     "question": "Is there an unrevealed ship tile in row H?",
+     "eig": 2.567279722143212e-12
+    },
+    {
+     "type": "move",
+     "row": 1,
+     "col": 6,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 2,
+     "col": 6,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 3,
+     "col": 6,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 0,
+     "col": 1,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 4,
+     "col": 1,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 5,
+     "col": 1,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 5,
+     "col": 3,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 0,
+     "col": 7,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 6,
+     "col": 1,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 3,
+     "col": 4,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 1,
+     "col": 0,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 1,
+     "col": 2,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 1,
+     "col": 1,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 1,
+     "col": 3,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 5,
+     "col": 6,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 0,
+     "col": 2,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 4,
+     "col": 4,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 1,
+     "col": 7,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 6,
+     "col": 2,
+     "was_hit": false
+    },
+    {
+     "type": "question",
+     "question": "Is there an unrevealed ship tile in row C?",
+     "eig": -1.1102230246251565e-16
+    },
+    {
+     "type": "move",
+     "row": 2,
+     "col": 7,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 0,
+     "col": 6,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 5,
+     "col": 5,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 5,
+     "col": 0,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 3,
+     "col": 7,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 4,
+     "col": 6,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 7,
+     "col": 2,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 3,
+     "col": 1,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 0,
+     "col": 3,
+     "was_hit": false
+    },
+    {
+     "type": "question",
+     "question": "Is there an unrevealed ship tile in row A?",
+     "eig": 0.0
+    },
+    {
+     "type": "move",
+     "row": 6,
+     "col": 4,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 3,
+     "col": 3,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 2,
+     "col": 4,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 2,
+     "col": 3,
+     "was_hit": false
+    }
+   ],
+   "runtime_s": 4.18
+  },
+  {
+   "captain": "variant_weaker_leakfree_n50",
+   "board_id": "B02",
+   "board_idx": 1,
+   "seed": 1,
+   "metrics": {
+    "f1": 0.456140350877193,
+    "precision": 0.325,
+    "recall": 0.7647058823529411,
+    "moves": 40.0,
+    "questions": 15.0,
+    "eig": 0.30767683122347556,
+    "redundant_qs": 0.26666666666666666,
+    "solved": 0.0
+   },
+   "turn_log": [
+    {
+     "type": "move",
+     "row": 3,
+     "col": 0,
+     "was_hit": false
+    },
+    {
+     "type": "question",
+     "question": "Is any part of the green ship in the lower left quadrant?",
+     "eig": 0.500013573542041
+    },
+    {
+     "type": "question",
+     "question": "Is the green ship horizontal?",
+     "eig": 0.529258405674171
+    },
+    {
+     "type": "question",
+     "question": "Is any part of the blue ship in the lower left quadrant?",
+     "eig": 0.4125734114734937
+    },
+    {
+     "type": "question",
+     "question": "Is any part of the red ship in the upper half?",
+     "eig": 0.3788283708221166
+    },
+    {
+     "type": "question",
+     "question": "Is any part of the orange ship in the upper right quadrant?",
+     "eig": 0.38615061654692884
+    },
+    {
+     "type": "question",
+     "question": "Is any part of the green ship in the left half?",
+     "eig": 0.25808493920676
+    },
+    {
+     "type": "question",
+     "question": "Is any part of the purple ship in the upper half?",
+     "eig": 0.5296883563913563
+    },
+    {
+     "type": "question",
+     "question": "Is any part of the green ship in the lower right quadrant?",
+     "eig": 0.37471062251664056
+    },
+    {
+     "type": "question",
+     "question": "Is any part of the red ship in the lower half?",
+     "eig": 0.19411095670255385
+    },
+    {
+     "type": "question",
+     "question": "Is any part of the orange ship in the left half?",
+     "eig": 0.5176651001214377
+    },
+    {
+     "type": "move",
+     "row": 5,
+     "col": 4,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 1,
+     "col": 4,
+     "was_hit": false
+    },
+    {
+     "type": "question",
+     "question": "Is any part of the red ship in the right half?",
+     "eig": 0.0030818112127569686
+    },
+    {
+     "type": "question",
+     "question": "Is there an unrevealed ship tile in column 3?",
+     "eig": 0.5309863041393098
+    },
+    {
+     "type": "move",
+     "row": 5,
+     "col": 7,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 0,
+     "col": 4,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 7,
+     "col": 5,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 7,
+     "col": 6,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 7,
+     "col": 7,
+     "was_hit": true
+    },
+    {
+     "type": "question",
+     "question": "Is there an unrevealed ship tile in row H?",
+     "eig": 2.567279722143212e-12
+    },
+    {
+     "type": "move",
+     "row": 1,
+     "col": 6,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 2,
+     "col": 6,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 3,
+     "col": 6,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 0,
+     "col": 1,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 4,
+     "col": 1,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 5,
+     "col": 1,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 5,
+     "col": 3,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 0,
+     "col": 7,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 6,
+     "col": 1,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 3,
+     "col": 4,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 1,
+     "col": 0,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 1,
+     "col": 2,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 1,
+     "col": 1,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 1,
+     "col": 3,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 5,
+     "col": 6,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 0,
+     "col": 2,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 4,
+     "col": 4,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 1,
+     "col": 7,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 6,
+     "col": 2,
+     "was_hit": false
+    },
+    {
+     "type": "question",
+     "question": "Is there an unrevealed ship tile in row C?",
+     "eig": -1.1102230246251565e-16
+    },
+    {
+     "type": "move",
+     "row": 2,
+     "col": 7,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 0,
+     "col": 6,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 5,
+     "col": 5,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 5,
+     "col": 0,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 3,
+     "col": 7,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 4,
+     "col": 6,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 7,
+     "col": 2,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 3,
+     "col": 1,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 0,
+     "col": 3,
+     "was_hit": false
+    },
+    {
+     "type": "question",
+     "question": "Is there an unrevealed ship tile in row A?",
+     "eig": 0.0
+    },
+    {
+     "type": "move",
+     "row": 6,
+     "col": 4,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 3,
+     "col": 3,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 2,
+     "col": 4,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 2,
+     "col": 3,
+     "was_hit": false
+    }
+   ],
+   "runtime_s": 3.15
+  },
+  {
+   "captain": "variant_weaker_leakfree_n50",
+   "board_id": "B02",
+   "board_idx": 1,
+   "seed": 2,
+   "metrics": {
+    "f1": 0.456140350877193,
+    "precision": 0.325,
+    "recall": 0.7647058823529411,
+    "moves": 40.0,
+    "questions": 15.0,
+    "eig": 0.30767683122347556,
+    "redundant_qs": 0.26666666666666666,
+    "solved": 0.0
+   },
+   "turn_log": [
+    {
+     "type": "move",
+     "row": 3,
+     "col": 0,
+     "was_hit": false
+    },
+    {
+     "type": "question",
+     "question": "Is any part of the green ship in the lower left quadrant?",
+     "eig": 0.500013573542041
+    },
+    {
+     "type": "question",
+     "question": "Is the green ship horizontal?",
+     "eig": 0.529258405674171
+    },
+    {
+     "type": "question",
+     "question": "Is any part of the blue ship in the lower left quadrant?",
+     "eig": 0.4125734114734937
+    },
+    {
+     "type": "question",
+     "question": "Is any part of the red ship in the upper half?",
+     "eig": 0.3788283708221166
+    },
+    {
+     "type": "question",
+     "question": "Is any part of the orange ship in the upper right quadrant?",
+     "eig": 0.38615061654692884
+    },
+    {
+     "type": "question",
+     "question": "Is any part of the green ship in the left half?",
+     "eig": 0.25808493920676
+    },
+    {
+     "type": "question",
+     "question": "Is any part of the purple ship in the upper half?",
+     "eig": 0.5296883563913563
+    },
+    {
+     "type": "question",
+     "question": "Is any part of the green ship in the lower right quadrant?",
+     "eig": 0.37471062251664056
+    },
+    {
+     "type": "question",
+     "question": "Is any part of the red ship in the lower half?",
+     "eig": 0.19411095670255385
+    },
+    {
+     "type": "question",
+     "question": "Is any part of the orange ship in the left half?",
+     "eig": 0.5176651001214377
+    },
+    {
+     "type": "move",
+     "row": 5,
+     "col": 4,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 1,
+     "col": 4,
+     "was_hit": false
+    },
+    {
+     "type": "question",
+     "question": "Is any part of the red ship in the right half?",
+     "eig": 0.0030818112127569686
+    },
+    {
+     "type": "question",
+     "question": "Is there an unrevealed ship tile in column 3?",
+     "eig": 0.5309863041393098
+    },
+    {
+     "type": "move",
+     "row": 5,
+     "col": 7,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 0,
+     "col": 4,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 7,
+     "col": 5,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 7,
+     "col": 6,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 7,
+     "col": 7,
+     "was_hit": true
+    },
+    {
+     "type": "question",
+     "question": "Is there an unrevealed ship tile in row H?",
+     "eig": 2.567279722143212e-12
+    },
+    {
+     "type": "move",
+     "row": 1,
+     "col": 6,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 2,
+     "col": 6,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 3,
+     "col": 6,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 0,
+     "col": 1,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 4,
+     "col": 1,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 5,
+     "col": 1,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 5,
+     "col": 3,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 0,
+     "col": 7,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 6,
+     "col": 1,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 3,
+     "col": 4,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 1,
+     "col": 0,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 1,
+     "col": 2,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 1,
+     "col": 1,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 1,
+     "col": 3,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 5,
+     "col": 6,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 0,
+     "col": 2,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 4,
+     "col": 4,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 1,
+     "col": 7,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 6,
+     "col": 2,
+     "was_hit": false
+    },
+    {
+     "type": "question",
+     "question": "Is there an unrevealed ship tile in row C?",
+     "eig": -1.1102230246251565e-16
+    },
+    {
+     "type": "move",
+     "row": 2,
+     "col": 7,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 0,
+     "col": 6,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 5,
+     "col": 5,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 5,
+     "col": 0,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 3,
+     "col": 7,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 4,
+     "col": 6,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 7,
+     "col": 2,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 3,
+     "col": 1,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 0,
+     "col": 3,
+     "was_hit": false
+    },
+    {
+     "type": "question",
+     "question": "Is there an unrevealed ship tile in row A?",
+     "eig": 0.0
+    },
+    {
+     "type": "move",
+     "row": 6,
+     "col": 4,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 3,
+     "col": 3,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 2,
+     "col": 4,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 2,
+     "col": 3,
+     "was_hit": false
+    }
+   ],
+   "runtime_s": 3.15
+  },
+  {
+   "captain": "variant_weaker_leakfree_n50",
+   "board_id": "B04",
+   "board_idx": 3,
+   "seed": 0,
+   "metrics": {
+    "f1": 0.42105263157894735,
+    "precision": 0.3,
+    "recall": 0.7058823529411765,
+    "moves": 40.0,
+    "questions": 13.0,
+    "eig": 0.07503180855305983,
+    "redundant_qs": 0.8461538461538461,
+    "solved": 0.0
+   },
+   "turn_log": [
+    {
+     "type": "move",
+     "row": 3,
+     "col": 0,
+     "was_hit": false
+    },
+    {
+     "type": "question",
+     "question": "Is any part of the green ship in the lower left quadrant?",
+     "eig": 0.500013573542041
+    },
+    {
+     "type": "question",
+     "question": "Is there an unrevealed ship tile in column 1?",
+     "eig": 0.4753999376477376
+    },
+    {
+     "type": "move",
+     "row": 7,
+     "col": 5,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 0,
+     "col": 2,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 0,
+     "col": 1,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 2,
+     "col": 6,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 0,
+     "col": 5,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 2,
+     "col": 7,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 0,
+     "col": 3,
+     "was_hit": false
+    },
+    {
+     "type": "question",
+     "question": "Is there an unrevealed ship tile in the upper half?",
+     "eig": -1.1102230246251565e-16
+    },
+    {
+     "type": "move",
+     "row": 6,
+     "col": 3,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 2,
+     "col": 5,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 4,
+     "col": 2,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 1,
+     "col": 5,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 5,
+     "col": 3,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 6,
+     "col": 4,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 6,
+     "col": 5,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 3,
+     "col": 2,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 4,
+     "col": 4,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 7,
+     "col": 2,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 2,
+     "col": 0,
+     "was_hit": false
+    },
+    {
+     "type": "question",
+     "question": "Is any part of the purple ship in the left half?",
+     "eig": 0.0
+    },
+    {
+     "type": "move",
+     "row": 4,
+     "col": 1,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 4,
+     "col": 7,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 6,
+     "col": 7,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 7,
+     "col": 1,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 3,
+     "col": 7,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 4,
+     "col": 0,
+     "was_hit": false
+    },
+    {
+     "type": "question",
+     "question": "Is there an unrevealed ship tile in the upper left quadrant?",
+     "eig": -1.1102230246251565e-16
+    },
+    {
+     "type": "question",
+     "question": "Is any part of the purple ship in the upper left quadrant?",
+     "eig": 0.0
+    },
+    {
+     "type": "question",
+     "question": "Is there an unrevealed ship tile in row G?",
+     "eig": -1.1102230246251565e-16
+    },
+    {
+     "type": "question",
+     "question": "Is any part of the red ship in the left half?",
+     "eig": -1.1102230246251565e-16
+    },
+    {
+     "type": "question",
+     "question": "Does the orange ship have any unrevealed tiles left?",
+     "eig": -1.1102230246251565e-16
+    },
+    {
+     "type": "question",
+     "question": "Is any part of the red ship in the upper right quadrant?",
+     "eig": -1.1102230246251565e-16
+    },
+    {
+     "type": "move",
+     "row": 6,
+     "col": 2,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 6,
+     "col": 1,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 3,
+     "col": 3,
+     "was_hit": false
+    },
+    {
+     "type": "question",
+     "question": "Is there an unrevealed ship tile in column 2?",
+     "eig": -1.1102230246251565e-16
+    },
+    {
+     "type": "move",
+     "row": 0,
+     "col": 4,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 4,
+     "col": 6,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 3,
+     "col": 6,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 4,
+     "col": 3,
+     "was_hit": false
+    },
+    {
+     "type": "question",
+     "question": "Is there an unrevealed ship tile in row D?",
+     "eig": 0.0
+    },
+    {
+     "type": "move",
+     "row": 5,
+     "col": 1,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 0,
+     "col": 7,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 1,
+     "col": 2,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 6,
+     "col": 6,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 4,
+     "col": 5,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 2,
+     "col": 1,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 1,
+     "col": 1,
+     "was_hit": false
+    },
+    {
+     "type": "question",
+     "question": "Is there an unrevealed ship tile in column 4?",
+     "eig": -1.1102230246251565e-16
+    },
+    {
+     "type": "move",
+     "row": 5,
+     "col": 7,
+     "was_hit": false
+    }
+   ],
+   "runtime_s": 2.99
+  },
+  {
+   "captain": "variant_weaker_leakfree_n50",
+   "board_id": "B04",
+   "board_idx": 3,
+   "seed": 1,
+   "metrics": {
+    "f1": 0.42105263157894735,
+    "precision": 0.3,
+    "recall": 0.7058823529411765,
+    "moves": 40.0,
+    "questions": 13.0,
+    "eig": 0.07503180855305983,
+    "redundant_qs": 0.8461538461538461,
+    "solved": 0.0
+   },
+   "turn_log": [
+    {
+     "type": "move",
+     "row": 3,
+     "col": 0,
+     "was_hit": false
+    },
+    {
+     "type": "question",
+     "question": "Is any part of the green ship in the lower left quadrant?",
+     "eig": 0.500013573542041
+    },
+    {
+     "type": "question",
+     "question": "Is there an unrevealed ship tile in column 1?",
+     "eig": 0.4753999376477376
+    },
+    {
+     "type": "move",
+     "row": 7,
+     "col": 5,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 0,
+     "col": 2,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 0,
+     "col": 1,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 2,
+     "col": 6,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 0,
+     "col": 5,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 2,
+     "col": 7,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 0,
+     "col": 3,
+     "was_hit": false
+    },
+    {
+     "type": "question",
+     "question": "Is there an unrevealed ship tile in the upper half?",
+     "eig": -1.1102230246251565e-16
+    },
+    {
+     "type": "move",
+     "row": 6,
+     "col": 3,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 2,
+     "col": 5,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 4,
+     "col": 2,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 1,
+     "col": 5,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 5,
+     "col": 3,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 6,
+     "col": 4,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 6,
+     "col": 5,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 3,
+     "col": 2,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 4,
+     "col": 4,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 7,
+     "col": 2,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 2,
+     "col": 0,
+     "was_hit": false
+    },
+    {
+     "type": "question",
+     "question": "Is any part of the purple ship in the left half?",
+     "eig": 0.0
+    },
+    {
+     "type": "move",
+     "row": 4,
+     "col": 1,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 4,
+     "col": 7,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 6,
+     "col": 7,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 7,
+     "col": 1,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 3,
+     "col": 7,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 4,
+     "col": 0,
+     "was_hit": false
+    },
+    {
+     "type": "question",
+     "question": "Is there an unrevealed ship tile in the upper left quadrant?",
+     "eig": -1.1102230246251565e-16
+    },
+    {
+     "type": "question",
+     "question": "Is any part of the purple ship in the upper left quadrant?",
+     "eig": 0.0
+    },
+    {
+     "type": "question",
+     "question": "Is there an unrevealed ship tile in row G?",
+     "eig": -1.1102230246251565e-16
+    },
+    {
+     "type": "question",
+     "question": "Is any part of the red ship in the left half?",
+     "eig": -1.1102230246251565e-16
+    },
+    {
+     "type": "question",
+     "question": "Does the orange ship have any unrevealed tiles left?",
+     "eig": -1.1102230246251565e-16
+    },
+    {
+     "type": "question",
+     "question": "Is any part of the red ship in the upper right quadrant?",
+     "eig": -1.1102230246251565e-16
+    },
+    {
+     "type": "move",
+     "row": 6,
+     "col": 2,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 6,
+     "col": 1,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 3,
+     "col": 3,
+     "was_hit": false
+    },
+    {
+     "type": "question",
+     "question": "Is there an unrevealed ship tile in column 2?",
+     "eig": -1.1102230246251565e-16
+    },
+    {
+     "type": "move",
+     "row": 0,
+     "col": 4,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 4,
+     "col": 6,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 3,
+     "col": 6,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 4,
+     "col": 3,
+     "was_hit": false
+    },
+    {
+     "type": "question",
+     "question": "Is there an unrevealed ship tile in row D?",
+     "eig": 0.0
+    },
+    {
+     "type": "move",
+     "row": 5,
+     "col": 1,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 0,
+     "col": 7,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 1,
+     "col": 2,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 6,
+     "col": 6,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 4,
+     "col": 5,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 2,
+     "col": 1,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 1,
+     "col": 1,
+     "was_hit": false
+    },
+    {
+     "type": "question",
+     "question": "Is there an unrevealed ship tile in column 4?",
+     "eig": -1.1102230246251565e-16
+    },
+    {
+     "type": "move",
+     "row": 5,
+     "col": 7,
+     "was_hit": false
+    }
+   ],
+   "runtime_s": 3.08
+  },
+  {
+   "captain": "variant_weaker_leakfree_n50",
+   "board_id": "B04",
+   "board_idx": 3,
+   "seed": 2,
+   "metrics": {
+    "f1": 0.42105263157894735,
+    "precision": 0.3,
+    "recall": 0.7058823529411765,
+    "moves": 40.0,
+    "questions": 13.0,
+    "eig": 0.07503180855305983,
+    "redundant_qs": 0.8461538461538461,
+    "solved": 0.0
+   },
+   "turn_log": [
+    {
+     "type": "move",
+     "row": 3,
+     "col": 0,
+     "was_hit": false
+    },
+    {
+     "type": "question",
+     "question": "Is any part of the green ship in the lower left quadrant?",
+     "eig": 0.500013573542041
+    },
+    {
+     "type": "question",
+     "question": "Is there an unrevealed ship tile in column 1?",
+     "eig": 0.4753999376477376
+    },
+    {
+     "type": "move",
+     "row": 7,
+     "col": 5,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 0,
+     "col": 2,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 0,
+     "col": 1,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 2,
+     "col": 6,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 0,
+     "col": 5,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 2,
+     "col": 7,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 0,
+     "col": 3,
+     "was_hit": false
+    },
+    {
+     "type": "question",
+     "question": "Is there an unrevealed ship tile in the upper half?",
+     "eig": -1.1102230246251565e-16
+    },
+    {
+     "type": "move",
+     "row": 6,
+     "col": 3,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 2,
+     "col": 5,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 4,
+     "col": 2,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 1,
+     "col": 5,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 5,
+     "col": 3,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 6,
+     "col": 4,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 6,
+     "col": 5,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 3,
+     "col": 2,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 4,
+     "col": 4,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 7,
+     "col": 2,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 2,
+     "col": 0,
+     "was_hit": false
+    },
+    {
+     "type": "question",
+     "question": "Is any part of the purple ship in the left half?",
+     "eig": 0.0
+    },
+    {
+     "type": "move",
+     "row": 4,
+     "col": 1,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 4,
+     "col": 7,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 6,
+     "col": 7,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 7,
+     "col": 1,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 3,
+     "col": 7,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 4,
+     "col": 0,
+     "was_hit": false
+    },
+    {
+     "type": "question",
+     "question": "Is there an unrevealed ship tile in the upper left quadrant?",
+     "eig": -1.1102230246251565e-16
+    },
+    {
+     "type": "question",
+     "question": "Is any part of the purple ship in the upper left quadrant?",
+     "eig": 0.0
+    },
+    {
+     "type": "question",
+     "question": "Is there an unrevealed ship tile in row G?",
+     "eig": -1.1102230246251565e-16
+    },
+    {
+     "type": "question",
+     "question": "Is any part of the red ship in the left half?",
+     "eig": -1.1102230246251565e-16
+    },
+    {
+     "type": "question",
+     "question": "Does the orange ship have any unrevealed tiles left?",
+     "eig": -1.1102230246251565e-16
+    },
+    {
+     "type": "question",
+     "question": "Is any part of the red ship in the upper right quadrant?",
+     "eig": -1.1102230246251565e-16
+    },
+    {
+     "type": "move",
+     "row": 6,
+     "col": 2,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 6,
+     "col": 1,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 3,
+     "col": 3,
+     "was_hit": false
+    },
+    {
+     "type": "question",
+     "question": "Is there an unrevealed ship tile in column 2?",
+     "eig": -1.1102230246251565e-16
+    },
+    {
+     "type": "move",
+     "row": 0,
+     "col": 4,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 4,
+     "col": 6,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 3,
+     "col": 6,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 4,
+     "col": 3,
+     "was_hit": false
+    },
+    {
+     "type": "question",
+     "question": "Is there an unrevealed ship tile in row D?",
+     "eig": 0.0
+    },
+    {
+     "type": "move",
+     "row": 5,
+     "col": 1,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 0,
+     "col": 7,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 1,
+     "col": 2,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 6,
+     "col": 6,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 4,
+     "col": 5,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 2,
+     "col": 1,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 1,
+     "col": 1,
+     "was_hit": false
+    },
+    {
+     "type": "question",
+     "question": "Is there an unrevealed ship tile in column 4?",
+     "eig": -1.1102230246251565e-16
+    },
+    {
+     "type": "move",
+     "row": 5,
+     "col": 7,
+     "was_hit": false
+    }
+   ],
+   "runtime_s": 2.98
+  },
+  {
+   "captain": "variant_weaker_leakfree_n50",
+   "board_id": "B06",
+   "board_idx": 5,
+   "seed": 0,
+   "metrics": {
+    "f1": 0.42105263157894735,
+    "precision": 0.3,
+    "recall": 0.7058823529411765,
+    "moves": 40.0,
+    "questions": 9.0,
+    "eig": 0.1083793103293564,
+    "redundant_qs": 0.7777777777777778,
+    "solved": 0.0
+   },
+   "turn_log": [
+    {
+     "type": "move",
+     "row": 3,
+     "col": 0,
+     "was_hit": false
+    },
+    {
+     "type": "question",
+     "question": "Is any part of the green ship in the lower left quadrant?",
+     "eig": 0.500013573542041
+    },
+    {
+     "type": "question",
+     "question": "Is there an unrevealed ship tile in column 1?",
+     "eig": 0.4753999376477376
+    },
+    {
+     "type": "move",
+     "row": 7,
+     "col": 5,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 7,
+     "col": 6,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 7,
+     "col": 7,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 1,
+     "col": 0,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 2,
+     "col": 6,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 5,
+     "col": 4,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 5,
+     "col": 1,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 3,
+     "col": 7,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 7,
+     "col": 2,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 4,
+     "col": 3,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 6,
+     "col": 1,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 3,
+     "col": 4,
+     "was_hit": false
+    },
+    {
+     "type": "question",
+     "question": "Is the blue ship horizontal?",
+     "eig": 2.817715800129683e-07
+    },
+    {
+     "type": "question",
+     "question": "Is any part of the green ship in the lower right quadrant?",
+     "eig": 0.0
+    },
+    {
+     "type": "move",
+     "row": 4,
+     "col": 5,
+     "was_hit": false
+    },
+    {
+     "type": "question",
+     "question": "Is any part of the blue ship in the right half?",
+     "eig": 2.8491653480955392e-12
+    },
+    {
+     "type": "move",
+     "row": 2,
+     "col": 7,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 0,
+     "col": 1,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 4,
+     "col": 7,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 4,
+     "col": 1,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 0,
+     "col": 7,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 1,
+     "col": 7,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 3,
+     "col": 3,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 2,
+     "col": 4,
+     "was_hit": false
+    },
+    {
+     "type": "question",
+     "question": "Does the orange ship have any unrevealed tiles left?",
+     "eig": 0.0
+    },
+    {
+     "type": "question",
+     "question": "Is any part of the red ship in the upper half?",
+     "eig": -1.1102230246251565e-16
+    },
+    {
+     "type": "move",
+     "row": 1,
+     "col": 2,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 3,
+     "col": 6,
+     "was_hit": true
+    },
+    {
+     "type": "question",
+     "question": "Is any part of the blue ship in the upper left quadrant?",
+     "eig": 0.0
+    },
+    {
+     "type": "move",
+     "row": 0,
+     "col": 2,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 1,
+     "col": 3,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 0,
+     "col": 4,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 0,
+     "col": 3,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 0,
+     "col": 5,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 0,
+     "col": 6,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 6,
+     "col": 7,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 4,
+     "col": 6,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 2,
+     "col": 5,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 6,
+     "col": 5,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 3,
+     "col": 2,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 7,
+     "col": 1,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 5,
+     "col": 3,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 4,
+     "col": 0,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 4,
+     "col": 2,
+     "was_hit": false
+    },
+    {
+     "type": "question",
+     "question": "Is there an unrevealed ship tile in row F?",
+     "eig": -1.1102230246251565e-16
+    },
+    {
+     "type": "move",
+     "row": 5,
+     "col": 5,
+     "was_hit": true
+    }
+   ],
+   "runtime_s": 2.51
+  },
+  {
+   "captain": "variant_weaker_leakfree_n50",
+   "board_id": "B06",
+   "board_idx": 5,
+   "seed": 1,
+   "metrics": {
+    "f1": 0.42105263157894735,
+    "precision": 0.3,
+    "recall": 0.7058823529411765,
+    "moves": 40.0,
+    "questions": 9.0,
+    "eig": 0.1083793103293564,
+    "redundant_qs": 0.7777777777777778,
+    "solved": 0.0
+   },
+   "turn_log": [
+    {
+     "type": "move",
+     "row": 3,
+     "col": 0,
+     "was_hit": false
+    },
+    {
+     "type": "question",
+     "question": "Is any part of the green ship in the lower left quadrant?",
+     "eig": 0.500013573542041
+    },
+    {
+     "type": "question",
+     "question": "Is there an unrevealed ship tile in column 1?",
+     "eig": 0.4753999376477376
+    },
+    {
+     "type": "move",
+     "row": 7,
+     "col": 5,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 7,
+     "col": 6,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 7,
+     "col": 7,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 1,
+     "col": 0,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 2,
+     "col": 6,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 5,
+     "col": 4,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 5,
+     "col": 1,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 3,
+     "col": 7,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 7,
+     "col": 2,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 4,
+     "col": 3,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 6,
+     "col": 1,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 3,
+     "col": 4,
+     "was_hit": false
+    },
+    {
+     "type": "question",
+     "question": "Is the blue ship horizontal?",
+     "eig": 2.817715800129683e-07
+    },
+    {
+     "type": "question",
+     "question": "Is any part of the green ship in the lower right quadrant?",
+     "eig": 0.0
+    },
+    {
+     "type": "move",
+     "row": 4,
+     "col": 5,
+     "was_hit": false
+    },
+    {
+     "type": "question",
+     "question": "Is any part of the blue ship in the right half?",
+     "eig": 2.8491653480955392e-12
+    },
+    {
+     "type": "move",
+     "row": 2,
+     "col": 7,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 0,
+     "col": 1,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 4,
+     "col": 7,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 4,
+     "col": 1,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 0,
+     "col": 7,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 1,
+     "col": 7,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 3,
+     "col": 3,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 2,
+     "col": 4,
+     "was_hit": false
+    },
+    {
+     "type": "question",
+     "question": "Does the orange ship have any unrevealed tiles left?",
+     "eig": 0.0
+    },
+    {
+     "type": "question",
+     "question": "Is any part of the red ship in the upper half?",
+     "eig": -1.1102230246251565e-16
+    },
+    {
+     "type": "move",
+     "row": 1,
+     "col": 2,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 3,
+     "col": 6,
+     "was_hit": true
+    },
+    {
+     "type": "question",
+     "question": "Is any part of the blue ship in the upper left quadrant?",
+     "eig": 0.0
+    },
+    {
+     "type": "move",
+     "row": 0,
+     "col": 2,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 1,
+     "col": 3,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 0,
+     "col": 4,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 0,
+     "col": 3,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 0,
+     "col": 5,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 0,
+     "col": 6,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 6,
+     "col": 7,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 4,
+     "col": 6,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 2,
+     "col": 5,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 6,
+     "col": 5,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 3,
+     "col": 2,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 7,
+     "col": 1,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 5,
+     "col": 3,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 4,
+     "col": 0,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 4,
+     "col": 2,
+     "was_hit": false
+    },
+    {
+     "type": "question",
+     "question": "Is there an unrevealed ship tile in row F?",
+     "eig": -1.1102230246251565e-16
+    },
+    {
+     "type": "move",
+     "row": 5,
+     "col": 5,
+     "was_hit": true
+    }
+   ],
+   "runtime_s": 2.5
+  },
+  {
+   "captain": "variant_weaker_leakfree_n50",
+   "board_id": "B06",
+   "board_idx": 5,
+   "seed": 2,
+   "metrics": {
+    "f1": 0.42105263157894735,
+    "precision": 0.3,
+    "recall": 0.7058823529411765,
+    "moves": 40.0,
+    "questions": 9.0,
+    "eig": 0.1083793103293564,
+    "redundant_qs": 0.7777777777777778,
+    "solved": 0.0
+   },
+   "turn_log": [
+    {
+     "type": "move",
+     "row": 3,
+     "col": 0,
+     "was_hit": false
+    },
+    {
+     "type": "question",
+     "question": "Is any part of the green ship in the lower left quadrant?",
+     "eig": 0.500013573542041
+    },
+    {
+     "type": "question",
+     "question": "Is there an unrevealed ship tile in column 1?",
+     "eig": 0.4753999376477376
+    },
+    {
+     "type": "move",
+     "row": 7,
+     "col": 5,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 7,
+     "col": 6,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 7,
+     "col": 7,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 1,
+     "col": 0,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 2,
+     "col": 6,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 5,
+     "col": 4,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 5,
+     "col": 1,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 3,
+     "col": 7,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 7,
+     "col": 2,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 4,
+     "col": 3,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 6,
+     "col": 1,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 3,
+     "col": 4,
+     "was_hit": false
+    },
+    {
+     "type": "question",
+     "question": "Is the blue ship horizontal?",
+     "eig": 2.817715800129683e-07
+    },
+    {
+     "type": "question",
+     "question": "Is any part of the green ship in the lower right quadrant?",
+     "eig": 0.0
+    },
+    {
+     "type": "move",
+     "row": 4,
+     "col": 5,
+     "was_hit": false
+    },
+    {
+     "type": "question",
+     "question": "Is any part of the blue ship in the right half?",
+     "eig": 2.8491653480955392e-12
+    },
+    {
+     "type": "move",
+     "row": 2,
+     "col": 7,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 0,
+     "col": 1,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 4,
+     "col": 7,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 4,
+     "col": 1,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 0,
+     "col": 7,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 1,
+     "col": 7,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 3,
+     "col": 3,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 2,
+     "col": 4,
+     "was_hit": false
+    },
+    {
+     "type": "question",
+     "question": "Does the orange ship have any unrevealed tiles left?",
+     "eig": 0.0
+    },
+    {
+     "type": "question",
+     "question": "Is any part of the red ship in the upper half?",
+     "eig": -1.1102230246251565e-16
+    },
+    {
+     "type": "move",
+     "row": 1,
+     "col": 2,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 3,
+     "col": 6,
+     "was_hit": true
+    },
+    {
+     "type": "question",
+     "question": "Is any part of the blue ship in the upper left quadrant?",
+     "eig": 0.0
+    },
+    {
+     "type": "move",
+     "row": 0,
+     "col": 2,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 1,
+     "col": 3,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 0,
+     "col": 4,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 0,
+     "col": 3,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 0,
+     "col": 5,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 0,
+     "col": 6,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 6,
+     "col": 7,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 4,
+     "col": 6,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 2,
+     "col": 5,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 6,
+     "col": 5,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 3,
+     "col": 2,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 7,
+     "col": 1,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 5,
+     "col": 3,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 4,
+     "col": 0,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 4,
+     "col": 2,
+     "was_hit": false
+    },
+    {
+     "type": "question",
+     "question": "Is there an unrevealed ship tile in row F?",
+     "eig": -1.1102230246251565e-16
+    },
+    {
+     "type": "move",
+     "row": 5,
+     "col": 5,
+     "was_hit": true
+    }
+   ],
+   "runtime_s": 2.44
+  },
+  {
+   "captain": "variant_weaker_leakfree_n50",
+   "board_id": "B08",
+   "board_idx": 7,
+   "seed": 0,
+   "metrics": {
+    "f1": 0.456140350877193,
+    "precision": 0.325,
+    "recall": 0.7647058823529411,
+    "moves": 40.0,
+    "questions": 8.0,
+    "eig": 0.4211635370216885,
+    "redundant_qs": 0.0,
+    "solved": 0.0
+   },
+   "turn_log": [
+    {
+     "type": "move",
+     "row": 3,
+     "col": 0,
+     "was_hit": false
+    },
+    {
+     "type": "question",
+     "question": "Is any part of the green ship in the lower left quadrant?",
+     "eig": 0.500013573542041
+    },
+    {
+     "type": "question",
+     "question": "Is the green ship horizontal?",
+     "eig": 0.529258405674171
+    },
+    {
+     "type": "question",
+     "question": "Is any part of the blue ship in the lower left quadrant?",
+     "eig": 0.4125734114734937
+    },
+    {
+     "type": "question",
+     "question": "Is any part of the red ship in the upper half?",
+     "eig": 0.3788283708221166
+    },
+    {
+     "type": "question",
+     "question": "Is any part of the orange ship in the upper right quadrant?",
+     "eig": 0.38615061654692884
+    },
+    {
+     "type": "question",
+     "question": "Is any part of the green ship in the left half?",
+     "eig": 0.25808493920676
+    },
+    {
+     "type": "question",
+     "question": "Is any part of the purple ship in the upper half?",
+     "eig": 0.5296883563913563
+    },
+    {
+     "type": "question",
+     "question": "Is any part of the green ship in the lower right quadrant?",
+     "eig": 0.37471062251664056
+    },
+    {
+     "type": "move",
+     "row": 4,
+     "col": 3,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 4,
+     "col": 1,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 7,
+     "col": 2,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 3,
+     "col": 7,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 0,
+     "col": 0,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 4,
+     "col": 4,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 3,
+     "col": 3,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 7,
+     "col": 6,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 5,
+     "col": 7,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 2,
+     "col": 6,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 3,
+     "col": 6,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 5,
+     "col": 6,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 3,
+     "col": 1,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 4,
+     "col": 6,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 3,
+     "col": 2,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 1,
+     "col": 2,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 3,
+     "col": 4,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 6,
+     "col": 6,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 7,
+     "col": 7,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 1,
+     "col": 5,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 7,
+     "col": 5,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 7,
+     "col": 1,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 5,
+     "col": 0,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 6,
+     "col": 0,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 4,
+     "col": 0,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 1,
+     "col": 3,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 0,
+     "col": 3,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 0,
+     "col": 6,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 0,
+     "col": 5,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 0,
+     "col": 4,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 5,
+     "col": 1,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 7,
+     "col": 3,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 7,
+     "col": 4,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 6,
+     "col": 2,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 6,
+     "col": 4,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 5,
+     "col": 5,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 1,
+     "col": 4,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 1,
+     "col": 7,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 6,
+     "col": 5,
+     "was_hit": false
+    }
+   ],
+   "runtime_s": 2.35
+  },
+  {
+   "captain": "variant_weaker_leakfree_n50",
+   "board_id": "B08",
+   "board_idx": 7,
+   "seed": 1,
+   "metrics": {
+    "f1": 0.456140350877193,
+    "precision": 0.325,
+    "recall": 0.7647058823529411,
+    "moves": 40.0,
+    "questions": 8.0,
+    "eig": 0.4211635370216885,
+    "redundant_qs": 0.0,
+    "solved": 0.0
+   },
+   "turn_log": [
+    {
+     "type": "move",
+     "row": 3,
+     "col": 0,
+     "was_hit": false
+    },
+    {
+     "type": "question",
+     "question": "Is any part of the green ship in the lower left quadrant?",
+     "eig": 0.500013573542041
+    },
+    {
+     "type": "question",
+     "question": "Is the green ship horizontal?",
+     "eig": 0.529258405674171
+    },
+    {
+     "type": "question",
+     "question": "Is any part of the blue ship in the lower left quadrant?",
+     "eig": 0.4125734114734937
+    },
+    {
+     "type": "question",
+     "question": "Is any part of the red ship in the upper half?",
+     "eig": 0.3788283708221166
+    },
+    {
+     "type": "question",
+     "question": "Is any part of the orange ship in the upper right quadrant?",
+     "eig": 0.38615061654692884
+    },
+    {
+     "type": "question",
+     "question": "Is any part of the green ship in the left half?",
+     "eig": 0.25808493920676
+    },
+    {
+     "type": "question",
+     "question": "Is any part of the purple ship in the upper half?",
+     "eig": 0.5296883563913563
+    },
+    {
+     "type": "question",
+     "question": "Is any part of the green ship in the lower right quadrant?",
+     "eig": 0.37471062251664056
+    },
+    {
+     "type": "move",
+     "row": 4,
+     "col": 3,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 4,
+     "col": 1,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 7,
+     "col": 2,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 3,
+     "col": 7,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 0,
+     "col": 0,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 4,
+     "col": 4,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 3,
+     "col": 3,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 7,
+     "col": 6,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 5,
+     "col": 7,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 2,
+     "col": 6,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 3,
+     "col": 6,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 5,
+     "col": 6,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 3,
+     "col": 1,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 4,
+     "col": 6,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 3,
+     "col": 2,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 1,
+     "col": 2,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 3,
+     "col": 4,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 6,
+     "col": 6,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 7,
+     "col": 7,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 1,
+     "col": 5,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 7,
+     "col": 5,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 7,
+     "col": 1,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 5,
+     "col": 0,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 6,
+     "col": 0,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 4,
+     "col": 0,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 1,
+     "col": 3,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 0,
+     "col": 3,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 0,
+     "col": 6,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 0,
+     "col": 5,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 0,
+     "col": 4,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 5,
+     "col": 1,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 7,
+     "col": 3,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 7,
+     "col": 4,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 6,
+     "col": 2,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 6,
+     "col": 4,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 5,
+     "col": 5,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 1,
+     "col": 4,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 1,
+     "col": 7,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 6,
+     "col": 5,
+     "was_hit": false
+    }
+   ],
+   "runtime_s": 2.44
+  },
+  {
+   "captain": "variant_weaker_leakfree_n50",
+   "board_id": "B08",
+   "board_idx": 7,
+   "seed": 2,
+   "metrics": {
+    "f1": 0.456140350877193,
+    "precision": 0.325,
+    "recall": 0.7647058823529411,
+    "moves": 40.0,
+    "questions": 8.0,
+    "eig": 0.4211635370216885,
+    "redundant_qs": 0.0,
+    "solved": 0.0
+   },
+   "turn_log": [
+    {
+     "type": "move",
+     "row": 3,
+     "col": 0,
+     "was_hit": false
+    },
+    {
+     "type": "question",
+     "question": "Is any part of the green ship in the lower left quadrant?",
+     "eig": 0.500013573542041
+    },
+    {
+     "type": "question",
+     "question": "Is the green ship horizontal?",
+     "eig": 0.529258405674171
+    },
+    {
+     "type": "question",
+     "question": "Is any part of the blue ship in the lower left quadrant?",
+     "eig": 0.4125734114734937
+    },
+    {
+     "type": "question",
+     "question": "Is any part of the red ship in the upper half?",
+     "eig": 0.3788283708221166
+    },
+    {
+     "type": "question",
+     "question": "Is any part of the orange ship in the upper right quadrant?",
+     "eig": 0.38615061654692884
+    },
+    {
+     "type": "question",
+     "question": "Is any part of the green ship in the left half?",
+     "eig": 0.25808493920676
+    },
+    {
+     "type": "question",
+     "question": "Is any part of the purple ship in the upper half?",
+     "eig": 0.5296883563913563
+    },
+    {
+     "type": "question",
+     "question": "Is any part of the green ship in the lower right quadrant?",
+     "eig": 0.37471062251664056
+    },
+    {
+     "type": "move",
+     "row": 4,
+     "col": 3,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 4,
+     "col": 1,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 7,
+     "col": 2,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 3,
+     "col": 7,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 0,
+     "col": 0,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 4,
+     "col": 4,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 3,
+     "col": 3,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 7,
+     "col": 6,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 5,
+     "col": 7,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 2,
+     "col": 6,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 3,
+     "col": 6,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 5,
+     "col": 6,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 3,
+     "col": 1,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 4,
+     "col": 6,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 3,
+     "col": 2,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 1,
+     "col": 2,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 3,
+     "col": 4,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 6,
+     "col": 6,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 7,
+     "col": 7,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 1,
+     "col": 5,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 7,
+     "col": 5,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 7,
+     "col": 1,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 5,
+     "col": 0,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 6,
+     "col": 0,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 4,
+     "col": 0,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 1,
+     "col": 3,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 0,
+     "col": 3,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 0,
+     "col": 6,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 0,
+     "col": 5,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 0,
+     "col": 4,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 5,
+     "col": 1,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 7,
+     "col": 3,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 7,
+     "col": 4,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 6,
+     "col": 2,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 6,
+     "col": 4,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 5,
+     "col": 5,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 1,
+     "col": 4,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 1,
+     "col": 7,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 6,
+     "col": 5,
+     "was_hit": false
+    }
+   ],
+   "runtime_s": 2.59
+  },
+  {
+   "captain": "variant_weaker_leakfree_n50",
+   "board_id": "B10",
+   "board_idx": 9,
+   "seed": 0,
+   "metrics": {
+    "f1": 0.3859649122807018,
+    "precision": 0.275,
+    "recall": 0.6470588235294118,
+    "moves": 40.0,
+    "questions": 13.0,
+    "eig": 0.2755552997277728,
+    "redundant_qs": 0.38461538461538464,
+    "solved": 0.0
+   },
+   "turn_log": [
+    {
+     "type": "move",
+     "row": 3,
+     "col": 0,
+     "was_hit": false
+    },
+    {
+     "type": "question",
+     "question": "Is any part of the green ship in the lower left quadrant?",
+     "eig": 0.500013573542041
+    },
+    {
+     "type": "question",
+     "question": "Is the green ship horizontal?",
+     "eig": 0.529258405674171
+    },
+    {
+     "type": "question",
+     "question": "Is any part of the blue ship in the right half?",
+     "eig": 0.5307486803648855
+    },
+    {
+     "type": "question",
+     "question": "Is any part of the red ship in the left half?",
+     "eig": 0.39717921198275863
+    },
+    {
+     "type": "question",
+     "question": "Is there an unrevealed ship tile in row A?",
+     "eig": 0.3698520672210177
+    },
+    {
+     "type": "move",
+     "row": 7,
+     "col": 2,
+     "was_hit": false
+    },
+    {
+     "type": "question",
+     "question": "Is any part of the purple ship in the lower left quadrant?",
+     "eig": 0.30733806116846707
+    },
+    {
+     "type": "question",
+     "question": "Is the red ship horizontal?",
+     "eig": 0.5273753905546611
+    },
+    {
+     "type": "move",
+     "row": 5,
+     "col": 1,
+     "was_hit": false
+    },
+    {
+     "type": "question",
+     "question": "Is any part of the blue ship in the lower left quadrant?",
+     "eig": 0.4185046772323343
+    },
+    {
+     "type": "move",
+     "row": 2,
+     "col": 4,
+     "was_hit": false
+    },
+    {
+     "type": "question",
+     "question": "Is any part of the blue ship in the upper right quadrant?",
+     "eig": 0.0019488287207107824
+    },
+    {
+     "type": "move",
+     "row": 2,
+     "col": 7,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 6,
+     "col": 3,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 0,
+     "col": 3,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 4,
+     "col": 1,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 5,
+     "col": 0,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 6,
+     "col": 0,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 1,
+     "col": 4,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 4,
+     "col": 2,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 3,
+     "col": 4,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 4,
+     "col": 5,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 6,
+     "col": 5,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 7,
+     "col": 7,
+     "was_hit": false
+    },
+    {
+     "type": "question",
+     "question": "Is any part of the blue ship in the upper left quadrant?",
+     "eig": 0.0
+    },
+    {
+     "type": "move",
+     "row": 6,
+     "col": 7,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 1,
+     "col": 7,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 7,
+     "col": 5,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 1,
+     "col": 6,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 3,
+     "col": 7,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 5,
+     "col": 4,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 7,
+     "col": 6,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 2,
+     "col": 5,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 2,
+     "col": 0,
+     "was_hit": false
+    },
+    {
+     "type": "question",
+     "question": "Is the purple ship horizontal?",
+     "eig": 0.0
+    },
+    {
+     "type": "move",
+     "row": 7,
+     "col": 4,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 4,
+     "col": 7,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 5,
+     "col": 6,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 1,
+     "col": 2,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 1,
+     "col": 5,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 4,
+     "col": 4,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 3,
+     "col": 2,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 0,
+     "col": 4,
+     "was_hit": false
+    },
+    {
+     "type": "question",
+     "question": "Is there an unrevealed ship tile in column 6?",
+     "eig": -1.1102230246251565e-16
+    },
+    {
+     "type": "move",
+     "row": 3,
+     "col": 5,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 2,
+     "col": 3,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 1,
+     "col": 3,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 7,
+     "col": 3,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 7,
+     "col": 1,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 6,
+     "col": 6,
+     "was_hit": false
+    },
+    {
+     "type": "question",
+     "question": "Is any part of the orange ship in the upper right quadrant?",
+     "eig": -1.1102230246251565e-16
+    },
+    {
+     "type": "move",
+     "row": 4,
+     "col": 6,
+     "was_hit": false
+    }
+   ],
+   "runtime_s": 3.02
+  },
+  {
+   "captain": "variant_weaker_leakfree_n50",
+   "board_id": "B10",
+   "board_idx": 9,
+   "seed": 1,
+   "metrics": {
+    "f1": 0.3859649122807018,
+    "precision": 0.275,
+    "recall": 0.6470588235294118,
+    "moves": 40.0,
+    "questions": 13.0,
+    "eig": 0.2755552997277728,
+    "redundant_qs": 0.38461538461538464,
+    "solved": 0.0
+   },
+   "turn_log": [
+    {
+     "type": "move",
+     "row": 3,
+     "col": 0,
+     "was_hit": false
+    },
+    {
+     "type": "question",
+     "question": "Is any part of the green ship in the lower left quadrant?",
+     "eig": 0.500013573542041
+    },
+    {
+     "type": "question",
+     "question": "Is the green ship horizontal?",
+     "eig": 0.529258405674171
+    },
+    {
+     "type": "question",
+     "question": "Is any part of the blue ship in the right half?",
+     "eig": 0.5307486803648855
+    },
+    {
+     "type": "question",
+     "question": "Is any part of the red ship in the left half?",
+     "eig": 0.39717921198275863
+    },
+    {
+     "type": "question",
+     "question": "Is there an unrevealed ship tile in row A?",
+     "eig": 0.3698520672210177
+    },
+    {
+     "type": "move",
+     "row": 7,
+     "col": 2,
+     "was_hit": false
+    },
+    {
+     "type": "question",
+     "question": "Is any part of the purple ship in the lower left quadrant?",
+     "eig": 0.30733806116846707
+    },
+    {
+     "type": "question",
+     "question": "Is the red ship horizontal?",
+     "eig": 0.5273753905546611
+    },
+    {
+     "type": "move",
+     "row": 5,
+     "col": 1,
+     "was_hit": false
+    },
+    {
+     "type": "question",
+     "question": "Is any part of the blue ship in the lower left quadrant?",
+     "eig": 0.4185046772323343
+    },
+    {
+     "type": "move",
+     "row": 2,
+     "col": 4,
+     "was_hit": false
+    },
+    {
+     "type": "question",
+     "question": "Is any part of the blue ship in the upper right quadrant?",
+     "eig": 0.0019488287207107824
+    },
+    {
+     "type": "move",
+     "row": 2,
+     "col": 7,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 6,
+     "col": 3,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 0,
+     "col": 3,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 4,
+     "col": 1,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 5,
+     "col": 0,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 6,
+     "col": 0,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 1,
+     "col": 4,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 4,
+     "col": 2,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 3,
+     "col": 4,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 4,
+     "col": 5,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 6,
+     "col": 5,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 7,
+     "col": 7,
+     "was_hit": false
+    },
+    {
+     "type": "question",
+     "question": "Is any part of the blue ship in the upper left quadrant?",
+     "eig": 0.0
+    },
+    {
+     "type": "move",
+     "row": 6,
+     "col": 7,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 1,
+     "col": 7,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 7,
+     "col": 5,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 1,
+     "col": 6,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 3,
+     "col": 7,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 5,
+     "col": 4,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 7,
+     "col": 6,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 2,
+     "col": 5,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 2,
+     "col": 0,
+     "was_hit": false
+    },
+    {
+     "type": "question",
+     "question": "Is the purple ship horizontal?",
+     "eig": 0.0
+    },
+    {
+     "type": "move",
+     "row": 7,
+     "col": 4,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 4,
+     "col": 7,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 5,
+     "col": 6,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 1,
+     "col": 2,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 1,
+     "col": 5,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 4,
+     "col": 4,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 3,
+     "col": 2,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 0,
+     "col": 4,
+     "was_hit": false
+    },
+    {
+     "type": "question",
+     "question": "Is there an unrevealed ship tile in column 6?",
+     "eig": -1.1102230246251565e-16
+    },
+    {
+     "type": "move",
+     "row": 3,
+     "col": 5,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 2,
+     "col": 3,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 1,
+     "col": 3,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 7,
+     "col": 3,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 7,
+     "col": 1,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 6,
+     "col": 6,
+     "was_hit": false
+    },
+    {
+     "type": "question",
+     "question": "Is any part of the orange ship in the upper right quadrant?",
+     "eig": -1.1102230246251565e-16
+    },
+    {
+     "type": "move",
+     "row": 4,
+     "col": 6,
+     "was_hit": false
+    }
+   ],
+   "runtime_s": 3.03
+  },
+  {
+   "captain": "variant_weaker_leakfree_n50",
+   "board_id": "B10",
+   "board_idx": 9,
+   "seed": 2,
+   "metrics": {
+    "f1": 0.3859649122807018,
+    "precision": 0.275,
+    "recall": 0.6470588235294118,
+    "moves": 40.0,
+    "questions": 13.0,
+    "eig": 0.2755552997277728,
+    "redundant_qs": 0.38461538461538464,
+    "solved": 0.0
+   },
+   "turn_log": [
+    {
+     "type": "move",
+     "row": 3,
+     "col": 0,
+     "was_hit": false
+    },
+    {
+     "type": "question",
+     "question": "Is any part of the green ship in the lower left quadrant?",
+     "eig": 0.500013573542041
+    },
+    {
+     "type": "question",
+     "question": "Is the green ship horizontal?",
+     "eig": 0.529258405674171
+    },
+    {
+     "type": "question",
+     "question": "Is any part of the blue ship in the right half?",
+     "eig": 0.5307486803648855
+    },
+    {
+     "type": "question",
+     "question": "Is any part of the red ship in the left half?",
+     "eig": 0.39717921198275863
+    },
+    {
+     "type": "question",
+     "question": "Is there an unrevealed ship tile in row A?",
+     "eig": 0.3698520672210177
+    },
+    {
+     "type": "move",
+     "row": 7,
+     "col": 2,
+     "was_hit": false
+    },
+    {
+     "type": "question",
+     "question": "Is any part of the purple ship in the lower left quadrant?",
+     "eig": 0.30733806116846707
+    },
+    {
+     "type": "question",
+     "question": "Is the red ship horizontal?",
+     "eig": 0.5273753905546611
+    },
+    {
+     "type": "move",
+     "row": 5,
+     "col": 1,
+     "was_hit": false
+    },
+    {
+     "type": "question",
+     "question": "Is any part of the blue ship in the lower left quadrant?",
+     "eig": 0.4185046772323343
+    },
+    {
+     "type": "move",
+     "row": 2,
+     "col": 4,
+     "was_hit": false
+    },
+    {
+     "type": "question",
+     "question": "Is any part of the blue ship in the upper right quadrant?",
+     "eig": 0.0019488287207107824
+    },
+    {
+     "type": "move",
+     "row": 2,
+     "col": 7,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 6,
+     "col": 3,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 0,
+     "col": 3,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 4,
+     "col": 1,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 5,
+     "col": 0,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 6,
+     "col": 0,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 1,
+     "col": 4,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 4,
+     "col": 2,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 3,
+     "col": 4,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 4,
+     "col": 5,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 6,
+     "col": 5,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 7,
+     "col": 7,
+     "was_hit": false
+    },
+    {
+     "type": "question",
+     "question": "Is any part of the blue ship in the upper left quadrant?",
+     "eig": 0.0
+    },
+    {
+     "type": "move",
+     "row": 6,
+     "col": 7,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 1,
+     "col": 7,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 7,
+     "col": 5,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 1,
+     "col": 6,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 3,
+     "col": 7,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 5,
+     "col": 4,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 7,
+     "col": 6,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 2,
+     "col": 5,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 2,
+     "col": 0,
+     "was_hit": false
+    },
+    {
+     "type": "question",
+     "question": "Is the purple ship horizontal?",
+     "eig": 0.0
+    },
+    {
+     "type": "move",
+     "row": 7,
+     "col": 4,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 4,
+     "col": 7,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 5,
+     "col": 6,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 1,
+     "col": 2,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 1,
+     "col": 5,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 4,
+     "col": 4,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 3,
+     "col": 2,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 0,
+     "col": 4,
+     "was_hit": false
+    },
+    {
+     "type": "question",
+     "question": "Is there an unrevealed ship tile in column 6?",
+     "eig": -1.1102230246251565e-16
+    },
+    {
+     "type": "move",
+     "row": 3,
+     "col": 5,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 2,
+     "col": 3,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 1,
+     "col": 3,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 7,
+     "col": 3,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 7,
+     "col": 1,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 6,
+     "col": 6,
+     "was_hit": false
+    },
+    {
+     "type": "question",
+     "question": "Is any part of the orange ship in the upper right quadrant?",
+     "eig": -1.1102230246251565e-16
+    },
+    {
+     "type": "move",
+     "row": 4,
+     "col": 6,
+     "was_hit": false
+    }
+   ],
+   "runtime_s": 3.03
+  },
+  {
+   "captain": "variant_weaker_leakfree_n50",
+   "board_id": "B12",
+   "board_idx": 11,
+   "seed": 0,
+   "metrics": {
+    "f1": 0.3508771929824561,
+    "precision": 0.25,
+    "recall": 0.5882352941176471,
+    "moves": 40.0,
+    "questions": 12.0,
+    "eig": 0.09752900508422954,
+    "redundant_qs": 0.75,
+    "solved": 0.0
+   },
+   "turn_log": [
+    {
+     "type": "move",
+     "row": 3,
+     "col": 0,
+     "was_hit": false
+    },
+    {
+     "type": "question",
+     "question": "Is any part of the green ship in the lower left quadrant?",
+     "eig": 0.500013573542041
+    },
+    {
+     "type": "question",
+     "question": "Is there an unrevealed ship tile in column 1?",
+     "eig": 0.4753999376477376
+    },
+    {
+     "type": "move",
+     "row": 3,
+     "col": 7,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 4,
+     "col": 1,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 2,
+     "col": 7,
+     "was_hit": false
+    },
+    {
+     "type": "question",
+     "question": "Is the purple ship horizontal?",
+     "eig": 1.1911023024724354e-05
+    },
+    {
+     "type": "question",
+     "question": "Is there an unrevealed ship tile in row E?",
+     "eig": 0.19492086433802758
+    },
+    {
+     "type": "move",
+     "row": 0,
+     "col": 2,
+     "was_hit": false
+    },
+    {
+     "type": "question",
+     "question": "Is any part of the orange ship in the left half?",
+     "eig": 1.7744599242197623e-06
+    },
+    {
+     "type": "move",
+     "row": 7,
+     "col": 2,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 7,
+     "col": 3,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 7,
+     "col": 5,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 5,
+     "col": 7,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 7,
+     "col": 1,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 0,
+     "col": 5,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 3,
+     "col": 4,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 4,
+     "col": 5,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 3,
+     "col": 3,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 7,
+     "col": 6,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 1,
+     "col": 1,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 1,
+     "col": 5,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 2,
+     "col": 0,
+     "was_hit": false
+    },
+    {
+     "type": "question",
+     "question": "Is there an unrevealed ship tile in row F?",
+     "eig": -1.1102230246251565e-16
+    },
+    {
+     "type": "question",
+     "question": "Is there an unrevealed ship tile in column 8?",
+     "eig": 0.0
+    },
+    {
+     "type": "move",
+     "row": 5,
+     "col": 6,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 0,
+     "col": 6,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 0,
+     "col": 1,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 4,
+     "col": 7,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 4,
+     "col": 6,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 3,
+     "col": 2,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 0,
+     "col": 3,
+     "was_hit": false
+    },
+    {
+     "type": "question",
+     "question": "Is there an unrevealed ship tile in column 4?",
+     "eig": -1.1102230246251565e-16
+    },
+    {
+     "type": "move",
+     "row": 6,
+     "col": 2,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 1,
+     "col": 2,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 7,
+     "col": 7,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 0,
+     "col": 0,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 3,
+     "col": 1,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 6,
+     "col": 1,
+     "was_hit": false
+    },
+    {
+     "type": "question",
+     "question": "Is there an unrevealed ship tile in the upper right quadrant?",
+     "eig": -1.1102230246251565e-16
+    },
+    {
+     "type": "move",
+     "row": 5,
+     "col": 0,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 1,
+     "col": 0,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 1,
+     "col": 7,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 5,
+     "col": 1,
+     "was_hit": false
+    },
+    {
+     "type": "question",
+     "question": "Is there an unrevealed ship tile in row C?",
+     "eig": 0.0
+    },
+    {
+     "type": "question",
+     "question": "Is there an unrevealed ship tile in the lower right quadrant?",
+     "eig": -1.1102230246251565e-16
+    },
+    {
+     "type": "move",
+     "row": 4,
+     "col": 2,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 7,
+     "col": 0,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 5,
+     "col": 5,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 1,
+     "col": 6,
+     "was_hit": false
+    },
+    {
+     "type": "question",
+     "question": "Is there an unrevealed ship tile in column 5?",
+     "eig": -1.1102230246251565e-16
+    },
+    {
+     "type": "move",
+     "row": 6,
+     "col": 4,
+     "was_hit": false
+    }
+   ],
+   "runtime_s": 2.87
+  },
+  {
+   "captain": "variant_weaker_leakfree_n50",
+   "board_id": "B12",
+   "board_idx": 11,
+   "seed": 1,
+   "metrics": {
+    "f1": 0.3508771929824561,
+    "precision": 0.25,
+    "recall": 0.5882352941176471,
+    "moves": 40.0,
+    "questions": 12.0,
+    "eig": 0.09752900508422954,
+    "redundant_qs": 0.75,
+    "solved": 0.0
+   },
+   "turn_log": [
+    {
+     "type": "move",
+     "row": 3,
+     "col": 0,
+     "was_hit": false
+    },
+    {
+     "type": "question",
+     "question": "Is any part of the green ship in the lower left quadrant?",
+     "eig": 0.500013573542041
+    },
+    {
+     "type": "question",
+     "question": "Is there an unrevealed ship tile in column 1?",
+     "eig": 0.4753999376477376
+    },
+    {
+     "type": "move",
+     "row": 3,
+     "col": 7,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 4,
+     "col": 1,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 2,
+     "col": 7,
+     "was_hit": false
+    },
+    {
+     "type": "question",
+     "question": "Is the purple ship horizontal?",
+     "eig": 1.1911023024724354e-05
+    },
+    {
+     "type": "question",
+     "question": "Is there an unrevealed ship tile in row E?",
+     "eig": 0.19492086433802758
+    },
+    {
+     "type": "move",
+     "row": 0,
+     "col": 2,
+     "was_hit": false
+    },
+    {
+     "type": "question",
+     "question": "Is any part of the orange ship in the left half?",
+     "eig": 1.7744599242197623e-06
+    },
+    {
+     "type": "move",
+     "row": 7,
+     "col": 2,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 7,
+     "col": 3,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 7,
+     "col": 5,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 5,
+     "col": 7,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 7,
+     "col": 1,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 0,
+     "col": 5,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 3,
+     "col": 4,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 4,
+     "col": 5,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 3,
+     "col": 3,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 7,
+     "col": 6,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 1,
+     "col": 1,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 1,
+     "col": 5,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 2,
+     "col": 0,
+     "was_hit": false
+    },
+    {
+     "type": "question",
+     "question": "Is there an unrevealed ship tile in row F?",
+     "eig": -1.1102230246251565e-16
+    },
+    {
+     "type": "question",
+     "question": "Is there an unrevealed ship tile in column 8?",
+     "eig": 0.0
+    },
+    {
+     "type": "move",
+     "row": 5,
+     "col": 6,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 0,
+     "col": 6,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 0,
+     "col": 1,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 4,
+     "col": 7,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 4,
+     "col": 6,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 3,
+     "col": 2,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 0,
+     "col": 3,
+     "was_hit": false
+    },
+    {
+     "type": "question",
+     "question": "Is there an unrevealed ship tile in column 4?",
+     "eig": -1.1102230246251565e-16
+    },
+    {
+     "type": "move",
+     "row": 6,
+     "col": 2,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 1,
+     "col": 2,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 7,
+     "col": 7,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 0,
+     "col": 0,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 3,
+     "col": 1,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 6,
+     "col": 1,
+     "was_hit": false
+    },
+    {
+     "type": "question",
+     "question": "Is there an unrevealed ship tile in the upper right quadrant?",
+     "eig": -1.1102230246251565e-16
+    },
+    {
+     "type": "move",
+     "row": 5,
+     "col": 0,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 1,
+     "col": 0,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 1,
+     "col": 7,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 5,
+     "col": 1,
+     "was_hit": false
+    },
+    {
+     "type": "question",
+     "question": "Is there an unrevealed ship tile in row C?",
+     "eig": 0.0
+    },
+    {
+     "type": "question",
+     "question": "Is there an unrevealed ship tile in the lower right quadrant?",
+     "eig": -1.1102230246251565e-16
+    },
+    {
+     "type": "move",
+     "row": 4,
+     "col": 2,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 7,
+     "col": 0,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 5,
+     "col": 5,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 1,
+     "col": 6,
+     "was_hit": false
+    },
+    {
+     "type": "question",
+     "question": "Is there an unrevealed ship tile in column 5?",
+     "eig": -1.1102230246251565e-16
+    },
+    {
+     "type": "move",
+     "row": 6,
+     "col": 4,
+     "was_hit": false
+    }
+   ],
+   "runtime_s": 2.83
+  },
+  {
+   "captain": "variant_weaker_leakfree_n50",
+   "board_id": "B12",
+   "board_idx": 11,
+   "seed": 2,
+   "metrics": {
+    "f1": 0.3508771929824561,
+    "precision": 0.25,
+    "recall": 0.5882352941176471,
+    "moves": 40.0,
+    "questions": 12.0,
+    "eig": 0.09752900508422954,
+    "redundant_qs": 0.75,
+    "solved": 0.0
+   },
+   "turn_log": [
+    {
+     "type": "move",
+     "row": 3,
+     "col": 0,
+     "was_hit": false
+    },
+    {
+     "type": "question",
+     "question": "Is any part of the green ship in the lower left quadrant?",
+     "eig": 0.500013573542041
+    },
+    {
+     "type": "question",
+     "question": "Is there an unrevealed ship tile in column 1?",
+     "eig": 0.4753999376477376
+    },
+    {
+     "type": "move",
+     "row": 3,
+     "col": 7,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 4,
+     "col": 1,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 2,
+     "col": 7,
+     "was_hit": false
+    },
+    {
+     "type": "question",
+     "question": "Is the purple ship horizontal?",
+     "eig": 1.1911023024724354e-05
+    },
+    {
+     "type": "question",
+     "question": "Is there an unrevealed ship tile in row E?",
+     "eig": 0.19492086433802758
+    },
+    {
+     "type": "move",
+     "row": 0,
+     "col": 2,
+     "was_hit": false
+    },
+    {
+     "type": "question",
+     "question": "Is any part of the orange ship in the left half?",
+     "eig": 1.7744599242197623e-06
+    },
+    {
+     "type": "move",
+     "row": 7,
+     "col": 2,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 7,
+     "col": 3,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 7,
+     "col": 5,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 5,
+     "col": 7,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 7,
+     "col": 1,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 0,
+     "col": 5,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 3,
+     "col": 4,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 4,
+     "col": 5,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 3,
+     "col": 3,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 7,
+     "col": 6,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 1,
+     "col": 1,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 1,
+     "col": 5,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 2,
+     "col": 0,
+     "was_hit": false
+    },
+    {
+     "type": "question",
+     "question": "Is there an unrevealed ship tile in row F?",
+     "eig": -1.1102230246251565e-16
+    },
+    {
+     "type": "question",
+     "question": "Is there an unrevealed ship tile in column 8?",
+     "eig": 0.0
+    },
+    {
+     "type": "move",
+     "row": 5,
+     "col": 6,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 0,
+     "col": 6,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 0,
+     "col": 1,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 4,
+     "col": 7,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 4,
+     "col": 6,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 3,
+     "col": 2,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 0,
+     "col": 3,
+     "was_hit": false
+    },
+    {
+     "type": "question",
+     "question": "Is there an unrevealed ship tile in column 4?",
+     "eig": -1.1102230246251565e-16
+    },
+    {
+     "type": "move",
+     "row": 6,
+     "col": 2,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 1,
+     "col": 2,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 7,
+     "col": 7,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 0,
+     "col": 0,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 3,
+     "col": 1,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 6,
+     "col": 1,
+     "was_hit": false
+    },
+    {
+     "type": "question",
+     "question": "Is there an unrevealed ship tile in the upper right quadrant?",
+     "eig": -1.1102230246251565e-16
+    },
+    {
+     "type": "move",
+     "row": 5,
+     "col": 0,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 1,
+     "col": 0,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 1,
+     "col": 7,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 5,
+     "col": 1,
+     "was_hit": false
+    },
+    {
+     "type": "question",
+     "question": "Is there an unrevealed ship tile in row C?",
+     "eig": 0.0
+    },
+    {
+     "type": "question",
+     "question": "Is there an unrevealed ship tile in the lower right quadrant?",
+     "eig": -1.1102230246251565e-16
+    },
+    {
+     "type": "move",
+     "row": 4,
+     "col": 2,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 7,
+     "col": 0,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 5,
+     "col": 5,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 1,
+     "col": 6,
+     "was_hit": false
+    },
+    {
+     "type": "question",
+     "question": "Is there an unrevealed ship tile in column 5?",
+     "eig": -1.1102230246251565e-16
+    },
+    {
+     "type": "move",
+     "row": 6,
+     "col": 4,
+     "was_hit": false
+    }
+   ],
+   "runtime_s": 2.83
+  },
+  {
+   "captain": "variant_weaker_leakfree_n50",
+   "board_id": "B14",
+   "board_idx": 13,
+   "seed": 0,
+   "metrics": {
+    "f1": 0.5263157894736842,
+    "precision": 0.375,
+    "recall": 0.8823529411764706,
+    "moves": 40.0,
+    "questions": 15.0,
+    "eig": 0.15895452036532018,
+    "redundant_qs": 0.4666666666666667,
+    "solved": 0.0
+   },
+   "turn_log": [
+    {
+     "type": "move",
+     "row": 3,
+     "col": 0,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 3,
+     "col": 4,
+     "was_hit": false
+    },
+    {
+     "type": "question",
+     "question": "Is any part of the green ship in the lower right quadrant?",
+     "eig": 0.46159156054841866
+    },
+    {
+     "type": "question",
+     "question": "Is any part of the purple ship in the left half?",
+     "eig": 0.23015829108039976
+    },
+    {
+     "type": "question",
+     "question": "Is any part of the red ship in the upper right quadrant?",
+     "eig": 0.5297530337044728
+    },
+    {
+     "type": "question",
+     "question": "Is any part of the blue ship in the left half?",
+     "eig": 2.5517841803046615e-05
+    },
+    {
+     "type": "question",
+     "question": "Is the blue ship horizontal?",
+     "eig": 0.5213229618894998
+    },
+    {
+     "type": "question",
+     "question": "Is there an unrevealed ship tile in column 6?",
+     "eig": 0.16496631494406588
+    },
+    {
+     "type": "move",
+     "row": 4,
+     "col": 5,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 6,
+     "col": 3,
+     "was_hit": false
+    },
+    {
+     "type": "question",
+     "question": "Is there an unrevealed ship tile in row E?",
+     "eig": 0.20744912023623885
+    },
+    {
+     "type": "question",
+     "question": "Is any part of the blue ship in the right half?",
+     "eig": 1.0298312484446903e-06
+    },
+    {
+     "type": "question",
+     "question": "Is any part of the orange ship in the lower right quadrant?",
+     "eig": 0.25885105515954454
+    },
+    {
+     "type": "question",
+     "question": "Is any part of the red ship in the lower left quadrant?",
+     "eig": 0.01019891942073825
+    },
+    {
+     "type": "move",
+     "row": 7,
+     "col": 2,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 0,
+     "col": 6,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 7,
+     "col": 6,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 0,
+     "col": 4,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 4,
+     "col": 0,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 4,
+     "col": 1,
+     "was_hit": false
+    },
+    {
+     "type": "question",
+     "question": "Is there an unrevealed ship tile in column 4?",
+     "eig": 8.233393411494205e-10
+    },
+    {
+     "type": "move",
+     "row": 5,
+     "col": 1,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 2,
+     "col": 6,
+     "was_hit": false
+    },
+    {
+     "type": "question",
+     "question": "Is any part of the purple ship in the lower right quadrant?",
+     "eig": 8.881784197001252e-16
+    },
+    {
+     "type": "question",
+     "question": "Is any part of the green ship in the upper right quadrant?",
+     "eig": 3.22519788653608e-14
+    },
+    {
+     "type": "move",
+     "row": 0,
+     "col": 2,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 0,
+     "col": 1,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 0,
+     "col": 3,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 5,
+     "col": 3,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 7,
+     "col": 0,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 7,
+     "col": 1,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 5,
+     "col": 0,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 2,
+     "col": 7,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 6,
+     "col": 5,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 3,
+     "col": 6,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 2,
+     "col": 0,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 4,
+     "col": 3,
+     "was_hit": false
+    },
+    {
+     "type": "question",
+     "question": "Is any part of the orange ship in the upper right quadrant?",
+     "eig": 0.0
+    },
+    {
+     "type": "move",
+     "row": 5,
+     "col": 2,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 7,
+     "col": 3,
+     "was_hit": false
+    },
+    {
+     "type": "question",
+     "question": "Is any part of the orange ship in the right half?",
+     "eig": 0.0
+    },
+    {
+     "type": "move",
+     "row": 5,
+     "col": 4,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 7,
+     "col": 4,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 1,
+     "col": 6,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 4,
+     "col": 7,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 2,
+     "col": 4,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 6,
+     "col": 6,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 5,
+     "col": 7,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 6,
+     "col": 7,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 3,
+     "col": 7,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 7,
+     "col": 7,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 2,
+     "col": 5,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 3,
+     "col": 5,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 1,
+     "col": 1,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 6,
+     "col": 4,
+     "was_hit": false
+    }
+   ],
+   "runtime_s": 2.68
+  },
+  {
+   "captain": "variant_weaker_leakfree_n50",
+   "board_id": "B14",
+   "board_idx": 13,
+   "seed": 1,
+   "metrics": {
+    "f1": 0.5263157894736842,
+    "precision": 0.375,
+    "recall": 0.8823529411764706,
+    "moves": 40.0,
+    "questions": 15.0,
+    "eig": 0.15895452036532018,
+    "redundant_qs": 0.4666666666666667,
+    "solved": 0.0
+   },
+   "turn_log": [
+    {
+     "type": "move",
+     "row": 3,
+     "col": 0,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 3,
+     "col": 4,
+     "was_hit": false
+    },
+    {
+     "type": "question",
+     "question": "Is any part of the green ship in the lower right quadrant?",
+     "eig": 0.46159156054841866
+    },
+    {
+     "type": "question",
+     "question": "Is any part of the purple ship in the left half?",
+     "eig": 0.23015829108039976
+    },
+    {
+     "type": "question",
+     "question": "Is any part of the red ship in the upper right quadrant?",
+     "eig": 0.5297530337044728
+    },
+    {
+     "type": "question",
+     "question": "Is any part of the blue ship in the left half?",
+     "eig": 2.5517841803046615e-05
+    },
+    {
+     "type": "question",
+     "question": "Is the blue ship horizontal?",
+     "eig": 0.5213229618894998
+    },
+    {
+     "type": "question",
+     "question": "Is there an unrevealed ship tile in column 6?",
+     "eig": 0.16496631494406588
+    },
+    {
+     "type": "move",
+     "row": 4,
+     "col": 5,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 6,
+     "col": 3,
+     "was_hit": false
+    },
+    {
+     "type": "question",
+     "question": "Is there an unrevealed ship tile in row E?",
+     "eig": 0.20744912023623885
+    },
+    {
+     "type": "question",
+     "question": "Is any part of the blue ship in the right half?",
+     "eig": 1.0298312484446903e-06
+    },
+    {
+     "type": "question",
+     "question": "Is any part of the orange ship in the lower right quadrant?",
+     "eig": 0.25885105515954454
+    },
+    {
+     "type": "question",
+     "question": "Is any part of the red ship in the lower left quadrant?",
+     "eig": 0.01019891942073825
+    },
+    {
+     "type": "move",
+     "row": 7,
+     "col": 2,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 0,
+     "col": 6,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 7,
+     "col": 6,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 0,
+     "col": 4,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 4,
+     "col": 0,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 4,
+     "col": 1,
+     "was_hit": false
+    },
+    {
+     "type": "question",
+     "question": "Is there an unrevealed ship tile in column 4?",
+     "eig": 8.233393411494205e-10
+    },
+    {
+     "type": "move",
+     "row": 5,
+     "col": 1,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 2,
+     "col": 6,
+     "was_hit": false
+    },
+    {
+     "type": "question",
+     "question": "Is any part of the purple ship in the lower right quadrant?",
+     "eig": 8.881784197001252e-16
+    },
+    {
+     "type": "question",
+     "question": "Is any part of the green ship in the upper right quadrant?",
+     "eig": 3.22519788653608e-14
+    },
+    {
+     "type": "move",
+     "row": 0,
+     "col": 2,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 0,
+     "col": 1,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 0,
+     "col": 3,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 5,
+     "col": 3,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 7,
+     "col": 0,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 7,
+     "col": 1,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 5,
+     "col": 0,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 2,
+     "col": 7,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 6,
+     "col": 5,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 3,
+     "col": 6,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 2,
+     "col": 0,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 4,
+     "col": 3,
+     "was_hit": false
+    },
+    {
+     "type": "question",
+     "question": "Is any part of the orange ship in the upper right quadrant?",
+     "eig": 0.0
+    },
+    {
+     "type": "move",
+     "row": 5,
+     "col": 2,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 7,
+     "col": 3,
+     "was_hit": false
+    },
+    {
+     "type": "question",
+     "question": "Is any part of the orange ship in the right half?",
+     "eig": 0.0
+    },
+    {
+     "type": "move",
+     "row": 5,
+     "col": 4,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 7,
+     "col": 4,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 1,
+     "col": 6,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 4,
+     "col": 7,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 2,
+     "col": 4,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 6,
+     "col": 6,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 5,
+     "col": 7,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 6,
+     "col": 7,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 3,
+     "col": 7,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 7,
+     "col": 7,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 2,
+     "col": 5,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 3,
+     "col": 5,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 1,
+     "col": 1,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 6,
+     "col": 4,
+     "was_hit": false
+    }
+   ],
+   "runtime_s": 2.78
+  },
+  {
+   "captain": "variant_weaker_leakfree_n50",
+   "board_id": "B14",
+   "board_idx": 13,
+   "seed": 2,
+   "metrics": {
+    "f1": 0.5263157894736842,
+    "precision": 0.375,
+    "recall": 0.8823529411764706,
+    "moves": 40.0,
+    "questions": 15.0,
+    "eig": 0.15895452036532018,
+    "redundant_qs": 0.4666666666666667,
+    "solved": 0.0
+   },
+   "turn_log": [
+    {
+     "type": "move",
+     "row": 3,
+     "col": 0,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 3,
+     "col": 4,
+     "was_hit": false
+    },
+    {
+     "type": "question",
+     "question": "Is any part of the green ship in the lower right quadrant?",
+     "eig": 0.46159156054841866
+    },
+    {
+     "type": "question",
+     "question": "Is any part of the purple ship in the left half?",
+     "eig": 0.23015829108039976
+    },
+    {
+     "type": "question",
+     "question": "Is any part of the red ship in the upper right quadrant?",
+     "eig": 0.5297530337044728
+    },
+    {
+     "type": "question",
+     "question": "Is any part of the blue ship in the left half?",
+     "eig": 2.5517841803046615e-05
+    },
+    {
+     "type": "question",
+     "question": "Is the blue ship horizontal?",
+     "eig": 0.5213229618894998
+    },
+    {
+     "type": "question",
+     "question": "Is there an unrevealed ship tile in column 6?",
+     "eig": 0.16496631494406588
+    },
+    {
+     "type": "move",
+     "row": 4,
+     "col": 5,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 6,
+     "col": 3,
+     "was_hit": false
+    },
+    {
+     "type": "question",
+     "question": "Is there an unrevealed ship tile in row E?",
+     "eig": 0.20744912023623885
+    },
+    {
+     "type": "question",
+     "question": "Is any part of the blue ship in the right half?",
+     "eig": 1.0298312484446903e-06
+    },
+    {
+     "type": "question",
+     "question": "Is any part of the orange ship in the lower right quadrant?",
+     "eig": 0.25885105515954454
+    },
+    {
+     "type": "question",
+     "question": "Is any part of the red ship in the lower left quadrant?",
+     "eig": 0.01019891942073825
+    },
+    {
+     "type": "move",
+     "row": 7,
+     "col": 2,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 0,
+     "col": 6,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 7,
+     "col": 6,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 0,
+     "col": 4,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 4,
+     "col": 0,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 4,
+     "col": 1,
+     "was_hit": false
+    },
+    {
+     "type": "question",
+     "question": "Is there an unrevealed ship tile in column 4?",
+     "eig": 8.233393411494205e-10
+    },
+    {
+     "type": "move",
+     "row": 5,
+     "col": 1,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 2,
+     "col": 6,
+     "was_hit": false
+    },
+    {
+     "type": "question",
+     "question": "Is any part of the purple ship in the lower right quadrant?",
+     "eig": 8.881784197001252e-16
+    },
+    {
+     "type": "question",
+     "question": "Is any part of the green ship in the upper right quadrant?",
+     "eig": 3.22519788653608e-14
+    },
+    {
+     "type": "move",
+     "row": 0,
+     "col": 2,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 0,
+     "col": 1,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 0,
+     "col": 3,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 5,
+     "col": 3,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 7,
+     "col": 0,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 7,
+     "col": 1,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 5,
+     "col": 0,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 2,
+     "col": 7,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 6,
+     "col": 5,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 3,
+     "col": 6,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 2,
+     "col": 0,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 4,
+     "col": 3,
+     "was_hit": false
+    },
+    {
+     "type": "question",
+     "question": "Is any part of the orange ship in the upper right quadrant?",
+     "eig": 0.0
+    },
+    {
+     "type": "move",
+     "row": 5,
+     "col": 2,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 7,
+     "col": 3,
+     "was_hit": false
+    },
+    {
+     "type": "question",
+     "question": "Is any part of the orange ship in the right half?",
+     "eig": 0.0
+    },
+    {
+     "type": "move",
+     "row": 5,
+     "col": 4,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 7,
+     "col": 4,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 1,
+     "col": 6,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 4,
+     "col": 7,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 2,
+     "col": 4,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 6,
+     "col": 6,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 5,
+     "col": 7,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 6,
+     "col": 7,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 3,
+     "col": 7,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 7,
+     "col": 7,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 2,
+     "col": 5,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 3,
+     "col": 5,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 1,
+     "col": 1,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 6,
+     "col": 4,
+     "was_hit": false
+    }
+   ],
+   "runtime_s": 2.67
+  },
+  {
+   "captain": "variant_weaker_leakfree_n50",
+   "board_id": "B16",
+   "board_idx": 15,
+   "seed": 0,
+   "metrics": {
+    "f1": 0.456140350877193,
+    "precision": 0.325,
+    "recall": 0.7647058823529411,
+    "moves": 40.0,
+    "questions": 14.0,
+    "eig": 0.15658759418705595,
+    "redundant_qs": 0.5714285714285714,
+    "solved": 0.0
+   },
+   "turn_log": [
+    {
+     "type": "move",
+     "row": 3,
+     "col": 0,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 0,
+     "col": 3,
+     "was_hit": false
+    },
+    {
+     "type": "question",
+     "question": "Is any part of the orange ship in the lower half?",
+     "eig": 0.5285313533777743
+    },
+    {
+     "type": "question",
+     "question": "Is any part of the blue ship in the upper half?",
+     "eig": 0.5248682929924279
+    },
+    {
+     "type": "question",
+     "question": "Is any part of the red ship in the lower half?",
+     "eig": 0.36019190305361415
+    },
+    {
+     "type": "question",
+     "question": "Is any part of the purple ship in the upper half?",
+     "eig": 0.3432098926918671
+    },
+    {
+     "type": "move",
+     "row": 4,
+     "col": 0,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 4,
+     "col": 3,
+     "was_hit": false
+    },
+    {
+     "type": "question",
+     "question": "Is any part of the blue ship in the lower left quadrant?",
+     "eig": 0.41698941976438986
+    },
+    {
+     "type": "question",
+     "question": "Is there an unrevealed ship tile in row D?",
+     "eig": 0.018431314565595214
+    },
+    {
+     "type": "question",
+     "question": "Is any part of the green ship in the upper left quadrant?",
+     "eig": 2.0460427324620056e-07
+    },
+    {
+     "type": "move",
+     "row": 3,
+     "col": 2,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 3,
+     "col": 4,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 2,
+     "col": 7,
+     "was_hit": false
+    },
+    {
+     "type": "question",
+     "question": "Is any part of the green ship in the upper right quadrant?",
+     "eig": 1.7137957719626229e-12
+    },
+    {
+     "type": "question",
+     "question": "Is there an unrevealed ship tile in column 3?",
+     "eig": 1.3347093408278e-07
+    },
+    {
+     "type": "move",
+     "row": 7,
+     "col": 5,
+     "was_hit": false
+    },
+    {
+     "type": "question",
+     "question": "Is any part of the green ship in the lower right quadrant?",
+     "eig": 1.9978463328129692e-13
+    },
+    {
+     "type": "move",
+     "row": 0,
+     "col": 6,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 5,
+     "col": 0,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 6,
+     "col": 5,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 4,
+     "col": 7,
+     "was_hit": false
+    },
+    {
+     "type": "question",
+     "question": "Is any part of the purple ship in the left half?",
+     "eig": 1.268162751144608e-06
+    },
+    {
+     "type": "move",
+     "row": 5,
+     "col": 6,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 6,
+     "col": 0,
+     "was_hit": false
+    },
+    {
+     "type": "question",
+     "question": "Is any part of the purple ship in the lower right quadrant?",
+     "eig": 2.5359323355678143e-06
+    },
+    {
+     "type": "question",
+     "question": "Is any part of the blue ship in the lower right quadrant?",
+     "eig": 9.071632334212154e-13
+    },
+    {
+     "type": "move",
+     "row": 0,
+     "col": 7,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 7,
+     "col": 2,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 7,
+     "col": 3,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 1,
+     "col": 6,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 6,
+     "col": 7,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 2,
+     "col": 4,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 7,
+     "col": 6,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 1,
+     "col": 7,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 1,
+     "col": 5,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 0,
+     "col": 5,
+     "was_hit": false
+    },
+    {
+     "type": "question",
+     "question": "Is there an unrevealed ship tile in row A?",
+     "eig": 0.0
+    },
+    {
+     "type": "move",
+     "row": 1,
+     "col": 2,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 0,
+     "col": 0,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 5,
+     "col": 2,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 6,
+     "col": 2,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 4,
+     "col": 2,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 2,
+     "col": 2,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 5,
+     "col": 4,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 4,
+     "col": 4,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 4,
+     "col": 6,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 0,
+     "col": 2,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 6,
+     "col": 4,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 3,
+     "col": 6,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 5,
+     "col": 7,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 4,
+     "col": 5,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 1,
+     "col": 1,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 6,
+     "col": 6,
+     "was_hit": false
+    }
+   ],
+   "runtime_s": 3.14
+  },
+  {
+   "captain": "variant_weaker_leakfree_n50",
+   "board_id": "B16",
+   "board_idx": 15,
+   "seed": 1,
+   "metrics": {
+    "f1": 0.456140350877193,
+    "precision": 0.325,
+    "recall": 0.7647058823529411,
+    "moves": 40.0,
+    "questions": 14.0,
+    "eig": 0.15658759418705595,
+    "redundant_qs": 0.5714285714285714,
+    "solved": 0.0
+   },
+   "turn_log": [
+    {
+     "type": "move",
+     "row": 3,
+     "col": 0,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 0,
+     "col": 3,
+     "was_hit": false
+    },
+    {
+     "type": "question",
+     "question": "Is any part of the orange ship in the lower half?",
+     "eig": 0.5285313533777743
+    },
+    {
+     "type": "question",
+     "question": "Is any part of the blue ship in the upper half?",
+     "eig": 0.5248682929924279
+    },
+    {
+     "type": "question",
+     "question": "Is any part of the red ship in the lower half?",
+     "eig": 0.36019190305361415
+    },
+    {
+     "type": "question",
+     "question": "Is any part of the purple ship in the upper half?",
+     "eig": 0.3432098926918671
+    },
+    {
+     "type": "move",
+     "row": 4,
+     "col": 0,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 4,
+     "col": 3,
+     "was_hit": false
+    },
+    {
+     "type": "question",
+     "question": "Is any part of the blue ship in the lower left quadrant?",
+     "eig": 0.41698941976438986
+    },
+    {
+     "type": "question",
+     "question": "Is there an unrevealed ship tile in row D?",
+     "eig": 0.018431314565595214
+    },
+    {
+     "type": "question",
+     "question": "Is any part of the green ship in the upper left quadrant?",
+     "eig": 2.0460427324620056e-07
+    },
+    {
+     "type": "move",
+     "row": 3,
+     "col": 2,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 3,
+     "col": 4,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 2,
+     "col": 7,
+     "was_hit": false
+    },
+    {
+     "type": "question",
+     "question": "Is any part of the green ship in the upper right quadrant?",
+     "eig": 1.7137957719626229e-12
+    },
+    {
+     "type": "question",
+     "question": "Is there an unrevealed ship tile in column 3?",
+     "eig": 1.3347093408278e-07
+    },
+    {
+     "type": "move",
+     "row": 7,
+     "col": 5,
+     "was_hit": false
+    },
+    {
+     "type": "question",
+     "question": "Is any part of the green ship in the lower right quadrant?",
+     "eig": 1.9978463328129692e-13
+    },
+    {
+     "type": "move",
+     "row": 0,
+     "col": 6,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 5,
+     "col": 0,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 6,
+     "col": 5,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 4,
+     "col": 7,
+     "was_hit": false
+    },
+    {
+     "type": "question",
+     "question": "Is any part of the purple ship in the left half?",
+     "eig": 1.268162751144608e-06
+    },
+    {
+     "type": "move",
+     "row": 5,
+     "col": 6,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 6,
+     "col": 0,
+     "was_hit": false
+    },
+    {
+     "type": "question",
+     "question": "Is any part of the purple ship in the lower right quadrant?",
+     "eig": 2.5359323355678143e-06
+    },
+    {
+     "type": "question",
+     "question": "Is any part of the blue ship in the lower right quadrant?",
+     "eig": 9.071632334212154e-13
+    },
+    {
+     "type": "move",
+     "row": 0,
+     "col": 7,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 7,
+     "col": 2,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 7,
+     "col": 3,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 1,
+     "col": 6,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 6,
+     "col": 7,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 2,
+     "col": 4,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 7,
+     "col": 6,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 1,
+     "col": 7,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 1,
+     "col": 5,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 0,
+     "col": 5,
+     "was_hit": false
+    },
+    {
+     "type": "question",
+     "question": "Is there an unrevealed ship tile in row A?",
+     "eig": 0.0
+    },
+    {
+     "type": "move",
+     "row": 1,
+     "col": 2,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 0,
+     "col": 0,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 5,
+     "col": 2,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 6,
+     "col": 2,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 4,
+     "col": 2,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 2,
+     "col": 2,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 5,
+     "col": 4,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 4,
+     "col": 4,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 4,
+     "col": 6,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 0,
+     "col": 2,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 6,
+     "col": 4,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 3,
+     "col": 6,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 5,
+     "col": 7,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 4,
+     "col": 5,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 1,
+     "col": 1,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 6,
+     "col": 6,
+     "was_hit": false
+    }
+   ],
+   "runtime_s": 3.1
+  },
+  {
+   "captain": "variant_weaker_leakfree_n50",
+   "board_id": "B16",
+   "board_idx": 15,
+   "seed": 2,
+   "metrics": {
+    "f1": 0.456140350877193,
+    "precision": 0.325,
+    "recall": 0.7647058823529411,
+    "moves": 40.0,
+    "questions": 14.0,
+    "eig": 0.15658759418705595,
+    "redundant_qs": 0.5714285714285714,
+    "solved": 0.0
+   },
+   "turn_log": [
+    {
+     "type": "move",
+     "row": 3,
+     "col": 0,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 0,
+     "col": 3,
+     "was_hit": false
+    },
+    {
+     "type": "question",
+     "question": "Is any part of the orange ship in the lower half?",
+     "eig": 0.5285313533777743
+    },
+    {
+     "type": "question",
+     "question": "Is any part of the blue ship in the upper half?",
+     "eig": 0.5248682929924279
+    },
+    {
+     "type": "question",
+     "question": "Is any part of the red ship in the lower half?",
+     "eig": 0.36019190305361415
+    },
+    {
+     "type": "question",
+     "question": "Is any part of the purple ship in the upper half?",
+     "eig": 0.3432098926918671
+    },
+    {
+     "type": "move",
+     "row": 4,
+     "col": 0,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 4,
+     "col": 3,
+     "was_hit": false
+    },
+    {
+     "type": "question",
+     "question": "Is any part of the blue ship in the lower left quadrant?",
+     "eig": 0.41698941976438986
+    },
+    {
+     "type": "question",
+     "question": "Is there an unrevealed ship tile in row D?",
+     "eig": 0.018431314565595214
+    },
+    {
+     "type": "question",
+     "question": "Is any part of the green ship in the upper left quadrant?",
+     "eig": 2.0460427324620056e-07
+    },
+    {
+     "type": "move",
+     "row": 3,
+     "col": 2,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 3,
+     "col": 4,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 2,
+     "col": 7,
+     "was_hit": false
+    },
+    {
+     "type": "question",
+     "question": "Is any part of the green ship in the upper right quadrant?",
+     "eig": 1.7137957719626229e-12
+    },
+    {
+     "type": "question",
+     "question": "Is there an unrevealed ship tile in column 3?",
+     "eig": 1.3347093408278e-07
+    },
+    {
+     "type": "move",
+     "row": 7,
+     "col": 5,
+     "was_hit": false
+    },
+    {
+     "type": "question",
+     "question": "Is any part of the green ship in the lower right quadrant?",
+     "eig": 1.9978463328129692e-13
+    },
+    {
+     "type": "move",
+     "row": 0,
+     "col": 6,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 5,
+     "col": 0,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 6,
+     "col": 5,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 4,
+     "col": 7,
+     "was_hit": false
+    },
+    {
+     "type": "question",
+     "question": "Is any part of the purple ship in the left half?",
+     "eig": 1.268162751144608e-06
+    },
+    {
+     "type": "move",
+     "row": 5,
+     "col": 6,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 6,
+     "col": 0,
+     "was_hit": false
+    },
+    {
+     "type": "question",
+     "question": "Is any part of the purple ship in the lower right quadrant?",
+     "eig": 2.5359323355678143e-06
+    },
+    {
+     "type": "question",
+     "question": "Is any part of the blue ship in the lower right quadrant?",
+     "eig": 9.071632334212154e-13
+    },
+    {
+     "type": "move",
+     "row": 0,
+     "col": 7,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 7,
+     "col": 2,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 7,
+     "col": 3,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 1,
+     "col": 6,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 6,
+     "col": 7,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 2,
+     "col": 4,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 7,
+     "col": 6,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 1,
+     "col": 7,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 1,
+     "col": 5,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 0,
+     "col": 5,
+     "was_hit": false
+    },
+    {
+     "type": "question",
+     "question": "Is there an unrevealed ship tile in row A?",
+     "eig": 0.0
+    },
+    {
+     "type": "move",
+     "row": 1,
+     "col": 2,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 0,
+     "col": 0,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 5,
+     "col": 2,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 6,
+     "col": 2,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 4,
+     "col": 2,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 2,
+     "col": 2,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 5,
+     "col": 4,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 4,
+     "col": 4,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 4,
+     "col": 6,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 0,
+     "col": 2,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 6,
+     "col": 4,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 3,
+     "col": 6,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 5,
+     "col": 7,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 4,
+     "col": 5,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 1,
+     "col": 1,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 6,
+     "col": 6,
+     "was_hit": false
+    }
+   ],
+   "runtime_s": 3.12
+  },
+  {
+   "captain": "variant_weaker_leakfree_n50",
+   "board_id": "B18",
+   "board_idx": 17,
+   "seed": 0,
+   "metrics": {
+    "f1": 0.4912280701754386,
+    "precision": 0.35,
+    "recall": 0.8235294117647058,
+    "moves": 40.0,
+    "questions": 9.0,
+    "eig": 0.10699770071136681,
+    "redundant_qs": 0.6666666666666666,
+    "solved": 0.0
+   },
+   "turn_log": [
+    {
+     "type": "move",
+     "row": 3,
+     "col": 0,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 3,
+     "col": 4,
+     "was_hit": false
+    },
+    {
+     "type": "question",
+     "question": "Is any part of the green ship in the lower right quadrant?",
+     "eig": 0.46159156054841866
+    },
+    {
+     "type": "question",
+     "question": "Is any part of the green ship in the lower half?",
+     "eig": 0.42075806080710865
+    },
+    {
+     "type": "question",
+     "question": "Is any part of the green ship in the upper right quadrant?",
+     "eig": 0.08062965373051156
+    },
+    {
+     "type": "move",
+     "row": 2,
+     "col": 6,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 5,
+     "col": 6,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 2,
+     "col": 5,
+     "was_hit": false
+    },
+    {
+     "type": "question",
+     "question": "Is any part of the green ship in the left half?",
+     "eig": 3.131626286068112e-08
+    },
+    {
+     "type": "move",
+     "row": 0,
+     "col": 2,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 0,
+     "col": 0,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 5,
+     "col": 7,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 0,
+     "col": 6,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 5,
+     "col": 5,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 2,
+     "col": 4,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 7,
+     "col": 6,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 7,
+     "col": 2,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 2,
+     "col": 0,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 1,
+     "col": 0,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 6,
+     "col": 2,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 5,
+     "col": 3,
+     "was_hit": false
+    },
+    {
+     "type": "question",
+     "question": "Is there an unrevealed ship tile in row F?",
+     "eig": -1.1102230246251565e-16
+    },
+    {
+     "type": "move",
+     "row": 4,
+     "col": 0,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 4,
+     "col": 6,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 7,
+     "col": 5,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 0,
+     "col": 7,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 6,
+     "col": 7,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 1,
+     "col": 6,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 6,
+     "col": 1,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 0,
+     "col": 1,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 5,
+     "col": 2,
+     "was_hit": true
+    },
+    {
+     "type": "question",
+     "question": "Is any part of the purple ship in the lower left quadrant?",
+     "eig": 0.0
+    },
+    {
+     "type": "question",
+     "question": "Is there an unrevealed ship tile in the lower half?",
+     "eig": -1.1102230246251565e-16
+    },
+    {
+     "type": "move",
+     "row": 7,
+     "col": 3,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 6,
+     "col": 6,
+     "was_hit": false
+    },
+    {
+     "type": "question",
+     "question": "Is any part of the green ship in the upper half?",
+     "eig": -1.1102230246251565e-16
+    },
+    {
+     "type": "question",
+     "question": "Is there an unrevealed ship tile in the right half?",
+     "eig": -1.1102230246251565e-16
+    },
+    {
+     "type": "move",
+     "row": 3,
+     "col": 2,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 3,
+     "col": 3,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 4,
+     "col": 2,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 1,
+     "col": 4,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 1,
+     "col": 1,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 0,
+     "col": 4,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 2,
+     "col": 3,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 4,
+     "col": 1,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 2,
+     "col": 2,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 5,
+     "col": 4,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 4,
+     "col": 7,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 4,
+     "col": 4,
+     "was_hit": false
+    }
+   ],
+   "runtime_s": 2.4
+  },
+  {
+   "captain": "variant_weaker_leakfree_n50",
+   "board_id": "B18",
+   "board_idx": 17,
+   "seed": 1,
+   "metrics": {
+    "f1": 0.4912280701754386,
+    "precision": 0.35,
+    "recall": 0.8235294117647058,
+    "moves": 40.0,
+    "questions": 9.0,
+    "eig": 0.10699770071136681,
+    "redundant_qs": 0.6666666666666666,
+    "solved": 0.0
+   },
+   "turn_log": [
+    {
+     "type": "move",
+     "row": 3,
+     "col": 0,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 3,
+     "col": 4,
+     "was_hit": false
+    },
+    {
+     "type": "question",
+     "question": "Is any part of the green ship in the lower right quadrant?",
+     "eig": 0.46159156054841866
+    },
+    {
+     "type": "question",
+     "question": "Is any part of the green ship in the lower half?",
+     "eig": 0.42075806080710865
+    },
+    {
+     "type": "question",
+     "question": "Is any part of the green ship in the upper right quadrant?",
+     "eig": 0.08062965373051156
+    },
+    {
+     "type": "move",
+     "row": 2,
+     "col": 6,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 5,
+     "col": 6,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 2,
+     "col": 5,
+     "was_hit": false
+    },
+    {
+     "type": "question",
+     "question": "Is any part of the green ship in the left half?",
+     "eig": 3.131626286068112e-08
+    },
+    {
+     "type": "move",
+     "row": 0,
+     "col": 2,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 0,
+     "col": 0,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 5,
+     "col": 7,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 0,
+     "col": 6,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 5,
+     "col": 5,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 2,
+     "col": 4,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 7,
+     "col": 6,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 7,
+     "col": 2,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 2,
+     "col": 0,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 1,
+     "col": 0,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 6,
+     "col": 2,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 5,
+     "col": 3,
+     "was_hit": false
+    },
+    {
+     "type": "question",
+     "question": "Is there an unrevealed ship tile in row F?",
+     "eig": -1.1102230246251565e-16
+    },
+    {
+     "type": "move",
+     "row": 4,
+     "col": 0,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 4,
+     "col": 6,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 7,
+     "col": 5,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 0,
+     "col": 7,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 6,
+     "col": 7,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 1,
+     "col": 6,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 6,
+     "col": 1,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 0,
+     "col": 1,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 5,
+     "col": 2,
+     "was_hit": true
+    },
+    {
+     "type": "question",
+     "question": "Is any part of the purple ship in the lower left quadrant?",
+     "eig": 0.0
+    },
+    {
+     "type": "question",
+     "question": "Is there an unrevealed ship tile in the lower half?",
+     "eig": -1.1102230246251565e-16
+    },
+    {
+     "type": "move",
+     "row": 7,
+     "col": 3,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 6,
+     "col": 6,
+     "was_hit": false
+    },
+    {
+     "type": "question",
+     "question": "Is any part of the green ship in the upper half?",
+     "eig": -1.1102230246251565e-16
+    },
+    {
+     "type": "question",
+     "question": "Is there an unrevealed ship tile in the right half?",
+     "eig": -1.1102230246251565e-16
+    },
+    {
+     "type": "move",
+     "row": 3,
+     "col": 2,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 3,
+     "col": 3,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 4,
+     "col": 2,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 1,
+     "col": 4,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 1,
+     "col": 1,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 0,
+     "col": 4,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 2,
+     "col": 3,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 4,
+     "col": 1,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 2,
+     "col": 2,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 5,
+     "col": 4,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 4,
+     "col": 7,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 4,
+     "col": 4,
+     "was_hit": false
+    }
+   ],
+   "runtime_s": 2.4
+  },
+  {
+   "captain": "variant_weaker_leakfree_n50",
+   "board_id": "B18",
+   "board_idx": 17,
+   "seed": 2,
+   "metrics": {
+    "f1": 0.4912280701754386,
+    "precision": 0.35,
+    "recall": 0.8235294117647058,
+    "moves": 40.0,
+    "questions": 9.0,
+    "eig": 0.10699770071136681,
+    "redundant_qs": 0.6666666666666666,
+    "solved": 0.0
+   },
+   "turn_log": [
+    {
+     "type": "move",
+     "row": 3,
+     "col": 0,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 3,
+     "col": 4,
+     "was_hit": false
+    },
+    {
+     "type": "question",
+     "question": "Is any part of the green ship in the lower right quadrant?",
+     "eig": 0.46159156054841866
+    },
+    {
+     "type": "question",
+     "question": "Is any part of the green ship in the lower half?",
+     "eig": 0.42075806080710865
+    },
+    {
+     "type": "question",
+     "question": "Is any part of the green ship in the upper right quadrant?",
+     "eig": 0.08062965373051156
+    },
+    {
+     "type": "move",
+     "row": 2,
+     "col": 6,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 5,
+     "col": 6,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 2,
+     "col": 5,
+     "was_hit": false
+    },
+    {
+     "type": "question",
+     "question": "Is any part of the green ship in the left half?",
+     "eig": 3.131626286068112e-08
+    },
+    {
+     "type": "move",
+     "row": 0,
+     "col": 2,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 0,
+     "col": 0,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 5,
+     "col": 7,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 0,
+     "col": 6,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 5,
+     "col": 5,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 2,
+     "col": 4,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 7,
+     "col": 6,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 7,
+     "col": 2,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 2,
+     "col": 0,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 1,
+     "col": 0,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 6,
+     "col": 2,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 5,
+     "col": 3,
+     "was_hit": false
+    },
+    {
+     "type": "question",
+     "question": "Is there an unrevealed ship tile in row F?",
+     "eig": -1.1102230246251565e-16
+    },
+    {
+     "type": "move",
+     "row": 4,
+     "col": 0,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 4,
+     "col": 6,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 7,
+     "col": 5,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 0,
+     "col": 7,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 6,
+     "col": 7,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 1,
+     "col": 6,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 6,
+     "col": 1,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 0,
+     "col": 1,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 5,
+     "col": 2,
+     "was_hit": true
+    },
+    {
+     "type": "question",
+     "question": "Is any part of the purple ship in the lower left quadrant?",
+     "eig": 0.0
+    },
+    {
+     "type": "question",
+     "question": "Is there an unrevealed ship tile in the lower half?",
+     "eig": -1.1102230246251565e-16
+    },
+    {
+     "type": "move",
+     "row": 7,
+     "col": 3,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 6,
+     "col": 6,
+     "was_hit": false
+    },
+    {
+     "type": "question",
+     "question": "Is any part of the green ship in the upper half?",
+     "eig": -1.1102230246251565e-16
+    },
+    {
+     "type": "question",
+     "question": "Is there an unrevealed ship tile in the right half?",
+     "eig": -1.1102230246251565e-16
+    },
+    {
+     "type": "move",
+     "row": 3,
+     "col": 2,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 3,
+     "col": 3,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 4,
+     "col": 2,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 1,
+     "col": 4,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 1,
+     "col": 1,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 0,
+     "col": 4,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 2,
+     "col": 3,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 4,
+     "col": 1,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 2,
+     "col": 2,
+     "was_hit": true
+    },
+    {
+     "type": "move",
+     "row": 5,
+     "col": 4,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 4,
+     "col": 7,
+     "was_hit": false
+    },
+    {
+     "type": "move",
+     "row": 4,
+     "col": 4,
+     "was_hit": false
+    }
+   ],
+   "runtime_s": 2.46
+  }
+ ]
+}
