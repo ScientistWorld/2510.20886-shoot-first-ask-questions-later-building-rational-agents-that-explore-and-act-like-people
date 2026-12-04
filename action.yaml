@@ -1,8 +1,6 @@
 # Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends.
-action: submit
-gpus: 0
-test: false
+action: done
 milestone: secondary_claims
-notes: "Hardening job (CPU): smoke test, reference Captains on train (paper boards) and hidden test, shortcuts, honest better/weaker variants and brute-force inference through the hidden test, summary + validate."
+notes: "Hardened CaptainQA: hidden test plays 240 secret boards itself (evaluator-computed F1/EIG/win rate, fail-closed); paper's SMC Bayes-QMD restored (F1 0.782 vs paper 0.764/0.782; greedy 0.592, random 0.301); better variant +0.021+-0.005 F1 ranks above, weaker below; all REDTEAM shortcuts closed; SpotterQA/Guess Who unscored (no LM). See HARDENING.md."
