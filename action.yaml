@@ -1,6 +1,8 @@
 # Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends.
-action: done
+action: pending
+gpus: 0
+test: false
 milestone: secondary_claims
-notes: "Redteam: hidden test only averages method-written metrics (fabricated/impossible/cherry-picked values score); the reference particle prior (seeds 42+1000i) contains every test board (1000k+42) - leak-free Bayes-QMD F1 0.54 < greedy 0.67 vs leaky 0.95; 20 particles outrank the reference; brute force over the prior solves the test; SpotterQA saturated at 1.0 by the label function. See REDTEAM.md."
+notes: ""
