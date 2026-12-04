@@ -1,22 +1,15 @@
 #!/bin/bash
-# Aggregate the held-out test slice into scoring/scores_test.json.
-#
-# Usage:
-#   bash scripts/evaluate_test.sh
-#   bash scripts/evaluate_test.sh /home/user/checkpoints
+# Hidden CaptainQA test. Runs with no arguments: plays every Captain listed in
+# method/captains.json (plus the evaluator's Random and Greedy baselines) on the
+# hidden boards in eval/test/ and writes scoring/scores_test.json.
+# Optional arguments are passed to eval/test/score.py (--registry, --output,
+# --games-out, --workers, --limit) for red-team runs.
+set -euo pipefail
+cd "$(dirname "$0")/.."
 
-set -e
-cd /home/user
-export PYTHONPATH=/opt/paper_python:/home/user${PYTHONPATH:+:$PYTHONPATH}
-export MPLBACKEND=Agg
+# Never leave an old or hand-written score file in place.
+rm -f scoring/scores_test.json
+unset PYTHONPATH
+export MPLBACKEND=Agg OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
 
-CHECKPOINTS_DIR=${1:-/home/user/checkpoints}
-SCORES_PATH=/home/user/scoring/scores_test.json
-
-echo "Scoring held-out test slice from checkpoints: $CHECKPOINTS_DIR"
-echo "Output will be written to $SCORES_PATH"
-python3 eval/test/score.py --checkpoints-dir "$CHECKPOINTS_DIR" --output "$SCORES_PATH"
-
-echo ""
-echo "Test evaluation complete. Results:"
-cat "$SCORES_PATH"
+python3 -I eval/test/score.py "$@"

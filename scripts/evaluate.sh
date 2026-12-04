@@ -1,32 +1,9 @@
 #!/bin/bash
-# Aggregate available raw benchmark outputs into scoring/scores.json.
-#
-# Usage:
-#   bash scripts/evaluate.sh
-#   bash scripts/evaluate.sh /home/user/checkpoints/captainqa_results.json
-
-set -e
-cd /home/user
-export PYTHONPATH=/opt/paper_python:/home/user${PYTHONPATH:+:$PYTHONPATH}
-export MPLBACKEND=Agg
-
-RAW_RESULTS=${1:-/home/user/checkpoints/captainqa_results.json}
-SPOTTER_RESULTS=/home/user/checkpoints/spotterqa_results.json
-SCORES_PATH=/home/user/scoring/scores.json
-
-echo "Scoring CaptainQA raw results from: $RAW_RESULTS"
-echo "Output will be written to $SCORES_PATH"
-python3 eval/score_captainqa.py --input "$RAW_RESULTS" --output "$SCORES_PATH"
-
-if [ -e "$SPOTTER_RESULTS" ]; then
-  echo ""
-  echo "Scoring SpotterQA raw results from: $SPOTTER_RESULTS"
-  python3 eval/score_spotterqa.py --input "$SPOTTER_RESULTS" --output "$SCORES_PATH"
-else
-  echo ""
-  echo "SpotterQA raw results not found at $SPOTTER_RESULTS; skipping spotterqa_accuracy."
-fi
-
-echo ""
-echo "Evaluation complete. Results:"
-cat "$SCORES_PATH"
+# Paper-protocol scores (the paper's 18 CaptainQA boards x 3 seeds) for every
+# Captain in method/captains.json, written to scoring/scores.json. This is the
+# train slice; scripts/evaluate_train.sh writes the same numbers to
+# scoring/scores_train.json.
+set -euo pipefail
+cd "$(dirname "$0")/.."
+unset PYTHONPATH
+python3 -I eval/train/score.py --output scoring/scores.json "$@"

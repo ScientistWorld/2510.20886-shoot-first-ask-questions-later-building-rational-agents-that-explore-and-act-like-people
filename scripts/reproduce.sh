@@ -1,39 +1,13 @@
 #!/bin/bash
-# End-to-end reproduction for the offline Battleship evaluation path.
-# Runs CaptainQA and SpotterQA method artifact generation, then scores outputs
-# through the method-agnostic eval/ scorers.
-
+# End-to-end reproduction: score the reference Captains (method/captains.json)
+# and the evaluator baselines on the train slice (the paper's boards) and on the
+# hidden test slice, then validate the workspace. No training is involved.
 set -euo pipefail
-cd /home/user
-
-export BATTLESHIP_LLM_BACKEND=${BATTLESHIP_LLM_BACKEND:-local}
-export PYTHONPATH=/opt/paper_python:/home/user${PYTHONPATH:+:$PYTHONPATH}
-export TRANSFORMERS_OFFLINE=1
-export HF_HUB_OFFLINE=1
-export MPLBACKEND=Agg
-
-echo "===== Full Reproduction Pipeline ====="
-echo "Started at: $(date)"
-
-echo ""
-echo "=== Running CaptainQA experiments ==="
-# Run the non-leaking offline CaptainQA SMC reproduction path.
-python3 method/run_captainqa.py \
-  --captains random greedy bayes_qm bayes_qmd \
-  --boards B01 B02 B03 B04 B05 B06 B07 B08 B09 B10 B11 B12 B13 B14 B15 B16 B17 B18 \
-  --seeds 0 1 2 \
-  --output /home/user/checkpoints/captainqa_results.json
-
-echo ""
-echo "=== Running SpotterQA experiments ==="
-# Run SpotterQA to demonstrate code-generation improvement
-python3 method/run_spotterqa.py
-
-echo ""
-echo "=== Scoring and validating results ==="
-bash scripts/evaluate.sh
-python3 validate.py --compare
-
-echo ""
-echo "===== Reproduction Complete ====="
-echo "Finished at: $(date)"
+cd "$(dirname "$0")/.."
+mkdir -p checkpoints
+echo "===== Reproduction started $(date) ====="
+bash scripts/evaluate_train.sh --games-out checkpoints/games_train_reference.json
+cp scoring/scores_train.json scoring/scores.json
+bash scripts/evaluate_test.sh --games-out checkpoints/games_test_reference.json
+python3 validate.py
+echo "===== Reproduction finished $(date) ====="

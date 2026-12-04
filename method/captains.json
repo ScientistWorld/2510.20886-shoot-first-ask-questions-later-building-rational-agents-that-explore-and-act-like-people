@@ -1,0 +1,7 @@
+{
+  "captains": {
+    "bayes_qmd": {"command": ["python3", "method/captain_agent.py", "--strategy", "bayes_qmd"]},
+    "bayes_qm": {"command": ["python3", "method/captain_agent.py", "--strategy", "bayes_qm"]},
+    "bayes_m": {"command": ["python3", "method/captain_agent.py", "--strategy", "bayes_m"]}
+  }
+}

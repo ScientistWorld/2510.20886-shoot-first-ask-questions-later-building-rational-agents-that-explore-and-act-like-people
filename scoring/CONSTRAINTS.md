@@ -1,39 +1,25 @@
 # Scientist Constraints
 
-These constraints define what must stay fixed so that score improvements reflect better methodology rather than an easier benchmark.
+These keep improvements honest: a better score must come from a better Captain, not an easier or leakier game.
 
-## Shared Rules
+## Fixed (enforced by the evaluator)
 
-- Do not modify the evaluation code, scoring formulas, reference schema, or target data to improve a method's score.
-- Do not read hidden target labels during decision making except through the observations made available by the task.
-- Do not use paid APIs or network calls at evaluation time.
-- Report per-method results. Do not average unrelated models or strategies together to inflate a score.
-- Produce raw outputs in the schemas consumed by `scripts/evaluate.sh`, `scripts/evaluate_train.sh`, and `scripts/evaluate_test.sh`.
+- Board prior, train boards (paper B01–B18 × 3 seeds) and hidden test boards; game seeds; Spotter noise (BSC, ε = 0.1, the same flip sequence for every Captain).
+- Budgets: 15 questions, 40 shots. A 16th question, a shot at a revealed tile, a malformed reply or question, or a crash forfeits the game. A forfeit is scored as the worst game.
+- The question language and its interpreter. Questions are data interpreted by the evaluator, never code run next to the true board.
+- The baselines (`random`, `greedy`), the win-rate opponent (`greedy`), and the EIG measurement (1000 conditioned prior samples, ε = 0.1).
 
-## CaptainQA
+## Rules for methods
 
-- Use the standard 8 x 8 board and ship-placement rules in the local evaluator.
-- Keep the board set, random seeds, move budget, and question budget fixed for all compared methods.
-- Keep the spotter fixed across captain conditions.
-- A captain may use public game history, shot outcomes, and answers to its own questions. It may not inspect the hidden board directly.
-- Improvements should target better question choice, answer use, action choice, or decision timing under the same information boundary.
+- A Captain may use only what the protocol sends it: the partial board, the ship tracker, its question/answer history and its budgets. It must not read the hidden boards or anything under `eval/test/`, nor inspect the evaluator process.
+- The train boards are public. Memorising them does not transfer: the hidden test uses fresh boards from the same prior.
+- Keep the registry names `bayes_qmd`, `bayes_qm` and `bayes_m` (expected names that are missing are scored as failed). Put your improved Captain under `bayes_qmd`, or add it under a new name next to them.
+- Do not edit `eval/`, `scoring/reference.json` or the scripts to change a score. The hidden test uses its own frozen engine in `eval/test/`.
+- No network access at evaluation time.
+- Captains run without a wall-clock limit. Extra computation per turn (more samples, more candidate questions, deeper lookahead) is allowed and is part of the science.
 
-## SpotterQA
+## Compliance checklist
 
-- Use the same board-question examples for every answerer.
-- The answerer may inspect the full board because that is the role being evaluated.
-- The answer must be a yes/no decision for the provided question.
-
-## Guess Who?
-
-- Use `data/guesswho_entities.json` as the fixed roster for the local offline benchmark.
-- Keep the target sequence, question budget, allowed question set, and answer function fixed across methods.
-- The agent may use only answers to its asked questions before making the final identity guess.
-
-## Compliance Checklist
-
-- [ ] Same data split and seeds as the baseline scores.
-- [ ] Same hidden-information boundary as the task definition.
-- [ ] Same budgets and stopping rules.
-- [ ] Same raw-output format expected by the evaluation scripts.
-- [ ] No evaluator, data, or reference-score edits used to manufacture an improvement.
+- [ ] `bash scripts/evaluate_train.sh` runs your Captains with no forfeits (see `_diagnostics`).
+- [ ] Your Captains read nothing but the protocol messages.
+- [ ] No evaluator, data or reference edits.

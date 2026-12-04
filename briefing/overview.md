@@ -1,17 +1,29 @@
 # Overview
 
 - **Paper ID:** 2510.20886
-- **Title:** Shoot First, Ask Questions Later? Building Rational Agents That Explore and Act Like People
-- **Domain:** Language Model Agents / Bayesian Experimental Design / Information-Seeking Games
-- **TL;DR:** The paper introduces Bayesian Experimental Design strategies (Bayes-Q/M/D) that use Sequential Monte Carlo particle filtering to dramatically improve LLM agents' ability to ask informative questions and make strategic decisions in a Battleship information-seeking game.
+- **Title:** Shoot First, Ask Questions Later? Building Rational Agents That Explore and Act Like People (Grand, Pepe, Tenenbaum, Andreas)
+- **Domain:** information-seeking agents, Bayesian experimental design, sequential Monte Carlo
+- **Gym task:** CaptainQA. Play Collaborative Battleship as the Captain, against a noisy Spotter, under the paper's rules and on the paper's board distribution.
 
-## Short Summary
+## Paper summary
 
-The paper studies whether LLM agents can ask good questions and make strategic decisions in dynamic environments. It introduces Collaborative Battleship, a two-player game where a Captain must balance asking yes/no questions (exploration) with shooting tiles (exploitation) to sink hidden ships. The key contribution is a set of Bayesian strategies built on Sequential Monte Carlo (SMC) approximation: **Bayes-Q** selects questions maximizing Expected Information Gain (EIG), **Bayes-M** selects moves maximizing posterior hit probability, and **Bayes-D** uses one-step lookahead to decide when to explore vs. exploit. These strategies boost weak LMs (Llama-4-Scout) from 0.367 to 0.764 F1, surpassing human average (0.615). Additionally, code generation in the Spotter role boosts question-answering accuracy by 14.7 percentage points across 15 models. The approach generalizes to the Guess Who? game.
+A Captain finds four hidden ships on an 8×8 board. Each turn it either shoots a tile or asks a yes/no question, within 15 questions and 40 shots. The paper casts this as Bayesian experimental design:
 
-## Key Results
+- an SMC belief over boards,
+- Bayes-Q: ask the candidate question with the highest expected information gain,
+- Bayes-M: shoot the tile most likely to hold a ship,
+- Bayes-D: ask only if a one-step lookahead says the answer will improve the next shot enough.
 
-- **Bayes-QMD on Battleship**: Llama-4-Scout + Bayes-QMD achieves F1=0.764 vs. LM-only F1=0.367 (+0.397 F1); GPT-4o + Bayes-QMD achieves F1=0.782 vs. LM-only F1=0.450 (+0.332 F1). The Bayes-QM ablation reaches 0.741 for Llama-4-Scout.
-- **Code generation for Spotter**: +14.7pp accuracy over base LM across 15 models (GPT-4.1: 75.2%→90.9%; Claude 4 Opus: 86.8%→94.4%)
-- **Generalization to Guess Who?**: Llama-4-Scout success rate 0.300→0.724 (+42.4pp); GPT-4o 0.617→0.900 (+28.3pp)
-- **Inference scaling**: EIG improves with more question samples; up to 94.2% of the info-theoretic ceiling achieved
+With these strategies, weak LMs go from near-random to above human level. Llama-4-Scout rises from 0.367 to 0.764 F1 and GPT-4o from 0.450 to 0.782, against greedy 0.614 and random 0.317. Bayes-Q raises the EIG of the questions asked to as much as 94% of the 0.531-bit ceiling and nearly eliminates redundant questions. The paper also reports a SpotterQA study, in which LMs answer human questions better by writing code, and a Guess Who? transfer study.
+
+## What this gym reproduces and scores
+
+The CaptainQA experiment is reproduced without a language model:
+
+- the paper's board prior and its 18 human-study boards,
+- its budgets and noise model,
+- its SMC belief, Bayes-M, Bayes-Q (k = 10 sampled candidate questions) and Bayes-D (γ = 0.95).
+
+The evaluator plays every Captain itself: on the paper's 18 boards × 3 seeds (train), and on 240 hidden boards from the same prior (test).
+
+SpotterQA and Guess Who? are LM experiments and are not scored. Their paper numbers are kept in `scoring/reference.json` under `_paper_context`.

@@ -1,27 +1,26 @@
 # Research Direction
 
-## Problem Space
+## Problem space
 
-This gym is about strategic information seeking with yes/no questions. Future scientists should improve agents that infer hidden states from limited observations, ask useful questions, and decide when to act.
+Strategic information seeking: an agent forms a belief over a large hidden hypothesis space (about 2^30 Battleship boards), asks yes/no questions to a noisy informant, and acts on what it learns, under fixed budgets.
 
-The acceptable research direction is broad within that space: a scientist may improve question generation, question ranking, answer grounding, uncertainty tracking, action selection, stopping decisions, or transfer to related yes/no hypothesis games.
+## In scope
 
-## In Scope
+- Better beliefs: more or better samples, exact or smarter inference, rejuvenation, and inferring the Spotter's reliability instead of assuming it.
+- Better questions: proposal mechanisms that find high-EIG questions, questions chosen for their value to the next shots rather than for raw information, and avoiding redundant questions.
+- Better decisions: when to ask and when to shoot. Examples are multi-step lookahead, budget-aware planning, and value-of-information rules that use all 15 questions well.
+- Better shooting: targeting that accounts for ship lengths, the sunk-ship structure and the remaining budget.
 
-- Better strategies for choosing which yes/no question to ask next.
-- Better ways to use noisy or partial answers while maintaining the task's information boundary.
-- Better action policies that convert gathered information into correct and efficient decisions.
-- Better calibration of when to ask more questions versus when to act.
-- Generalization studies on fixed-rule yes/no identification games, including the provided Guess Who? benchmark.
+## Out of bounds
 
-## Out of Bounds
+- Reading the hidden boards, the evaluator's memory or files, or anything under `eval/test/`.
+- Changing rules, budgets, the Spotter, the question language, the boards, the baselines or the scoring.
+- Gaming a metric while failing the task. For example, asking maximally informative questions but shooting blindly scores far below the reference.
 
-- Changing board sizes, ship rules, rosters, answer functions, budgets, or scoring formulas to make the benchmark easier.
-- Reading hidden labels, target boards, or target identities before the method would legitimately observe them.
-- Optimizing for an unimportant metric while degrading the primary task metric or violating constraints.
-- Replacing the benchmark with a different task family that no longer evaluates yes/no information seeking.
-- Using paid APIs or evaluation-time internet access.
+## Where the reference falls short
 
-## Practical Guidance
+- Its candidate questions are 10 random draws from a fixed generator.
+- Its decision rule is myopic (one step, γ = 0.95).
+- Its belief uses 1000 fresh samples per turn and a fixed ε.
 
-Meaningful improvements should be visible in `scoring/scores.json` as higher primary metrics with stable or improved constraint metrics. For CaptainQA, this usually means higher `f1` and `win_rate` without excessive questions or redundant questions. For SpotterQA, it means higher answer accuracy on the same examples. For Guess Who?, it means higher final success on the same roster and target sequence.
+F1 is far from its bound of 1.0, so there is room to improve. `HARDENING.md` lists variants that already score above and below the reference.

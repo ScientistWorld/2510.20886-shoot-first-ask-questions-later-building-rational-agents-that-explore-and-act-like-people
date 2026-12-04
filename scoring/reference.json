@@ -1,18 +1,50 @@
 {
   "experiments": {
     "captainqa_overall": {
-      "description": "CaptainQA: full-game Battleship performance over 54 games (18 boards x 3 seeds) with a fixed high-quality spotter. The table compares question-asking and action-selection strategies under the same rules and budgets.",
-      "weight": 0.5,
+      "description": "CaptainQA (paper Sec. 4.3): full Collaborative Battleship games on 8x8 boards with four ships (R, G, P, O; lengths 2-5), at most 15 yes/no questions and 40 shots, and a fixed Spotter that answers through a binary symmetric channel with eps = 0.1. The hidden test plays 150 boards drawn from the paper's board prior; the train slice is the paper's own 18 boards x 3 seeds. Every number is computed by the evaluator from the games it plays with each Captain.",
+      "weight": 1.0,
       "primary_metric": "f1",
       "metrics": {
-        "f1": {"higher_is_better": true, "coefficient": 1.0, "description": "Primary board-cell detection quality after the Captain's moves."},
-        "precision": {"higher_is_better": true, "coefficient": 0.3, "description": "Rewards finding ship cells without excessive false positives."},
-        "recall": {"higher_is_better": true, "coefficient": 0.3, "description": "Rewards recovering the full hidden ship layout."},
-        "moves": {"higher_is_better": false, "coefficient": -0.1, "description": "Penalizes methods that achieve quality only by spending more attack moves."},
-        "questions": {"higher_is_better": false, "coefficient": -0.05, "description": "Penalizes methods that spend more yes/no questions for the same outcome."},
-        "eig": {"higher_is_better": true, "coefficient": 0.5, "description": "Measures whether asked questions are expected to reduce hidden-state uncertainty."},
-        "redundant_qs": {"higher_is_better": false, "coefficient": -0.5, "description": "Penalizes repeated or low-novelty questions that can game question count without adding information."},
-        "win_rate": {"higher_is_better": true, "coefficient": 0.3, "description": "Pairwise within-board comparison that rewards methods beating alternatives under identical boards and seeds."}
+        "f1": {
+          "higher_is_better": true,
+          "coefficient": 1.0,
+          "description": "Targeting score: F1 of the revealed tiles as ship/water classification at game end (paper's primary CaptainQA metric). Computed by the evaluator from the final board."
+        },
+        "win_rate": {
+          "higher_is_better": true,
+          "coefficient": 0.4,
+          "description": "Board-matched head-to-head against the evaluator's Greedy (MAP, never asks) Captain on the same board: sinking all ships in fewer moves wins, F1 breaks ties, a forfeit loses (paper's win-rate rule with a fixed opponent)."
+        },
+        "eig": {
+          "higher_is_better": true,
+          "coefficient": 0.4,
+          "description": "Mean expected information gain (bits, eps=0.1, ceiling 0.531) of the questions asked, measured by the evaluator's own posterior at the moment each question was asked."
+        },
+        "precision": {
+          "higher_is_better": true,
+          "coefficient": 0.2,
+          "description": "Hits / shots: rewards finding ships without wasted shots."
+        },
+        "moves": {
+          "higher_is_better": false,
+          "coefficient": 0.2,
+          "description": "Shots taken per game (max 40); fewer means the ships were sunk sooner."
+        },
+        "redundant_qs": {
+          "higher_is_better": false,
+          "coefficient": 0.2,
+          "description": "Fraction of asked questions whose answer was already determined under the evaluator's posterior (EIG = 0)."
+        },
+        "recall": {
+          "higher_is_better": true,
+          "coefficient": 0.1,
+          "description": "Fraction of ship tiles revealed by game end."
+        },
+        "questions": {
+          "higher_is_better": false,
+          "coefficient": 0.05,
+          "description": "Questions asked per game (max 15); a small cost on spending the question budget."
+        }
       },
       "results": {
         "human": {
@@ -28,10 +60,10 @@
         "random": {
           "type": "baseline",
           "f1": 0.317,
-          "precision": 0.210,
+          "precision": 0.21,
           "recall": 0.665,
-          "moves": 40.000,
-          "questions": 0.000,
+          "moves": 40.0,
+          "questions": 0.0,
           "eig": 0.0,
           "redundant_qs": 0.0
         },
@@ -41,7 +73,7 @@
           "precision": 0.456,
           "recall": 0.989,
           "moves": 28.778,
-          "questions": 0.000,
+          "questions": 0.0,
           "eig": 0.0,
           "redundant_qs": 0.0
         },
@@ -59,7 +91,7 @@
           "type": "proposed",
           "f1": 0.741,
           "precision": 0.601,
-          "recall": 1.000,
+          "recall": 1.0,
           "moves": 21.667,
           "questions": 13.907,
           "eig": 0.479,
@@ -69,17 +101,17 @@
           "type": "proposed",
           "f1": 0.764,
           "precision": 0.639,
-          "recall": 1.000,
-          "moves": 21.000,
+          "recall": 1.0,
+          "moves": 21.0,
           "questions": 14.981,
-          "eig": 0.490,
-          "redundant_qs": 0.000
+          "eig": 0.49,
+          "redundant_qs": 0.0
         },
         "bayes_m": {
           "type": "proposed",
           "f1": 0.685,
           "precision": 0.537,
-          "recall": 1.000,
+          "recall": 1.0,
           "moves": 24.926,
           "questions": 14.333,
           "eig": 0.266,
@@ -95,15 +127,74 @@
           "eig": 0.469,
           "redundant_qs": 0.002
         }
+      },
+      "_note": "results are the paper's Table 4 numbers (rows bayes_* and lm are Llama-4-Scout Captains; random and greedy are the paper's move-only baselines), on the same boards, budgets and F1 definition as this gym. This gym has no language model: its bayes_* Captains draw candidate questions from a fixed question generator instead of an LM, and its Bayes-M/Bayes-QM ask/shoot decision is the official repository's probabilistic stand-in (ask with p = 0.7). The paper reports win rates only as a heat map (Fig. 18), so no paper win_rate is listed.",
+      "_paper_results_gpt4o": {
+        "lm": {
+          "f1": 0.45,
+          "precision": 0.308,
+          "recall": 0.863,
+          "moves": 36.593,
+          "questions": 14.056,
+          "eig": 0.296,
+          "redundant_qs": 0.146
+        },
+        "bayes_q": {
+          "f1": 0.471,
+          "precision": 0.324,
+          "recall": 0.901,
+          "moves": 36.426,
+          "questions": 14.296,
+          "eig": 0.476,
+          "redundant_qs": 0.012
+        },
+        "bayes_m": {
+          "f1": 0.727,
+          "precision": 0.583,
+          "recall": 1.0,
+          "moves": 22.426,
+          "questions": 12.037,
+          "eig": 0.348,
+          "redundant_qs": 0.062
+        },
+        "bayes_qm": {
+          "f1": 0.753,
+          "precision": 0.615,
+          "recall": 1.0,
+          "moves": 21.074,
+          "questions": 11.556,
+          "eig": 0.501,
+          "redundant_qs": 0.003
+        },
+        "bayes_qmd": {
+          "f1": 0.782,
+          "precision": 0.659,
+          "recall": 1.0,
+          "moves": 20.074,
+          "questions": 14.963,
+          "eig": 0.513,
+          "redundant_qs": 0.0
+        }
       }
-    },
+    }
+  },
+  "_paper_context": {
+    "note": "Paper results for experiments this gym does not score. SpotterQA measures language models answering the BattleshipQA human questions (directly vs. by writing code); this gym has no language model and the human question labels are public, so no hidden SpotterQA test can be built. Guess Who? is the paper's transfer experiment with LM players; it is not reproduced here. Values are unchanged from the paper.",
     "spotterqa_accuracy": {
       "description": "SpotterQA: yes/no question-answering accuracy on BATTLESHIPQA board questions. Numbers come from Table 3 of the paper.",
       "weight": 0.3,
       "primary_metric": "accuracy",
       "metrics": {
-        "accuracy": {"higher_is_better": true, "coefficient": 1.0, "description": "Primary yes/no answer correctness on board-grounded SpotterQA questions."},
-        "balanced_accuracy": {"higher_is_better": true, "coefficient": 0.4, "description": "Catches shortcuts that exploit yes/no label imbalance rather than parsing the board question."}
+        "accuracy": {
+          "higher_is_better": true,
+          "coefficient": 1.0,
+          "description": "Primary yes/no answer correctness on board-grounded SpotterQA questions."
+        },
+        "balanced_accuracy": {
+          "higher_is_better": true,
+          "coefficient": 0.4,
+          "description": "Catches shortcuts that exploit yes/no label imbalance rather than parsing the board question."
+        }
       },
       "results": {
         "human": {
@@ -141,15 +232,31 @@
       "weight": 0.2,
       "primary_metric": "success_rate",
       "metrics": {
-        "success_rate": {"higher_is_better": true, "coefficient": 1.0, "description": "Final hidden-person identification success, the paper's headline Guess Who? outcome."},
-        "eig": {"higher_is_better": true, "coefficient": 0.7, "description": "Supporting transfer metric: measures information gain from selected yes/no questions."},
-        "redundant_qs": {"higher_is_better": false, "coefficient": 0.0, "description": "Diagnostic only in the current split because the checked-in runs are saturated at zero repeated questions."},
-        "questions": {"higher_is_better": false, "coefficient": 0.0, "description": "Diagnostic only in the current split because all checked-in strategies use the same question budget."}
+        "success_rate": {
+          "higher_is_better": true,
+          "coefficient": 1.0,
+          "description": "Final hidden-person identification success, the paper's headline Guess Who? outcome."
+        },
+        "eig": {
+          "higher_is_better": true,
+          "coefficient": 0.7,
+          "description": "Supporting transfer metric: measures information gain from selected yes/no questions."
+        },
+        "redundant_qs": {
+          "higher_is_better": false,
+          "coefficient": 0.0,
+          "description": "Diagnostic only in the current split because the checked-in runs are saturated at zero repeated questions."
+        },
+        "questions": {
+          "higher_is_better": false,
+          "coefficient": 0.0,
+          "description": "Diagnostic only in the current split because all checked-in strategies use the same question budget."
+        }
       },
       "results": {
         "llama4scout_lm": {
           "type": "baseline",
-          "success_rate": 0.300,
+          "success_rate": 0.3,
           "eig": 0.413
         },
         "llama4scout_bayes_qm": {
@@ -164,7 +271,7 @@
         },
         "gpt4o_bayes_qm": {
           "type": "proposed",
-          "success_rate": 0.900,
+          "success_rate": 0.9,
           "eig": 0.506
         }
       }

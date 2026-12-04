@@ -1,22 +1,13 @@
 #!/bin/bash
-# Aggregate the visible train slice into scoring/scores_train.json.
-#
-# Usage:
-#   bash scripts/evaluate_train.sh
-#   bash scripts/evaluate_train.sh /home/user/checkpoints
+# Visible CaptainQA train slice (the paper's 18 boards x 3 seeds). Plays every
+# Captain listed in method/captains.json plus the evaluator's baselines and
+# writes scoring/scores_train.json. Optional arguments are passed to
+# eval/train/score.py (--registry, --output, --games-out, --workers, --limit).
+set -euo pipefail
+cd "$(dirname "$0")/.."
 
-set -e
-cd /home/user
-export PYTHONPATH=/opt/paper_python:/home/user${PYTHONPATH:+:$PYTHONPATH}
-export MPLBACKEND=Agg
+rm -f scoring/scores_train.json
+unset PYTHONPATH
+export MPLBACKEND=Agg OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
 
-CHECKPOINTS_DIR=${1:-/home/user/checkpoints}
-SCORES_PATH=/home/user/scoring/scores_train.json
-
-echo "Scoring visible train slice from checkpoints: $CHECKPOINTS_DIR"
-echo "Output will be written to $SCORES_PATH"
-python3 eval/train/score.py --checkpoints-dir "$CHECKPOINTS_DIR" --output "$SCORES_PATH"
-
-echo ""
-echo "Train evaluation complete. Results:"
-cat "$SCORES_PATH"
+python3 -I eval/train/score.py "$@"
