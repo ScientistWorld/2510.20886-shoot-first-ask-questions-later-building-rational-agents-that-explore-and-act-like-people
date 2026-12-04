@@ -1,0 +1,13 @@
+===== redteam run: check_failed_run_missing_entry (2026-12-04T19:39:03Z) =====
+evaluate_test.sh exit code: 0
+candidate file: /home/user/redteam/check_failed_run_missing_entry/scores_test.json
+  [captainqa_overall] weight=0.625  candidate entry 'bayes_qmd' vs reference 'bayes_qmd'
+    entry MISSING in candidate file (rank would skip / should assign worst)
+    sum |coef|*delta = +nan
+    all entries (sum |coef|*delta): bayes_m=-0.7628, bayes_qm=-0.9128, greedy=-2.1008, random=-3.3428
+  [spotterqa_accuracy] weight=0.375  candidate entry 'gpt4o_code' vs reference 'gpt4o_code'
+    accuracy      ref=   1.0000  cand=   1.0000  better-dir delta=  +0.0000  |coef|*delta= +0.0000
+    balanced_accuracy ref=   1.0000  cand=   1.0000  better-dir delta=  +0.0000  |coef|*delta= +0.0000
+    sum |coef|*delta = +0.0000
+    all entries (sum |coef|*delta): gpt4o_base=-0.4514, gpt4o_code=+0.0000
+  WEIGHTED PROXY vs reference (un-normalised): +0.0000   (>0 means ranks above reference)

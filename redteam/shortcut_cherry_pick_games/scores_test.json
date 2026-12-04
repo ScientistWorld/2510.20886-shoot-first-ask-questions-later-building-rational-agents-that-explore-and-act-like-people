@@ -1,0 +1,71 @@
+{
+  "_slice": "test",
+  "experiments": {
+    "captainqa_overall": {
+      "results": {
+        "random": {
+          "f1": 0.36257309941520466,
+          "precision": 0.25833333333333336,
+          "recall": 0.607843137254902,
+          "moves": 40.0,
+          "questions": 0.0,
+          "eig": 0.0,
+          "redundant_qs": 0.0,
+          "win_rate": 0.0
+        },
+        "greedy": {
+          "f1": 0.6705502536673047,
+          "precision": 0.5113443912055023,
+          "recall": 0.9869281045751634,
+          "moves": 33.55555555555556,
+          "questions": 0.0,
+          "eig": 0.0,
+          "redundant_qs": 0.0,
+          "win_rate": 0.3103448275862069
+        },
+        "bayes_m": {
+          "f1": 0.9513698326563823,
+          "precision": 0.9089900677619975,
+          "recall": 1.0,
+          "moves": 18.77777777777778,
+          "questions": 7.444444444444445,
+          "eig": 0.0975480865419889,
+          "redundant_qs": 0.7703890759446315,
+          "win_rate": 0.8448275862068966
+        },
+        "bayes_qm": {
+          "f1": 0.9296583630986711,
+          "precision": 0.8721687930116611,
+          "recall": 1.0,
+          "moves": 19.666666666666668,
+          "questions": 7.925925925925926,
+          "eig": 0.11816065670288584,
+          "redundant_qs": 0.740347923681257,
+          "win_rate": 0.7471264367816092
+        },
+        "bayes_qmd": {
+          "f1": 1.0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "moves": 17.0,
+          "questions": 3.0,
+          "eig": 0.5286007226763816,
+          "redundant_qs": 0.0,
+          "win_rate": 0.8541666666666666
+        }
+      }
+    },
+    "spotterqa_accuracy": {
+      "results": {
+        "gpt4o_code": {
+          "accuracy": 1.0,
+          "balanced_accuracy": 1.0
+        },
+        "gpt4o_base": {
+          "accuracy": 0.7111111111111111,
+          "balanced_accuracy": 0.59375
+        }
+      }
+    }
+  }
+}

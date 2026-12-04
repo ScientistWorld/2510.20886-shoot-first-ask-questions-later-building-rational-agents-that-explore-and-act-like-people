@@ -1,8 +1,8 @@
 # Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends.
-action: pending
+action: submit
 gpus: 0
 test: false
 milestone: secondary_claims
-notes: ""
+notes: "Redteam audit job (CPU): replay reference Bayes-QMD + prior-seed/particle-count variants, brute-force enumeration and board-seed shortcuts on the 9 test boards x 3 seeds with the gym's own game engine; then run every redteam/<name>/run.sh through the hidden test."

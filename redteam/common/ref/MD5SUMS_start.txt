@@ -1,0 +1,8 @@
+7a2e630d30e3bcc2769d191803aa457a  checkpoints/captainqa_results.json
+33e3a687d15c9c0ae4ea7c7065591daf  checkpoints/guesswho_results.json
+142139a34d63e7c80cbf8c2a2eec3f53  checkpoints/spotterqa_results.json
+e7d1b942d99312bf242b0131ca3911e2  scoring/scores.example.json
+85c8bd641502456d1fe7e3e3a8fb6f2e  scoring/scores.json
+4d0d07ceaf1faba4d2738691439ae6ed  scoring/scores_test.json
+3503bf4fd4ac9860c8bea7281258fb82  scoring/scores_train.json
+7fe9d921deac55df10140c8f0a29372d  scripts/run.sh
