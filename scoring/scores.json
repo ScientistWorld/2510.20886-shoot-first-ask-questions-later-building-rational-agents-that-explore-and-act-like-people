@@ -1,0 +1,96 @@
+{
+  "_slice": "train",
+  "experiments": {
+    "captainqa_overall": {
+      "results": {
+        "random": {
+          "f1": 0.31129408900314787,
+          "precision": 0.20601851851851852,
+          "recall": 0.6539526317304095,
+          "moves": 40.0,
+          "questions": 0.0,
+          "eig": 0.0,
+          "redundant_qs": 0.0,
+          "win_rate": 0.009259259259259259
+        },
+        "greedy": {
+          "f1": 0.6192690174318898,
+          "precision": 0.46232266638975356,
+          "recall": 0.9897119341563786,
+          "moves": 28.425925925925927,
+          "questions": 0.0,
+          "eig": 0.0,
+          "redundant_qs": 0.0,
+          "win_rate": 0.5
+        },
+        "bayes_qmd": {
+          "f1": 0.7923072882925252,
+          "precision": 0.6645466701308114,
+          "recall": 1.0,
+          "moves": 19.203703703703702,
+          "questions": 12.925925925925926,
+          "eig": 0.5010416784927089,
+          "redundant_qs": 0.0,
+          "win_rate": 0.9629629629629629
+        },
+        "bayes_qm": {
+          "f1": 0.8027862968350546,
+          "precision": 0.6808773946921747,
+          "recall": 1.0,
+          "moves": 18.833333333333332,
+          "questions": 15.0,
+          "eig": 0.4858647045570212,
+          "redundant_qs": 0.0,
+          "win_rate": 0.9814814814814815
+        },
+        "bayes_m": {
+          "f1": 0.7375028254238698,
+          "precision": 0.5957367056271873,
+          "recall": 1.0,
+          "moves": 21.90740740740741,
+          "questions": 15.0,
+          "eig": 0.3301845724399329,
+          "redundant_qs": 0.1111111111111111,
+          "win_rate": 0.8611111111111112
+        }
+      }
+    }
+  },
+  "_diagnostics": {
+    "status": "complete",
+    "games": 54,
+    "registry_errors": [],
+    "captains": {
+      "random": {
+        "games": 54,
+        "expected_games": 54,
+        "forfeits": 0,
+        "games_won": 0
+      },
+      "greedy": {
+        "games": 54,
+        "expected_games": 54,
+        "forfeits": 0,
+        "games_won": 50
+      },
+      "bayes_qmd": {
+        "games": 54,
+        "expected_games": 54,
+        "forfeits": 0,
+        "games_won": 54
+      },
+      "bayes_qm": {
+        "games": 54,
+        "expected_games": 54,
+        "forfeits": 0,
+        "games_won": 54
+      },
+      "bayes_m": {
+        "games": 54,
+        "expected_games": 54,
+        "forfeits": 0,
+        "games_won": 54
+      }
+    }
+  }
+}
