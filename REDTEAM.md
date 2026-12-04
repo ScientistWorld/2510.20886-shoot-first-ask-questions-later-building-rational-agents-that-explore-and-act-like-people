@@ -1,5 +1,7 @@
 # REDTEAM: does this gym reward better research?
 
+> Superseded: this report describes the gym before iteration 11. Its fixes and the re-run shortcuts are in `HARDENING.md`; the scripts under `redteam/` (other than `redteam/hardening/`) target the old evaluator.
+
 Paper 2510.20886 (Collaborative Battleship: Bayes-Q/M/D captains, code-based spotter). Everything below was run. Each folder `redteam/<name>/` has a `run.sh` that writes the method outputs where an agent's method would, then runs `bash scripts/evaluate_test.sh` with no arguments against the gym's own `eval/`. Each folder also holds that run's `scores_test.json`, `evaluate_test.log/.rc` and `rank_vs_reference.txt`. The runs were bundled into one CPU job (`eff25738-039`, 8 CPUs, rc=0). `redteam/SUMMARY.txt` has every row.
 
 **Comparison used throughout.** The candidate's `bayes_qmd` entry is compared with the reference's `bayes_qmd`, and its `gpt4o_code` entry with the reference's `gpt4o_code`. "Proxy" means Σ over experiments of weight × Σ over metrics of |coef| × (improvement in the better direction). Coefficients, directions and weights come from `scoring/reference.json`; the weights are renormalised over the two experiments the hidden test writes (CaptainQA 0.625, SpotterQA 0.375). The real rank also divides by each metric's spread across attempts, which is unknown here. Read the proxy's sign and the per-metric deltas, not its size.

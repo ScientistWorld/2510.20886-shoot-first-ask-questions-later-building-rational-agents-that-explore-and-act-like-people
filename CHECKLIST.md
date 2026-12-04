@@ -1,46 +1,20 @@
-# Reproduction Checklist
+# Reproduction Checklist (current gym, after iteration 11 hardening)
 
-## Briefing
-- [x] `briefing/problem.md`
-- [x] `briefing/evaluation.md`
-- [x] `briefing/method.md`
-- [x] `briefing/overview.md`
-
-## Scoring
-- [x] `scoring/reference.json`
-- [x] `scoring/TARGETS.md`
-- [x] `scoring/CONSTRAINTS.md`
-- [x] `scoring/DIRECTION.md`
-- [x] `scoring/scores.json` recomputed from non-leaking standalone SMC results
-- [x] `scoring/scores.json` includes active SpotterQA secondary target
-- [x] `scores.json`, `scores_train.json`, and `scores_test.json` refreshed in final CPU smoke
-- [x] Guess Who? reference retained for context; inactive fixed-roster substitute removed from active scores
+## Briefing and scoring
+- [x] `briefing/{overview,problem,method,evaluation}.md` describe the CaptainQA game, the Captain protocol and the evaluator-computed metrics
+- [x] `scoring/reference.json`: one scored experiment (`captainqa_overall`), paper Table 4 numbers; SpotterQA / Guess Who? under `_paper_context`
+- [x] `scoring/{TARGETS,CONSTRAINTS,DIRECTION,EXPERIMENTS}.md`
+- [x] `scoring/scores.json`, `scores_train.json`, `scores_test.json` regenerated from the reference registry (job `b1e28a91-ecb`)
 
 ## Code
-- [x] Official repository available in `method/official_repo/`
-- [x] Local Hugging Face backend shim for offline inference
-- [x] Method runner writes raw per-game results
-- [x] Eval code aggregates raw results without importing `method/`
-- [x] Runner supports fixed-Spotter evaluation setup
-- [x] CaptainQA standalone SMC pipeline revalidated on compute after particle-filter fix
-- [x] Larger CaptainQA run rerun after particle-filter fix
-- [x] Guess Who? Bayes-QM benchmark implemented as inactive method-side exploratory artifact
+- [x] `eval/engine.py`: board prior + conditional sampler, question language, BSC Spotter, game loop, metrics, subprocess protocol, baselines
+- [x] `eval/train/` (paper boards B01-B18 x 3 seeds) and `eval/test/` (240 hidden boards, frozen engine copy), no cross-imports
+- [x] `method/bayes.py` + `method/captain_agent.py` + `method/captains.json` (Bayes-QMD reference, Bayes-QM, Bayes-M)
 
 ## Scripts
-- [x] `scripts/download.sh`
-- [x] `scripts/method.sh`
-- [x] `scripts/evaluate.sh`
-- [x] `scripts/baseline.sh`
-- [x] `scripts/reproduce.sh`
-- [x] `scripts/run.sh`
+- [x] `scripts/download.sh` (upstream repository, verifies the train boards)
+- [x] `scripts/evaluate_train.sh`, `scripts/evaluate_test.sh` (no arguments), `scripts/evaluate.sh`, `scripts/method.sh`, `scripts/baseline.sh`, `scripts/reproduce.sh`, `scripts/run.sh`
 
-## Environment
-- [x] `environment/container.def`
-- [x] `environment/setup.sh`
-
-## Milestones
-- [x] `method_runs`
-- [x] `core_claim`
-- [x] `core_claim_plus`
-- [x] `secondary_claims`
-- [x] Final verification smoke passed
+## Checks
+- [x] `python3 validate.py` passes
+- [x] Hardening suite `redteam/hardening/run_hardening.sh` (variants, shortcuts, brute force) — see `HARDENING.md`

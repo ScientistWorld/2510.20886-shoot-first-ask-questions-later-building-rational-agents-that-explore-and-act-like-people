@@ -1,137 +1,187 @@
 # Overview
 
 - **Paper ID:** 2510.20886
-- **Title:** Shoot First, Ask Questions Later? Building Rational Agents That Explore and Act Like People
-- **Domain:** Language Model Agents / Bayesian Experimental Design / Information-Seeking Games
-- **TL;DR:** The paper introduces Bayesian Experimental Design strategies (Bayes-Q/M/D) that use Sequential Monte Carlo particle filtering to dramatically improve LLM agents' ability to ask informative questions and make strategic decisions in a Battleship information-seeking game.
+- **Title:** Shoot First, Ask Questions Later? Building Rational Agents That Explore and Act Like People (Grand, Pepe, Tenenbaum, Andreas)
+- **Domain:** information-seeking agents, Bayesian experimental design, sequential Monte Carlo
+- **Gym task:** CaptainQA. Play Collaborative Battleship as the Captain, against a noisy Spotter, under the paper's rules and on the paper's board distribution.
 
-## Short Summary
+## Paper summary
 
-The paper studies whether LLM agents can ask good questions and make strategic decisions in dynamic environments. It introduces Collaborative Battleship, a two-player game where a Captain must balance asking yes/no questions (exploration) with shooting tiles (exploitation) to sink hidden ships. The key contribution is a set of Bayesian strategies built on Sequential Monte Carlo (SMC) approximation: **Bayes-Q** selects questions maximizing Expected Information Gain (EIG), **Bayes-M** selects moves maximizing posterior hit probability, and **Bayes-D** uses one-step lookahead to decide when to explore vs. exploit. These strategies boost weak LMs (Llama-4-Scout) from 0.367 to 0.764 F1, surpassing human average (0.615). Additionally, code generation in the Spotter role boosts question-answering accuracy by 14.7 percentage points across 15 models. The approach generalizes to the Guess Who? game.
+A Captain finds four hidden ships on an 8×8 board. Each turn it either shoots a tile or asks a yes/no question, within 15 questions and 40 shots. The paper casts this as Bayesian experimental design:
 
-## Key Results
+- an SMC belief over boards,
+- Bayes-Q: ask the candidate question with the highest expected information gain,
+- Bayes-M: shoot the tile most likely to hold a ship,
+- Bayes-D: ask only if a one-step lookahead says the answer will improve the next shot enough.
 
-- **Bayes-QMD on Battleship**: Llama-4-Scout + Bayes-QMD achieves F1=0.764 vs. LM-only F1=0.367 (+0.397 F1); GPT-4o + Bayes-QMD achieves F1=0.782 vs. LM-only F1=0.450 (+0.332 F1). The Bayes-QM ablation reaches 0.741 for Llama-4-Scout.
-- **Code generation for Spotter**: +14.7pp accuracy over base LM across 15 models (GPT-4.1: 75.2%→90.9%; Claude 4 Opus: 86.8%→94.4%)
-- **Generalization to Guess Who?**: Llama-4-Scout success rate 0.300→0.724 (+42.4pp); GPT-4o 0.617→0.900 (+28.3pp)
-- **Inference scaling**: EIG improves with more question samples; up to 94.2% of the info-theoretic ceiling achieved
+With these strategies, weak LMs go from near-random to above human level. Llama-4-Scout rises from 0.367 to 0.764 F1 and GPT-4o from 0.450 to 0.782, against greedy 0.614 and random 0.317. Bayes-Q raises the EIG of the questions asked to as much as 94% of the 0.531-bit ceiling and nearly eliminates redundant questions. The paper also reports a SpotterQA study, in which LMs answer human questions better by writing code, and a Guess Who? transfer study.
 
----
+## What this gym reproduces and scores
+
+The CaptainQA experiment is reproduced without a language model:
+
+- the paper's board prior and its 18 human-study boards,
+- its budgets and noise model,
+- its SMC belief, Bayes-M, Bayes-Q (k = 10 sampled candidate questions) and Bayes-D (γ = 0.95).
+
+The evaluator plays every Captain itself: on the paper's 18 boards × 3 seeds (train), and on 240 hidden boards from the same prior (test).
+
+SpotterQA and Guess Who? are LM experiments and are not scored. Their paper numbers are kept in `scoring/reference.json` under `_paper_context`.
 
 # Problem Definition
 
-## Research Question
+## Research question
 
-How well can agents gather information through yes/no questions and use the answers to make decisions under uncertainty? The environment evaluates three abilities:
+How well can an agent seek information strategically: ask yes/no questions that reduce its uncertainty about a hidden state, turn the answers into good actions, and decide when to ask and when to act, all under a fixed budget and with an imperfect informant?
 
-- ask questions that reduce uncertainty about a hidden state,
-- answer grounded yes/no questions accurately when given the hidden state,
-- balance information gathering against acting within a fixed budget.
+## Collaborative Battleship (CaptainQA)
 
-The problem is intentionally framed around game-like settings because the hidden state, legal actions, and success conditions are unambiguous.
+A hidden 8 x 8 board holds four ships, labelled R (red), G (green), P (purple) and O (orange). Each ship is a straight horizontal or vertical line of length 2, 3, 4 or 5. Ships never overlap but may touch. Boards are drawn from a fixed prior: the ships are placed one after another, each on a uniformly random span of length 2–5 that does not overlap the ships already placed. This is the generator that produced the paper's 18 human-study boards.
 
-## Battleship Setting
+The **Captain**, the agent you build, starts from a fully hidden board. On every turn it either
 
-The main task is an 8 x 8 Battleship game. A hidden board contains ships of fixed lengths. A captain observes only public game history and can either ask a yes/no question to a spotter or shoot at a tile. The spotter sees the full board and answers the captain's question. The captain succeeds by identifying ship tiles efficiently before the move budget is exhausted.
+- **shoots** a hidden tile, which reveals water (0) or the ship colour there (1–4), or
+- **asks** the Spotter one yes/no question.
 
-All captain strategies must be evaluated against the same board set, game rules, question budget, move budget, and spotter behavior. The captain must not read the hidden board except through spotter answers and shot outcomes.
+The game ends when every ship tile is revealed or after 40 shots. At most 15 questions may be asked; questions do not count as shots.
 
-## Spotter Question Answering
+The Captain always sees:
 
-The answerer task receives a full Battleship board, the public game state, and a yes/no question. It must return the correct yes/no answer. This isolates grounded question answering from captain planning.
+- the partial board (-1 hidden, 0 water, 1 R, 2 G, 3 P, 4 O),
+- the ship tracker: the length of every ship, and the colour of each ship once it is sunk,
+- its question/answer history, with the board as it was when each question was asked,
+- the remaining question and shot budgets.
 
-## Guess Who? Setting
+The **Spotter** sees the true board and answers every question truthfully, but its answer is flipped with probability 0.1, independently per question (a binary symmetric channel). This is how the paper models its fixed language-model Spotter.
 
-The transfer task uses a fixed roster of people described by discrete attributes. An agent asks a limited number of yes/no attribute questions and then guesses the hidden person. All methods use the same roster, targets, question budget, and answer function.
+### Questions
 
-## Success Criteria
+Questions are programs in a small JSON question language, which the evaluator interprets on the true board:
 
-The gym rewards methods that:
+| form | meaning |
+|---|---|
+| `{"op": "any", "tiles": ["C3", "C4"], "ship": "any", "hidden_only": false}` | is any listed tile occupied by a ship (or by the named ship(s))? With `hidden_only: true`, only tiles still hidden at asking time count. |
+| `{"op": "count", "tiles": [...], "ship": ..., "hidden_only": ..., "cmp": ">=", "k": 2}` | compare the number of such tiles with `k` |
+| `{"op": "horizontal", "ship": "R"}` | is ship R horizontal? |
+| `{"op": "length", "ship": "R", "cmp": ">=", "k": 4}` | compare ship R's length with `k` |
+| `{"op": "not", "arg": Q}`, `{"op": "and", "args": [...]}`, `{"op": "or", "args": [...]}` | combinators |
 
-- identify hidden targets with high final accuracy,
-- use questions that are informative rather than redundant,
-- act efficiently under fixed budgets,
-- maintain the same data, rules, and hidden-information constraints across comparisons.
+Tiles are written `"A1"` to `"H8"` (row letter A–H, column 1–8), or as `[row, col]` with 0-based indices. A question may have at most 64 nodes, nesting depth 8, and 16 arguments per combinator. `eval/engine.py` contains the reference interpreter (`compile_question`, `evaluate_question`) and is public.
 
----
+### Running a Captain
 
-# Paper's Method
+A Captain is a program that the evaluator starts as a subprocess, with the workspace root as its working directory and the root on `PYTHONPATH`. It speaks one JSON object per line:
 
-## Key Contribution
-The paper introduces **Bayesian Experimental Design (BED) strategies** that enhance LLM agents for information-seeking tasks. The key insight is that asking good questions and making strategic moves can be formalized as Bayesian inference: maintain a particle approximation of possible board states, evaluate questions by their Expected Information Gain (EIG), and select moves by posterior hit probability.
+- evaluator → `{"type": "reset", "game_id": ..., "seed": <int>, "rules": {...}}` before each game; reply `{"ok": true}`.
+- evaluator → `{"type": "act", "board": [[...]], "ship_tracker": [[len, null|"R"], ...], "history": [{"question": Q, "answer": bool, "board": [[...]]}, ...], "questions_remaining": n, "moves_remaining": m}` each turn; reply `{"action": "move", "tile": "C4"}` or `{"action": "question", "question": Q}`.
+- evaluator → `{"type": "quit"}` at the end.
 
-## Approach
+Logs go to stderr. Captains are declared in `method/captains.json` as `{"captains": {"<name>": {"command": ["python3", "..."]}}}`, and the evaluator runs every Captain listed there.
 
-### Sequential Monte Carlo (SMC) Particle Filter
-The belief state π_t(s) = Pr(S=s | x, H_{1:t}) over possible Battleship boards is approximated by a weighted particle set. Each particle is a valid board configuration consistent with revealed information. After each observation, particles are reweighted via the BSC(ε) noise model and resampled to keep the particle approximation usable over turns. The local implementation uses an effective-sample-size trigger for resampling.
+## Success criteria
 
-### Bayes-Q (Question Selection)
-Candidate questions Q are generated (from an LM or templates). Each question q is mapped to a function f_q(s) that evaluates to 1 ("yes") or 0 ("no") on board s. EIG_ε(q | x, H) = I(S; Ã | x, H) = H_b(ε + (1-2ε)p̂) - H_b(ε), where p̂ is the weighted fraction of particles where f_q(s)=1. The question with maximum EIG is selected.
+A good Captain finds all ship tiles with few wasted shots (high F1, high precision, few moves), beats a strong shoot-only Captain on the same boards, and asks informative, non-redundant questions. It does this without changing the rules, budgets or Spotter, and without access to the hidden board other than through shots and answers.
 
-### Bayes-M (Move Selection)
-For each unrevealed tile u, the posterior hit probability is p_hit(u | x, H) = Σ_j w_j × 1{u contains ship in board_j}. The tile with maximum p_hit is selected.
+# Paper's Method (reference implementation: `method/bayes.py`)
 
-### Bayes-D (Decision Making)
-One-step lookahead compares: if we ask q*, will γ × E[p_hit(u*_{t+1} | x, H, q*, Ã_t)] > p_hit(u*_t | x, H)? If yes, ask; otherwise, shoot.
+The Captain maintains a belief over hidden boards and uses it for three decisions (paper Sec. 3.1, App. B).
 
-### Code Generation for Spotter
-The Spotter agent generates Python code that computes the answer to a question by operating on the true_board and partial_board numpy arrays. Executing this code grounds the answer in the actual game state, boosting accuracy from ~67% to ~88% (GPT-4o) and closing the gap with human performance.
+## Belief: sequential Monte Carlo
 
-## Main Claims
-1. Bayes-QM boosts weak LMs (Llama-4-Scout) from 0.367 to 0.741 F1 — surpassing human average (0.615)
-2. Code generation boosts Spotter accuracy by 14.7pp absolute over base across 15 models
-3. Bayesian methods generalize to Guess Who? (success rate 0.300→0.724 for Llama-4-Scout)
+Each turn, N = 1000 boards are drawn from the board prior conditioned on the revealed board and the ship tracker. Ships are placed most-constrained first, each on a uniformly chosen span that covers all of its revealed tiles, no water and no other ship's tiles, with lengths from the tracker. This is the official `FastSampler`, available as `eval.engine.sample_boards`. Each board s_j is then weighted by the noisy-answer likelihood of every earlier question:
 
----
+w_j ∝ Π_t [(1−ε) 1{f_q_t(s_j) = a_t} + ε 1{f_q_t(s_j) ≠ a_t}],  ε = 0.1.
+
+Each question is evaluated with the board as it was when it was asked.
+
+## Bayes-M (moves)
+
+Shoot argmax over hidden tiles u of p_hit(u) = Σ_j w_j 1{u holds a ship in s_j}.
+
+## Bayes-Q (questions)
+
+Sample k = 10 candidate questions and ask the one with the largest EIG_ε(q) = H_b(ε + (1−2ε) p̂) − H_b(ε), where p̂ = Σ_j w_j f_q(s_j).
+
+## Bayes-D (ask or shoot)
+
+Take the best question q*. For each noisy answer a, re-weight the samples and find the new best hit probability. Ask iff γ · Σ_a Pr(a) max_u p_hit(u | a) > max_u p_hit(u), with γ = 0.95. Otherwise shoot the MAP tile.
+
+## Captains in the registry
+
+| name | decision | question | move |
+|---|---|---|---|
+| `bayes_qmd` (reference, the paper's full method) | D_Bayes, γ = 0.95 | best of k = 10 by EIG | MAP |
+| `bayes_qm` | ask with probability 0.7 per turn | best of k = 10 by EIG | MAP |
+| `bayes_m` | ask with probability 0.7 per turn | one sampled question (k = 1) | MAP |
+
+The evaluator's `random` and `greedy` baselines (the paper's move-only Random and Greedy Captains) are scored alongside.
+
+## Departures from the paper
+
+- **No language model.** The paper samples candidate questions from an LM (Llama-4-Scout, GPT-4o) and translates them to Python. Here candidate questions are drawn from `propose_question`, a fixed generator of the question kinds people and LMs ask: rows, columns, single tiles, blocks, halves/quadrants, a ship's orientation, location or length, and tile counts. They are written directly in the evaluator's question language. Bayes-Q's selection rule is unchanged. Where the paper's Bayes-M and Bayes-QM let the LM decide whether to ask, the registry uses the official repository's probabilistic stand-in (ask with p = 0.7). The paper's LM-only rows (`lm`, `bayes_q`) have no counterpart.
+- **Sampler details.** The sampler enforces two consistency conditions that `FastSampler` leaves to chance. An unsunk ship keeps at least one hidden tile. No ship covers a tile revealed as another ship. Dead-end samples are rejected, and the batch is topped up until N boards are found (at most 8N attempts).
+- **Spotter.** A binary symmetric channel with ε = 0.1, which is the paper's own model of its fixed GPT-5 Spotter.
+
+## Known limits of the paper's method (headroom)
+
+- Candidate questions are random proposals scored by EIG; better proposals push EIG towards its 0.531-bit ceiling.
+- The decision rule looks only one step ahead.
+- The belief uses a finite sample, and the noise level is fixed rather than inferred.
 
 # Evaluation
 
-## Output Contract
+## What is measured
 
-Evaluation consumes raw result files written under `checkpoints/` and writes aggregate scores to `scoring/scores.json`. A future method may use any implementation as long as it produces the same raw-result schemas expected by the scorers.
+The evaluator plays the games itself. For every Captain in `method/captains.json` it starts the program, plays every game of a slice, and computes every metric from what happened on the board. It never reads a number, flag or verdict that a method wrote.
 
-The standard entry point is:
+Per game:
+
+- `f1`: the revealed tiles are scored as ship/water classification of the true board at game end; F1 of precision and recall. **Primary metric.**
+- `precision`: hits / shots.
+- `recall`: revealed ship tiles / all ship tiles.
+- `moves`: shots taken (max 40).
+- `questions`: questions asked (max 15).
+- For each asked question, the evaluator draws 1000 boards from the board prior conditioned on the board and ship tracker at asking time. It weights them by the earlier answers (noise 0.1) and computes the question's expected information gain `EIG = H_b(0.1 + 0.8 p) - H_b(0.1)` in bits (ceiling 0.531). A question is *redundant* if every sampled board gives the same answer (EIG = 0).
+
+Per Captain, averaged over the games of the slice:
+
+- `f1`, `precision`, `recall`, `moves`, `questions`: mean over games.
+- `eig`: mean EIG over all questions asked (0 if none are asked).
+- `redundant_qs`: fraction of asked questions that were redundant (0 if none are asked).
+- `win_rate`: board-matched head-to-head against the evaluator's Greedy Captain on the same game. Sinking all ships in fewer shots wins; F1 breaks ties; equal is 0.5.
+
+## Fixed by the evaluator
+
+- **Boards.** Train is the paper's 18 human-study boards × 3 seeds (54 games), the paper's CaptainQA protocol. The hidden test is 240 boards drawn from the same prior with a secret seed. Test boards and seeds exist only in `eval/test/` and are taken off disk while Captains run.
+- **Spotter noise.** Each game has a fixed sequence of answer flips (probability 0.1). The k-th question of a game gets the same flip whichever Captain asks it, so Captains are compared on identical inputs.
+- **Baselines.** `random` (uniformly random hidden tile) and `greedy` (shoot the tile with the highest hit probability under 1000 conditioned prior samples, never ask) are evaluator code. They are scored on every run and are the win-rate opponent.
+- **Rules.** 15 questions, 40 shots, legal moves only.
+
+## Failure is scored as failure
+
+- An illegal action forfeits that game: shooting a revealed tile, a 16th question, a malformed reply or question, a crash, or a closed output. A forfeited game counts as F1 0, precision 0, recall 0, 40 moves, 15 redundant zero-EIG questions, and a loss in the win rate.
+- The scores file is first written with the worst value of every metric for every expected Captain (`bayes_qmd`, `bayes_qm`, `bayes_m`) and every registered one. It is overwritten only when scoring completes.
+- A registered name that cannot run, or an expected name that is missing from the registry, keeps the worst values.
+- Any out-of-range or non-finite aggregate replaces that Captain's entry with the worst values.
+- `scripts/evaluate_test.sh` deletes any existing `scoring/scores_test.json` first, and runs the scorer isolated (`python3 -I`, no `PYTHONPATH`).
+
+There is no wall-clock limit anywhere in the Captain's path; scores do not depend on machine load.
+
+## Entry points
 
 ```bash
-bash scripts/evaluate.sh
+bash scripts/evaluate_train.sh   # paper boards -> scoring/scores_train.json
+bash scripts/evaluate_test.sh    # hidden boards -> scoring/scores_test.json (no arguments needed)
+bash scripts/evaluate.sh         # paper boards -> scoring/scores.json
 ```
 
-Optional train/test scorers use the same raw CaptainQA and SpotterQA outputs:
+Each writes `{"experiments": {"captainqa_overall": {"results": {<captain>: {metric: value}}}}}` plus non-ranked `_diagnostics` (forfeits, games won, registry errors). The optional `--games-out FILE` writes per-game results.
 
-```bash
-bash scripts/evaluate_train.sh
-bash scripts/evaluate_test.sh
-```
+## Ranking
 
-## CaptainQA Metrics
+Each metric's improvement over the reference, in its better direction, is weighted by the coefficient in `scoring/reference.json` (f1 1.0, win_rate 0.4, eig 0.4, precision 0.2, moves 0.2, redundant_qs 0.2, recall 0.1, questions 0.05).
 
-CaptainQA treats final board discovery as binary classification over tiles.
-
-- `f1`: harmonic mean of ship-tile precision and recall. This is the primary metric.
-- `precision`: fraction of selected target tiles that are true ship tiles.
-- `recall`: fraction of true ship tiles selected by the captain.
-- `moves`: average shots taken. Lower is better.
-- `questions`: average questions asked. Lower is better when final performance is held fixed.
-- `eig`: average information value of asked questions under the fixed evaluator. Higher means questions split the remaining possibilities more effectively.
-- `redundant_qs`: fraction of questions whose answer does not reduce the remaining uncertainty under the evaluator. Lower is better.
-- `win_rate`: pairwise board-matched win rate against the other evaluated captain conditions, using completion and F1 as tie breakers.
-
-## SpotterQA Metric
-
-`accuracy` is the fraction of yes/no board questions answered correctly. Each compared answerer receives the same boards and questions.
-
-## Guess Who? Metrics
-
-- `success_rate`: fraction of games in which the final guess matches the hidden person. This is the primary metric.
-- `eig`: average information value of the asked yes/no questions under the fixed roster and answer model.
-
-## Protocol
-
-1. CaptainQA uses fixed 8 x 8 boards, fixed ship-placement rules, fixed game budgets, and a fixed spotter for all captain conditions.
-2. SpotterQA evaluates all answerers on identical board-question pairs.
-3. Guess Who? evaluates all agents on identical target identities, roster, and question budget.
-4. The scorer aggregates means over the produced games or examples and writes only computed values to `scoring/scores.json`.
-5. Comparisons against the paper's reported values are provided by `python3 validate.py --compare`; those reference values are not used to compute reproduced scores.
+> Iteration 11 (hardening) rebuilt the gym: the hidden test now plays the games itself, the paper's SMC Bayes-QMD replaces the earlier leaky fixed-prior captain, and SpotterQA / Guess Who? are no longer scored. See `HARDENING.md`. The reproduction log below records earlier iterations and describes the previous design.
 
 ---
 

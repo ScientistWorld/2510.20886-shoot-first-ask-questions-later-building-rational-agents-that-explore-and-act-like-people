@@ -182,3 +182,8 @@ Follow-up CPU job `f6f3adb6-125` completed this trimmed smoke successfully. It
 regenerated `checkpoints/spotterqa_results.json`, rewrote the active score
 files, and ended with `All checks passed.` The workspace is finalized at
 `secondary_claims`.
+
+
+## Iteration 11: hardening (2026-12-04)
+
+The previous CaptainQA result came from a seed collision (every test board was inside the captain's fixed 500-board prior) and the hidden test averaged method-written metrics. Both are fixed; see `HARDENING.md`. The evaluator now plays every registered Captain on the paper's 18 boards x 3 seeds (train) and on 240 hidden boards from the paper's prior (test), against a BSC(0.1) Spotter. The method is the paper's per-turn conditioned SMC with Bayes-M/Q/D. Reference (hidden test): Bayes-QMD F1 0.782, greedy 0.592, random 0.301. SpotterQA and Guess Who? are no longer scored.

@@ -4,6 +4,12 @@
 
 ## Progress Log
 
+### [2026-12-04] - secondary_claims (iteration 11, hardening)
+- Rebuilt CaptainQA so the hidden test plays the games itself: 240 secret boards from the paper's board prior, Captains run as subprocesses, every metric computed by the evaluator (F1, EIG under its own posterior, win rate vs. its Greedy Captain).
+- Replaced the leaky fixed 500-board prior (all test boards were inside it) with the paper's per-turn conditioned SMC Bayes-QMD (N=1000, eps=0.1, best-of-10 EIG, gamma=0.95 lookahead).
+- Hidden test: Bayes-QMD F1 0.782 (paper 0.764 / 0.782), Bayes-QM 0.773, Bayes-M 0.717, greedy 0.592 (paper 0.614), random 0.301 (paper 0.317); EIG 0.500, redundant 0.000.
+- SpotterQA and Guess Who? removed from scoring (no LM; previous SpotterQA was tautological). Milestone stays `secondary_claims`: core claim plus the EIG / redundancy claims of Bayes-Q, without the LM experiments.
+
 ### [2026-04-14 00:00] - method_runs
 - Found that the prior custom CaptainQA scores were not valid evidence for `core_claim` because the standalone evaluator seeded particles around the hidden true board.
 - Removed the true-board seed path from the standalone particle filter and captain wrappers.
